@@ -1,8 +1,10 @@
 /**
- * writer.ts — AI blog writer powered by Google Gemini
+ * writer.ts — AI blog writer powered by OpenAI
  *
  * Takes a trending topic and generates a full, structured blog post
  * in the exact format used by the portfolio site's blogData.ts.
+ * Text is generated with GPT-4o and images with DALL-E 3, both using
+ * the OPENAI_API_KEY environment variable.
  */import type { TrendingTopic } from './trends.js';
 
 // Must match the BlogPost interface in src/data/blogData.ts
