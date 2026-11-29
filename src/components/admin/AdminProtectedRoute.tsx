@@ -13,11 +13,15 @@ export function AdminProtectedRoute({ children }: AdminProtectedRouteProps) {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  const expectedPass = import.meta.env.VITE_ADMIN_APP_PASS || 'iaminjamul2026';
+  // Password comes ONLY from the VITE_ADMIN_APP_PASS environment variable.
+  // There is intentionally no fallback: a hardcoded password in a public
+  // repo is not a secret. Set VITE_ADMIN_APP_PASS in Vercel → Settings → Env Vars.
+  const expectedPass: string | undefined = import.meta.env.VITE_ADMIN_APP_PASS;
+  const isConfigured = Boolean(expectedPass);
 
   useEffect(() => {
     const savedPass = sessionStorage.getItem('job_agent_app_pass');
-    if (savedPass === expectedPass) {
+    if (expectedPass && savedPass === expectedPass) {
       setIsAuthenticated(true);
     }
     setIsLoading(false);
@@ -25,6 +29,10 @@ export function AdminProtectedRoute({ children }: AdminProtectedRouteProps) {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!expectedPass) {
+      setError('Admin access is not configured. Set VITE_ADMIN_APP_PASS in the deployment environment variables.');
+      return;
+    }
     if (inputPass === expectedPass) {
       sessionStorage.setItem('job_agent_app_pass', inputPass);
       setIsAuthenticated(true);
@@ -67,40 +75,47 @@ export function AdminProtectedRoute({ children }: AdminProtectedRouteProps) {
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-5">
-              <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#666666] mb-2">
-                  App Pass Key
-                </label>
-                <div className="relative">
-                  <input
-                    type="password"
-                    value={inputPass}
-                    onChange={(e) => setInputPass(e.target.value)}
-                    placeholder="Enter secret key..."
-                    className="w-full bg-[#F9F9F7] border border-[#E5E5E0] rounded-2xl px-4 py-3 text-[#121212] placeholder-gray-400 focus:outline-none focus:border-[#FF5733] focus:ring-2 focus:ring-[#FF5733]/15 transition-all text-sm pl-11 font-mono"
-                    required
-                    autoFocus
-                  />
-                  <KeyRound className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
-                </div>
+            {!isConfigured ? (
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 text-xs">
+                <ShieldAlert className="w-4 h-4 shrink-0" />
+                <span>Admin access is not configured. Set VITE_ADMIN_APP_PASS in the deployment environment variables to enable this page.</span>
               </div>
-
-              {error && (
-                <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs animate-shake">
-                  <ShieldAlert className="w-4 h-4 shrink-0" />
-                  <span>{error}</span>
+            ) : (
+              <form onSubmit={handleLogin} className="space-y-5">
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#666666] mb-2">
+                    App Pass Key
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="password"
+                      value={inputPass}
+                      onChange={(e) => setInputPass(e.target.value)}
+                      placeholder="Enter secret key..."
+                      className="w-full bg-[#F9F9F7] border border-[#E5E5E0] rounded-2xl px-4 py-3 text-[#121212] placeholder-gray-400 focus:outline-none focus:border-[#FF5733] focus:ring-2 focus:ring-[#FF5733]/15 transition-all text-sm pl-11 font-mono"
+                      required
+                      autoFocus
+                    />
+                    <KeyRound className="w-5 h-5 text-gray-400 absolute left-3.5 top-3.5" />
+                  </div>
                 </div>
-              )}
 
-              <button
-                type="submit"
-                className="w-full bg-[#FF5733] hover:bg-[#E64D2B] text-white font-medium py-3.5 px-6 rounded-full transition-all shadow-md shadow-[#FF5733]/25 hover:shadow-lg hover:shadow-[#FF5733]/30 flex items-center justify-center gap-2 group text-sm"
-              >
-                <span>Unlock Control Center</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
+                {error && (
+                  <div className="flex items-center gap-2 p-3 rounded-xl bg-red-50 border border-red-200 text-red-600 text-xs animate-shake">
+                    <ShieldAlert className="w-4 h-4 shrink-0" />
+                    <span>{error}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full bg-[#FF5733] hover:bg-[#E64D2B] text-white font-medium py-3.5 px-6 rounded-full transition-all shadow-md shadow-[#FF5733]/25 hover:shadow-lg hover:shadow-[#FF5733]/30 flex items-center justify-center gap-2 group text-sm"
+                >
+                  <span>Unlock Control Center</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </form>
+            )}
 
             <div className="mt-8 text-center text-xs text-[#888888] border-t border-[#E5E5E0] pt-4 flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#FF5733]" />
