@@ -95,7 +95,7 @@ async function main() {
     log(`   Category: ${topic.category} | Source: ${topic.source}`);
 
     try {
-      // Generate with Gemini
+      // Generate with OpenAI (GPT-4o + DALL-E 3)
       const post = await writeBlogPost(topic);
       log(`   ✅ Generated: "${post.title}"`);
       log(`   📖 Read time: ${post.readTime} | Tags: ${post.tags.join(', ')}`);
