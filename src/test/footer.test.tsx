@@ -34,14 +34,16 @@ const INSTAGRAM_URL = "https://www.instagram.com/ihmunna212/";
 const GITHUB_URL = "https://github.com/ihmunna1234";
 const LINKEDIN_URL = "https://www.linkedin.com/in/injamul-hoque-164988224";
 const X_URL = "https://x.com/ihmunna212";
+const YOUTUBE_URL = "https://www.youtube.com/@injamul_hoque_official";
 
-// Connect row order: Facebook, Instagram, X, LinkedIn, GitHub.
+// Connect row order: Facebook, Instagram, X, LinkedIn, GitHub, YouTube.
 const SOCIALS: Array<[string, string]> = [
   ["Facebook (opens in new tab)", FACEBOOK_URL],
   ["Instagram (opens in new tab)", INSTAGRAM_URL],
   ["X (Twitter) (opens in new tab)", X_URL],
   ["LinkedIn (opens in new tab)", LINKEDIN_URL],
   ["GitHub (opens in new tab)", GITHUB_URL],
+  ["YouTube (opens in new tab)", YOUTUBE_URL],
 ];
 const SOCIAL_NAMES = SOCIALS.map(([name]) => name);
 
@@ -229,7 +231,7 @@ describe("Footer", () => {
   });
 
   describe("socials — icons with accessible names and safe externals", () => {
-    it("has Facebook, Instagram, X, LinkedIn and GitHub links with the exact URLs, target _blank and rel noopener noreferrer", () => {
+    it("has Facebook, Instagram, X, LinkedIn, GitHub and YouTube links with the exact URLs, target _blank and rel noopener noreferrer", () => {
       renderFooterAt("/");
       for (const [name, href] of SOCIALS) {
         const link = screen.getByRole("link", { name });
@@ -259,7 +261,7 @@ describe("Footer", () => {
       }
     });
 
-    it("social links appear in order: Facebook, Instagram, X, LinkedIn, GitHub", () => {
+    it("social links appear in order: Facebook, Instagram, X, LinkedIn, GitHub, YouTube", () => {
       renderFooterAt("/");
       const footer = screen.getByRole("contentinfo");
       const links = Array.from(footer.querySelectorAll("a[target='_blank']"));
@@ -474,11 +476,11 @@ describe("Footer", () => {
       }
     });
 
-    it("five social icons fit a 360px row (5 x 44px + 4 x 12px gaps = 268px)", () => {
+    it("six social icons fit a 360px row (6 x 44px + 5 x 12px gaps = 324px)", () => {
       renderFooterAt("/");
       const footer = screen.getByRole("contentinfo");
       const links = Array.from(footer.querySelectorAll("a[target='_blank']"));
-      expect(links).toHaveLength(5);
+      expect(links).toHaveLength(6);
     });
   });
 

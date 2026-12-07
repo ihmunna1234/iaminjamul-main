@@ -1,5 +1,5 @@
 import type { MouseEvent as ReactMouseEvent, ReactElement } from "react";
-import { ArrowUp, Facebook, Github, Instagram, Linkedin } from "lucide-react";
+import { ArrowUp, Facebook, Github, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const FOCUS_RING =
@@ -49,6 +49,11 @@ const SOCIAL_LINKS = [
     label: "GitHub (opens in new tab)",
     href: "https://github.com/ihmunna1234",
     icon: <Github className="w-5 h-5" aria-hidden="true" />,
+  },
+  {
+    label: "YouTube (opens in new tab)",
+    href: "https://www.youtube.com/@injamul_hoque_official",
+    icon: <Youtube className="w-5 h-5" aria-hidden="true" />,
   },
 ] as const;
 
