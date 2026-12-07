@@ -124,8 +124,8 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
 function getFallbackTopics(count: number): TrendingTopic[] {
   const fallbacks: TrendingTopic[] = [
     {
-      title: 'How AI is Transforming SEO Strategy in 2025',
-      description: 'The rise of AI tools like ChatGPT and Gemini is fundamentally changing how marketers approach search engine optimization.',
+      title: 'How AI is Transforming SEO Strategy in 2026',
+      description: 'The rise of AI tools like ChatGPT is fundamentally changing how marketers approach search engine optimization.',
       source: 'Evergreen',
       category: 'SEO',
     },
@@ -142,7 +142,7 @@ function getFallbackTopics(count: number): TrendingTopic[] {
       category: 'Freelancing',
     },
     {
-      title: 'Digital Marketing Strategies That Actually Work in 2025',
+      title: 'Digital Marketing Strategies That Actually Work in 2026',
       description: 'Cutting through the noise with proven, data-driven marketing approaches for modern businesses.',
       source: 'Evergreen',
       category: 'Marketing',
