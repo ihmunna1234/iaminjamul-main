@@ -29,9 +29,23 @@ import { render, screen, fireEvent, within, cleanup } from "@testing-library/rea
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=100068977550578";
+const INSTAGRAM_URL = "https://www.instagram.com/ihmunna212/";
 const GITHUB_URL = "https://github.com/ihmunna1234";
 const LINKEDIN_URL = "https://www.linkedin.com/in/injamul-hoque-164988224";
 const X_URL = "https://x.com/ihmunna212";
+const YOUTUBE_URL = "https://www.youtube.com/@injamul_hoque_official";
+
+// Connect row order: Facebook, Instagram, X, LinkedIn, GitHub, YouTube.
+const SOCIALS: Array<[string, string]> = [
+  ["Facebook (opens in new tab)", FACEBOOK_URL],
+  ["Instagram (opens in new tab)", INSTAGRAM_URL],
+  ["X (Twitter) (opens in new tab)", X_URL],
+  ["LinkedIn (opens in new tab)", LINKEDIN_URL],
+  ["GitHub (opens in new tab)", GITHUB_URL],
+  ["YouTube (opens in new tab)", YOUTUBE_URL],
+];
+const SOCIAL_NAMES = SOCIALS.map(([name]) => name);
 
 function LocationProbe() {
   const location = useLocation();
@@ -169,13 +183,13 @@ describe("Footer", () => {
       ]);
     });
 
-    it("quick links have ~44px targets (py-2.5)", () => {
+    it("quick links have 44px targets (py-3)", () => {
       renderFooterAt("/");
       const nav = footerNav();
       const controls = Array.from(nav.querySelectorAll("a, button"));
       expect(controls.length).toBe(4);
       for (const el of controls) {
-        expect(el.className).toContain("py-2.5");
+        expect(el.className).toContain("py-3");
       }
     });
 
@@ -217,14 +231,9 @@ describe("Footer", () => {
   });
 
   describe("socials — icons with accessible names and safe externals", () => {
-    it("has GitHub, LinkedIn and X links with the exact URLs, target _blank and rel noopener noreferrer", () => {
+    it("has Facebook, Instagram, X, LinkedIn, GitHub and YouTube links with the exact URLs, target _blank and rel noopener noreferrer", () => {
       renderFooterAt("/");
-      const cases: Array<[string, string]> = [
-        ["GitHub (opens in new tab)", GITHUB_URL],
-        ["LinkedIn (opens in new tab)", LINKEDIN_URL],
-        ["X (Twitter) (opens in new tab)", X_URL],
-      ];
-      for (const [name, href] of cases) {
+      for (const [name, href] of SOCIALS) {
         const link = screen.getByRole("link", { name });
         expect(link.getAttribute("href")).toBe(href);
         expect(link.getAttribute("target")).toBe("_blank");
@@ -235,11 +244,7 @@ describe("Footer", () => {
 
     it("social links are icons only — each renders an svg and no visible text label", () => {
       renderFooterAt("/");
-      for (const name of [
-        "GitHub (opens in new tab)",
-        "LinkedIn (opens in new tab)",
-        "X (Twitter) (opens in new tab)",
-      ]) {
+      for (const name of SOCIAL_NAMES) {
         const link = screen.getByRole("link", { name });
         expect(link.querySelector("svg")).not.toBeNull();
         expect(link.textContent?.trim()).toBe("");
@@ -248,16 +253,21 @@ describe("Footer", () => {
 
     it("social icons are aria-hidden", () => {
       renderFooterAt("/");
-      for (const name of [
-        "GitHub (opens in new tab)",
-        "LinkedIn (opens in new tab)",
-        "X (Twitter) (opens in new tab)",
-      ]) {
+      for (const name of SOCIAL_NAMES) {
         const link = screen.getByRole("link", { name });
         expect(link.querySelector("svg")?.getAttribute("aria-hidden")).toBe(
           "true"
         );
       }
+    });
+
+    it("social links appear in order: Facebook, Instagram, X, LinkedIn, GitHub, YouTube", () => {
+      renderFooterAt("/");
+      const footer = screen.getByRole("contentinfo");
+      const links = Array.from(footer.querySelectorAll("a[target='_blank']"));
+      expect(links.map((el) => el.getAttribute("aria-label"))).toEqual(
+        SOCIAL_NAMES
+      );
     });
   });
 
@@ -459,15 +469,78 @@ describe("Footer", () => {
 
     it("social icon links are 44px hit areas", () => {
       renderFooterAt("/");
-      for (const name of [
-        "GitHub (opens in new tab)",
-        "LinkedIn (opens in new tab)",
-        "X (Twitter) (opens in new tab)",
-      ]) {
+      for (const name of SOCIAL_NAMES) {
         const link = screen.getByRole("link", { name });
         expect(link.className).toContain("w-11");
         expect(link.className).toContain("h-11");
       }
+    });
+
+    it("six social icons fit a 360px row (6 x 44px + 5 x 12px gaps = 324px)", () => {
+      renderFooterAt("/");
+      const footer = screen.getByRole("contentinfo");
+      const links = Array.from(footer.querySelectorAll("a[target='_blank']"));
+      expect(links).toHaveLength(6);
+    });
+  });
+
+  describe("mobile-friendly layout", () => {
+    it("quick links use a 2-column grid on mobile and a single column from md up", () => {
+      renderFooterAt("/");
+      const list = footerNav().querySelector("ul");
+      expect(list).not.toBeNull();
+      expect(list?.className).toContain("grid-cols-2");
+      expect(list?.className).toContain("md:flex");
+      expect(list?.className).toContain("md:flex-col");
+    });
+
+    it("copyright splits into two intentional lines on mobile, one line from sm up", () => {
+      renderFooterAt("/");
+      const footer = screen.getByRole("contentinfo");
+      const lines = footer.querySelectorAll("p > span.block");
+      expect(lines).toHaveLength(2);
+      expect(lines[0].textContent).toMatch(/© \d{4}/);
+      expect(lines[0].textContent).toContain("INJAMUL HOQUE");
+      expect(lines[1].textContent).toContain("ARCHITECTING THE FUTURE");
+      // No orphaned single word: "FUTURE" shares its line with the rest.
+      expect(lines[1].textContent?.trim()).not.toBe("FUTURE");
+      for (const line of Array.from(lines)) {
+        expect(line.className).toContain("block");
+        expect(line.className).toContain("sm:inline");
+      }
+    });
+
+    it("the bullet separator only shows from sm up — it never starts line 2 on mobile", () => {
+      renderFooterAt("/");
+      const footer = screen.getByRole("contentinfo");
+      const lines = footer.querySelectorAll("p > span.block");
+      const bullet = lines[1].querySelector("span[aria-hidden='true']");
+      expect(bullet).not.toBeNull();
+      expect(bullet?.className).toContain("hidden");
+      expect(bullet?.className).toContain("sm:inline");
+    });
+
+    it("brand block is centered on mobile and left-aligned from md up", () => {
+      renderFooterAt("/");
+      const wordmark = screen.getByText("Injamul.Hoque");
+      const brand = wordmark.closest("div");
+      expect(brand).not.toBeNull();
+      expect(brand?.className).toContain("text-center");
+      expect(brand?.className).toContain("md:text-left");
+    });
+
+    it("section headings and the social row are centered on mobile, left-aligned from md up", () => {
+      renderFooterAt("/");
+      for (const heading of ["Quick Links", "Connect"]) {
+        const el = screen.getByText(heading);
+        expect(el.className).toContain("text-center");
+        expect(el.className).toContain("md:text-left");
+      }
+      const connect = screen.getByText("Connect").parentElement;
+      const row = connect?.querySelector("div.flex");
+      expect(row).not.toBeNull();
+      expect(row?.className).toContain("justify-center");
+      expect(row?.className).toContain("md:justify-start");
     });
   });
 
