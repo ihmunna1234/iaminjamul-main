@@ -1,45 +1,3 @@
-Blog agent workflow — apply manually on github.com
-Why this is manual
-The rebuilt workflow file (.github/workflows/blog-agent.yml) could not be pushed
-through the GitHub connector. GitHub blocks the GitHub App from editing workflow
-files (403 Resource not accessible by integration), so no connector push — by
-me or by any agent — can update it. It has to be applied by hand on github.com.
-What is live right now
-The main branch still has the old workflow ("AI Blog Agent"): one run a day
-at 08:00 UTC that writes 3 single-topic posts per run. That stays live until
-this file is applied.
-What the new file does
-3 runs a day — 08:00, 14:00, 20:00 UTC — one digest per run (3 digest
-  posts a day total, each covering fresh tech + AI news).
-Each digest: summary + analysis of the day's top tech + AI stories
-  (default 5 stories per digest).
-OpenAI only: GPT-4o writes, DALL-E 3 images, one key (OPENAI_API_KEY).
-  No Gemini anywhere.
-Manual run still available from the Actions tab, with count and dry_run
-  inputs. The agent code (agent/blog-agent.ts) accepts --dry-run and
-  --count=5 / --count 5, matching this file exactly.
-How to apply (about 2 minutes)
-Open https://github.com/ihmunna1234/iaminjamul-main on github.com.
-Go to .github/workflows/blog-agent.yml on the main branch.
-Click the pencil (Edit) button.
-Select all the existing content and delete it.
-Paste the full content from the "File content" section below.
-Click Commit changes (commit directly to main).
-Before the first real run — check the secrets
-In the repo go to Settings → Secrets and variables → Actions and make sure
-these exist:
-OPENAI_API_KEY (required — text + images)
-SUPABASE_URL (required)
-SUPABASE_SERVICE_ROLE_KEY (required)
-NEWS_API_KEY (optional — the agent falls back to evergreen topics without it)
-After applying — test it first
-Go to the Actions tab → "🤖 AI Daily Digest Agent" → Run workflow.
-Tick dry_run = true and run it. It should complete without saving
-   anything to Supabase.
-If the dry run looks good, run it once more with dry_run = false and
-   check Supabase for the new digest post.
-The schedule takes over automatically after that (08:00 / 14:00 / 20:00 UTC).
-File content (paste this whole block as .github/workflows/blog-agent.yml)
 name: 🤖 AI Daily Digest Agent
 
 on:
@@ -107,4 +65,4 @@ jobs:
         run: |
           echo "✅ Digest agent workflow completed"
           echo "Check the Supabase dashboard for the new digest post:"
-          echo "https://app.supabase.com"
+          echo "https://app.
