@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import { Calendar, ArrowLeft, Clock, Share2, Loader2 } from 'lucide-react';
+import { Calendar, Clock, Share2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -69,15 +69,6 @@ export default function BlogPost() {
           <p className="text-muted-foreground mb-8">
             The blog post you're looking for doesn't exist.
           </p>
-          <div className="flex gap-4 justify-center">
-            <Button onClick={() => navigate('/blogs')}>
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              All Articles
-            </Button>
-            <Button variant="outline" onClick={() => navigate('/')}>
-              Back to Home
-            </Button>
-          </div>
         </div>
         <Footer />
       </div>
@@ -96,14 +87,6 @@ export default function BlogPost() {
 
       <article className="py-20">
         <div className="container mx-auto px-4 max-w-4xl">
-          {/* Back Button */}
-          <div className="flex gap-4 mb-8">
-            <Button variant="ghost" className="group" onClick={() => navigate('/blogs')}>
-              <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
-              Back to Blogs
-            </Button>
-          </div>
-
           {/* Category Badge */}
           <div className="mb-6">
             <span className="section-badge">{post.category}</span>

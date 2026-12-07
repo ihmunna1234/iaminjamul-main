@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { Home, Search, ArrowLeft, Coffee, Bug, Rocket } from "lucide-react";
+import { Search, Coffee, Bug, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const funnyMessages = [
@@ -86,25 +86,6 @@ const NotFound = () => {
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in" style={{ animationDelay: '0.6s' }}>
-            <Button
-              size="lg"
-              onClick={() => navigate('/')}
-              className="gap-2 group"
-            >
-              <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              Take Me Home
-            </Button>
-            
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => navigate(-1)}
-              className="gap-2 group"
-            >
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-              Go Back
-            </Button>
-
             <Button
               size="lg"
               variant="outline"
