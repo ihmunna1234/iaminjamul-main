@@ -65,4 +65,4 @@ jobs:
         run: |
           echo "✅ Digest agent workflow completed"
           echo "Check the Supabase dashboard for the new digest post:"
-          echo "https://app.
+          echo "https://app.supabase.com"
