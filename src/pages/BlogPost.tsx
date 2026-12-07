@@ -96,15 +96,11 @@ export default function BlogPost() {
 
       <article className="py-20">
         <div className="container mx-auto px-4 max-w-4xl">
-          {/* Back Buttons */}
+          {/* Back Button */}
           <div className="flex gap-4 mb-8">
             <Button variant="ghost" className="group" onClick={() => navigate('/blogs')}>
               <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
               Back to Blogs
-            </Button>
-            <Button variant="ghost" className="group" onClick={() => navigate('/')}>
-              <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
-              Back to Home
             </Button>
           </div>
 
