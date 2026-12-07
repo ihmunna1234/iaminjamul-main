@@ -1,5 +1,5 @@
 import type { MouseEvent as ReactMouseEvent, ReactElement } from "react";
-import { ArrowUp, Github, Linkedin } from "lucide-react";
+import { ArrowUp, Facebook, Github, Instagram, Linkedin } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const FOCUS_RING =
@@ -9,7 +9,7 @@ const ICON_BUTTON =
   "w-11 h-11 min-w-11 min-h-11 border border-white/10 rounded-lg flex items-center justify-center text-white/70 hover:text-[#FF5733] hover:border-[#FF5733] transition-colors";
 
 const QUICK_LINK =
-  "text-white/70 hover:text-[#FF5733] transition-colors text-sm font-medium py-2.5 inline-block";
+  "text-white/70 hover:text-[#FF5733] transition-colors text-sm font-medium py-3 inline-block";
 
 /** X (Twitter) logo — lucide has no X icon; inline SVG copied from HeroSection. */
 function XIcon() {
@@ -26,9 +26,19 @@ function XIcon() {
 
 const SOCIAL_LINKS = [
   {
-    label: "GitHub (opens in new tab)",
-    href: "https://github.com/ihmunna1234",
-    icon: <Github className="w-5 h-5" aria-hidden="true" />,
+    label: "Facebook (opens in new tab)",
+    href: "https://www.facebook.com/profile.php?id=100068977550578",
+    icon: <Facebook className="w-5 h-5" aria-hidden="true" />,
+  },
+  {
+    label: "Instagram (opens in new tab)",
+    href: "https://www.instagram.com/ihmunna212/",
+    icon: <Instagram className="w-5 h-5" aria-hidden="true" />,
+  },
+  {
+    label: "X (Twitter) (opens in new tab)",
+    href: "https://x.com/ihmunna212",
+    icon: <XIcon />,
   },
   {
     label: "LinkedIn (opens in new tab)",
@@ -36,9 +46,9 @@ const SOCIAL_LINKS = [
     icon: <Linkedin className="w-5 h-5" aria-hidden="true" />,
   },
   {
-    label: "X (Twitter) (opens in new tab)",
-    href: "https://x.com/ihmunna212",
-    icon: <XIcon />,
+    label: "GitHub (opens in new tab)",
+    href: "https://github.com/ihmunna1234",
+    icon: <Github className="w-5 h-5" aria-hidden="true" />,
   },
 ] as const;
 
@@ -96,28 +106,28 @@ export function Footer(): ReactElement {
       <div className="container-wide">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 md:gap-8">
           {/* Brand block */}
-          <div className="text-left">
+          <div className="text-center md:text-left">
             <button
               type="button"
               aria-label="Injamul.Hoque — back to home"
               onClick={handleHomeClick}
-              className={`cursor-pointer text-left ${FOCUS_RING} rounded`}
+              className={`cursor-pointer text-center md:text-left ${FOCUS_RING} rounded`}
             >
               <span className="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
                 Injamul.Hoque
               </span>
             </button>
-            <p className="text-white/60 text-sm md:text-base mt-4 max-w-md">
+            <p className="text-white/60 text-sm md:text-base mt-4 max-w-md mx-auto md:mx-0">
               Digital Specialist, SEO Expert &amp; Developer
             </p>
           </div>
 
           {/* Quick Links */}
           <nav aria-label="Footer">
-            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50">
+            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50 text-center md:text-left">
               Quick Links
             </h2>
-            <ul className="mt-4 flex flex-col gap-1">
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col">
               <li>
                 <button
                   type="button"
@@ -160,10 +170,10 @@ export function Footer(): ReactElement {
 
           {/* Connect / socials */}
           <div>
-            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50">
+            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50 text-center md:text-left">
               Connect
             </h2>
-            <div className="mt-4 flex gap-3">
+            <div className="mt-4 flex gap-3 justify-center md:justify-start">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
@@ -182,10 +192,18 @@ export function Footer(): ReactElement {
 
         {/* Bottom bar */}
         <div className="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          {/* Two intentional lines on mobile (no orphaned "FUTURE"); one line from sm up. */}
           <p className="text-white/60 text-sm font-medium tracking-wide text-center sm:text-left">
-            © {currentYear}{" "}
-            <span className="text-[#FF5733]">INJAMUL HOQUE</span>{" "}
-            <span aria-hidden="true">•</span> ARCHITECTING THE FUTURE
+            <span className="block sm:inline">
+              © {currentYear}{" "}
+              <span className="text-[#FF5733]">INJAMUL HOQUE</span>
+            </span>{" "}
+            <span className="block sm:inline">
+              <span aria-hidden="true" className="hidden sm:inline">
+                •{" "}
+              </span>
+              ARCHITECTING THE FUTURE
+            </span>
           </p>
           <button
             type="button"
