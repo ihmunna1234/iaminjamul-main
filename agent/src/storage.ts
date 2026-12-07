@@ -8,11 +8,13 @@ import type { GeneratedBlogPost } from './writer.js';
 function createSlug(title: string): string {
   return title
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-")
     .slice(0, 80);
 }
+
+export { createSlug };
 
 async function ensureBucket(supabase: SupabaseClient, bucketName: string) {
   const { data: buckets } = await supabase.storage.listBuckets();
@@ -95,4 +97,55 @@ export async function getRecentPostTitles(limit = 10): Promise<string[]> {
     .limit(limit);
 
   return (data || []).map((row: { title: string }) => row.title);
+}
+
+// Headings that are structural, not story titles (compared case-insensitively)
+const STORY_HEADING_BLOCKLIST = new Set(["the bottom line", "key takeaways"]);
+
+// Only posts written by the digest agent count as "covered today"
+const DIGEST_TITLE_PREFIX = "Tech & AI Daily Digest —";
+
+/**
+ * Story titles covered by today's digest posts, so later runs the same
+ * day can skip them and cover fresh news instead. Returns [] when
+ * Supabase is not configured (same convention as getRecentPostTitles).
+ */
+export async function getTodayDigestStories(): Promise<string[]> {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !supabaseKey) return [];
+
+  const supabase = createClient(supabaseUrl, supabaseKey);
+
+  const startOfToday = new Date();
+  startOfToday.setUTCHours(0, 0, 0, 0);
+
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("title, content")
+    .eq("category", "Technology")
+    .gte("published_at", startOfToday.toISOString());
+
+  if (!data) return [];
+
+  const titles: string[] = [];
+  for (const row of data as Array<{ title?: string; content: unknown }>) {
+    if (typeof row.title !== "string") continue;
+    if (!row.title.startsWith(DIGEST_TITLE_PREFIX)) continue;
+    if (!Array.isArray(row.content)) continue;
+    for (const section of row.content as Array<{
+      type?: string;
+      text?: string;
+    }>) {
+      if (
+        section.type === "heading" &&
+        section.text &&
+        !STORY_HEADING_BLOCKLIST.has(section.text.toLowerCase())
+      ) {
+        titles.push(section.text);
+      }
+    }
+  }
+  return titles;
 }

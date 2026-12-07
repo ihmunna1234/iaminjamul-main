@@ -2,10 +2,11 @@
   "name": "blog-agent",
   "version": "1.0.0",
   "type": "module",
-  "description": "AI blog agent that writes trending posts using Gemini and saves to Supabase",
+  "description": "AI daily-digest agent: summarises and analyses the day's top tech and AI stories with OpenAI and saves to Supabase",
   "scripts": {
     "start": "tsx blog-agent.ts",
-    "dry-run": "tsx blog-agent.ts --dry-run"
+    "dry-run": "tsx blog-agent.ts --dry-run",
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.8",
