@@ -68,7 +68,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-            className="z-10 flex flex-col justify-center text-center lg:text-left"
+            className="z-10 flex flex-col justify-center text-left lg:text-left"
           >
             <p className="text-[#FF5733] text-sm md:text-base font-bold uppercase tracking-wider mb-3 font-sans">
               Hello, I'm
@@ -78,7 +78,7 @@ export function HeroSection() {
             </h1>
 
             {/* Dynamic Profession */}
-            <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-center lg:justify-start">
+            <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-start lg:justify-start">
               <span className="text-[#666666]">And I'm a </span>
               <span className={`text-[#FF5733] ml-1.5 font-bold transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
                 }`}>
@@ -86,14 +86,14 @@ export function HeroSection() {
               </span>
             </p>
 
-            <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0 font-sans">
+            <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
               A versatile professional specializing in sales, education consulting,
               SEO, and web development. Turning ideas into functional, clean, and
               highly optimized digital experiences.
             </p>
 
             {/* Social Links */}
-            <div className="flex flex-wrap items-center gap-3 mb-8 justify-center lg:justify-start">
+            <div className="flex flex-wrap items-center gap-3 mb-8 justify-start lg:justify-start">
               <a
                 href="https://github.com/ihmunna1234"
                 target="_blank"
@@ -144,7 +144,7 @@ export function HeroSection() {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 justify-center lg:justify-start">
+            <div className="flex flex-wrap items-center gap-4 justify-start lg:justify-start">
               <button
                 onClick={handleContactClick}
                 className="px-8 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-bold text-sm rounded-lg transition-all duration-200 shadow-sm"
