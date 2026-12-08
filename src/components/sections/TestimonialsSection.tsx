@@ -65,19 +65,13 @@ export function TestimonialsSection() {
   }, [api]);
 
   return (
-    <section id="testimonials" className="py-14 bg-[#F9F9F7] text-[#121212] border-t border-black/5 relative overflow-hidden">
+    <section id="testimonials" className="py-16 md:py-24 bg-white text-ink relative overflow-hidden">
       <div className="container-narrow">
-        
+
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
-              Testimonials
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold flex flex-col gap-1">
-              <span className="font-serif font-medium text-[#121212] italic">Client</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Testimonials</span>
-            </h2>
+            <h2 className="section-title">Client testimonials</h2>
           </div>
 
           <div className="flex items-center gap-4">
@@ -86,8 +80,8 @@ export function TestimonialsSection() {
                 <button
                   key={index}
                   onClick={() => api?.scrollTo(index)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    index === current ? 'bg-[#FF5733] w-8 shadow-sm' : 'bg-black/10'
+                  className={`h-3 rounded-full transition-all duration-300 ${
+                    index === current ? 'bg-signal w-8' : 'bg-ink/10 w-3'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
@@ -109,15 +103,15 @@ export function TestimonialsSection() {
             <CarouselContent>
               {testimonials.map((testimonial, index) => (
                 <CarouselItem key={index}>
-                  <div className="bg-white border border-black/5 rounded-2xl sm:rounded-3xl p-5 sm:p-8 hover:border-[#FF5733]/30 hover:shadow-md transition-all duration-300 relative shadow-sm">
+                  <div className="flat-panel bg-white p-5 sm:p-8 relative">
                     <div className="flex flex-col md:flex-row gap-8">
                       <div className="flex-shrink-0">
                         <div className="relative">
-                          <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-[#FF5733]/10 ring-offset-2 sm:ring-offset-4 ring-offset-white mx-auto md:mx-0">
+                          <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-ink/10 ring-offset-2 sm:ring-offset-4 ring-offset-white mx-auto md:mx-0">
                             <img
                               src={testimonial.image}
                               alt={testimonial.name}
-                              className="w-full h-full object-cover animate-none"
+                              className="w-full h-full object-cover"
                             />
                           </div>
                         </div>
@@ -125,32 +119,32 @@ export function TestimonialsSection() {
 
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-3 mb-4 justify-center md:justify-start">
-                          <span className="text-xs text-[#666666]/50 uppercase font-medium">Reviews On</span>
+                          <span className="text-xs text-mute font-medium">Reviews on</span>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-[#FF5733]">{testimonial.platform}</span>
-                            <span className="text-xs text-[#666666]/50">
+                            <span className="font-bold text-sm text-signal-ink">{testimonial.platform}</span>
+                            <span className="text-xs text-mute">
                               4.9 / {testimonial.totalReviews} Reviews
                             </span>
                           </div>
                           <div className="flex gap-0.5 ml-2">
                             {[...Array(testimonial.rating)].map((_, i) => (
-                              <Star key={i} className="w-3.5 h-3.5 fill-[#FF5733] text-[#FF5733]" />
+                              <Star key={i} className="w-3.5 h-3.5 fill-signal text-signal" />
                             ))}
                           </div>
                         </div>
 
-                        <Quote className="w-10 h-10 text-[#FF5733]/10 mb-2 mx-auto md:mx-0" />
+                        <Quote className="w-10 h-10 text-ink/10 mb-2 mx-auto md:mx-0" />
 
-                        <p className="text-[#666666] text-sm md:text-base leading-relaxed mb-6 font-sans italic text-center md:text-left">
-                          "{testimonial.review}"
+                        <p className="text-mute text-sm md:text-base leading-relaxed mb-6 font-sans italic text-center md:text-left">
+                          &ldquo;{testimonial.review}&rdquo;
                         </p>
 
-                        <div className="flex items-center justify-between border-t border-black/5 pt-4">
+                        <div className="flex items-center justify-between border-t border-ink/10 pt-4">
                           <div className="text-left">
-                            <h4 className="font-bold text-[#121212] text-base">{testimonial.name}</h4>
-                            <p className="text-xs text-[#666666]/50 font-medium">{testimonial.role}</p>
+                            <h4 className="font-bold text-ink text-base">{testimonial.name}</h4>
+                            <p className="text-xs text-mute font-medium">{testimonial.role}</p>
                           </div>
-                          <span className="text-3xl font-black text-black/5 select-none font-sans">
+                          <span className="font-display text-3xl font-extrabold text-ink/10 select-none">
                             0{index + 1}
                           </span>
                         </div>
@@ -160,8 +154,8 @@ export function TestimonialsSection() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-0 lg:-left-12 border border-black/10 hover:bg-black/5 text-[#121212] bg-white hidden md:flex" />
-            <CarouselNext className="right-0 lg:-right-12 border border-black/10 hover:bg-black/5 text-[#121212] bg-white hidden md:flex" />
+            <CarouselPrevious className="left-0 lg:-left-12 border border-ink/10 hover:bg-ink/5 text-ink bg-white hidden md:flex" />
+            <CarouselNext className="right-0 lg:-right-12 border border-ink/10 hover:bg-ink/5 text-ink bg-white hidden md:flex" />
           </Carousel>
         </div>
 

@@ -37,28 +37,28 @@ const faqs = [
 
 export function FAQSection() {
   return (
-    <section id="faq" className="py-14 bg-white text-[#121212] border-t border-black/5 relative overflow-hidden">
+    <section id="faq" className="py-16 md:py-24 bg-white text-ink relative overflow-hidden">
       <div className="container-narrow">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+
           {/* Left side - Image with chat prompt */}
           <div className="relative">
-            <div className="bg-[#F9F9F7] border border-black/5 rounded-3xl p-4 md:p-6 relative overflow-hidden">
+            <div className="bg-paper border border-ink/10 p-4 md:p-6 relative overflow-hidden">
               <div className="aspect-square max-w-sm mx-auto relative">
                 <img
                   src={FaqPhoto}
                   alt="Consultant"
-                  className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
+                  className="w-full h-full object-cover rounded-2xl"
                 />
-                
+
                 {/* Chat bubble */}
                 <div className="hidden lg:block absolute top-4 right-0 translate-x-8 max-w-[220px]">
-                  <div className="bg-white text-[#121212] border border-black/5 rounded-2xl p-4 shadow-md">
-                    <p className="text-[10px] text-[#666666]/50 uppercase font-semibold mb-1">
+                  <div className="bg-white text-ink border border-ink/10 p-4">
+                    <p className="text-xs text-mute font-medium mb-1">
                       Need help?
                     </p>
                     <p className="text-xs font-bold leading-normal">
-                      Let's chat about your project!
+                      Let&rsquo;s chat about your project!
                     </p>
                   </div>
                   <div className="flex justify-end mt-2">
@@ -66,7 +66,8 @@ export function FAQSection() {
                       href="https://wa.me/966582822130"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 bg-[#FF5733] hover:bg-[#e04e2b] rounded-2xl flex items-center justify-center shadow-sm hover:scale-105 transition-all"
+                      aria-label="Chat on WhatsApp"
+                      className="w-12 h-12 bg-signal-ink hover:bg-signal rounded-md flex items-center justify-center transition-colors"
                     >
                       <MessageCircle className="w-5 h-5 text-white" />
                     </a>
@@ -78,25 +79,19 @@ export function FAQSection() {
 
           {/* Right side - FAQ */}
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
-              FAQ
-            </span>
-            <h2 className="text-3xl md:text-5xl font-bold flex flex-col gap-1 mb-8">
-              <span className="font-serif font-medium text-[#121212] italic">Frequently Asked</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Questions</span>
-            </h2>
+            <h2 className="section-title mb-8">Frequently asked questions</h2>
 
             <Accordion type="single" collapsible className="space-y-4">
               {faqs.map((faq, index) => (
                 <AccordionItem
                   key={index}
                   value={`item-${index}`}
-                  className="bg-[#F9F9F7] rounded-2xl border border-black/5 px-6 data-[state=open]:border-[#FF5733]/30 transition-all duration-200"
+                  className="bg-paper border border-ink/10 px-6 data-[state=open]:border-ink transition-colors duration-200"
                 >
-                  <AccordionTrigger className="text-left text-sm md:text-base font-bold hover:no-underline py-4 text-[#121212] hover:text-[#FF5733] transition-colors">
+                  <AccordionTrigger className="text-left text-sm md:text-base font-bold hover:no-underline py-4 text-ink hover:text-signal-ink transition-colors">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[#666666] text-xs md:text-sm font-sans leading-relaxed pb-4">
+                  <AccordionContent className="text-mute text-xs md:text-sm font-sans leading-relaxed pb-4">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

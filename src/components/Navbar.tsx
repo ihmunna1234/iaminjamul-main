@@ -59,7 +59,7 @@ export function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 backdrop-blur-md border-b border-black/5 shadow-sm py-3'
+          ? 'bg-paper/90 backdrop-blur-md border-b border-ink/10 py-3'
           : 'bg-transparent py-5'
       }`}
     >
@@ -76,7 +76,7 @@ export function Navbar() {
             }}
             className="cursor-pointer"
           >
-            <span className="font-sans text-xl md:text-2xl font-black text-[#121212] tracking-tight">
+            <span className="font-display text-xl md:text-2xl font-black text-ink tracking-tight">
               Injamul.Hoque
             </span>
           </button>
@@ -91,7 +91,7 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className="text-[#121212]/70 hover:text-[#FF5733] transition-colors duration-200 font-medium text-sm tracking-wide"
+                className="text-ink/70 hover:text-signal-ink transition-colors duration-200 font-medium text-sm tracking-wide"
               >
                 {item.name}
               </a>
@@ -102,7 +102,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center">
             <button
               onClick={() => handleNavClick('#contact')}
-              className="px-6 py-2 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300"
+              className="px-6 py-2 bg-ink hover:bg-signal-ink text-white font-semibold text-sm rounded-md transition-colors duration-300"
             >
               Contact Me
             </button>
@@ -111,7 +111,7 @@ export function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-[#121212]"
+            className="md:hidden p-2 text-ink"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -120,7 +120,7 @@ export function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in bg-white border border-black/5 rounded-xl p-4 shadow-lg">
+          <div className="md:hidden mt-4 pb-4 bg-white border border-ink/10 rounded-md p-4">
             <div className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <a
@@ -130,7 +130,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className="text-[#121212]/70 hover:text-[#FF5733] transition-colors duration-200 font-medium py-2"
+                  className="text-ink/70 hover:text-signal-ink transition-colors duration-200 font-medium py-2"
                 >
                   {item.name}
                 </a>
@@ -138,7 +138,7 @@ export function Navbar() {
 
               <button
                 onClick={() => handleNavClick('#contact')}
-                className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full"
+                className="mt-2 px-6 py-3 bg-ink hover:bg-signal-ink text-white font-semibold text-sm rounded-md transition-colors duration-300 w-full"
               >
                 Contact Me
               </button>
