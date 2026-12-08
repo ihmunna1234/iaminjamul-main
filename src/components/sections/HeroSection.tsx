@@ -95,9 +95,9 @@ export function HeroSection() {
           </div>
 
           {/* Right Column - Text Content */}
-          <div className="hero-name-in z-10 flex flex-col justify-center text-left">
+          <div className="hero-name-in z-10 flex flex-col justify-center text-left lg:text-left">
             <p className="text-mute text-sm md:text-base font-medium mb-3">
-              Hello, I&rsquo;m
+              Hello, I&apos;m
             </p>
             <h1
               className="font-display font-black text-ink leading-[0.95] mb-4"
@@ -107,22 +107,22 @@ export function HeroSection() {
             </h1>
 
             {/* Dynamic Profession — the one place mono is used (plan §5) */}
-            <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-start font-mono">
-              <span className="text-mute">And I&rsquo;m a&nbsp;</span>
+            <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-start lg:justify-start font-mono">
+              <span className="text-mute">And I&apos;m a&nbsp;</span>
               <span className={`text-signal-ink font-medium transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'}`}>
                 {professions[index]}
               </span>
               <span aria-hidden="true" className="caret-blink ml-1 inline-block w-[2px] h-[1.2em] bg-signal" />
             </p>
 
-            <p className="text-mute text-sm sm:text-base leading-relaxed mb-8 max-w-[62ch] font-sans">
+            <p className="text-mute text-sm sm:text-base leading-relaxed mb-8 max-w-[62ch] lg:mx-0 font-sans">
               A versatile professional specializing in sales, education consulting,
               SEO, and web development. Turning ideas into functional, clean, and
               highly optimized digital experiences.
             </p>
 
             {/* Social Links */}
-            <div className="flex flex-wrap items-center gap-3 mb-8 justify-start">
+            <div className="flex flex-wrap items-center gap-3 mb-8 justify-start lg:justify-start">
               <a
                 href="https://github.com/ihmunna1234"
                 target="_blank"
@@ -173,7 +173,7 @@ export function HeroSection() {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4 justify-start">
+            <div className="flex flex-wrap items-center gap-4 justify-start lg:justify-start">
               <button
                 onClick={handleContactClick}
                 className="px-8 py-3 bg-ink hover:bg-signal-ink text-white font-bold text-sm rounded-md transition-colors duration-200"
