@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Github, Globe, TrendingUp, Code, Palette } from 'lucide-react';
-import { ScrollReveal } from '../animations/ScrollReveal';
-import { AnimatedHeading } from '../animations/AnimatedHeading';
+import { Globe, TrendingUp, Code, Palette } from 'lucide-react';
 
 interface Project {
   id: string;
@@ -89,8 +87,8 @@ const categories = ['All', 'Website', 'SEO', 'Web App', 'E-commerce'];
 export function MyWorkSection() {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filteredProjects = selectedCategory === 'All' 
-    ? projects 
+  const filteredProjects = selectedCategory === 'All'
+    ? projects
     : projects.filter(project => project.category === selectedCategory);
 
   const getCategoryIcon = (category: string) => {
@@ -109,41 +107,30 @@ export function MyWorkSection() {
   };
 
   return (
-    <section id="works" className="py-14 bg-white text-[#121212] border-t border-black/5 relative overflow-hidden">
+    <section id="works" className="py-16 md:py-24 bg-white text-ink relative overflow-hidden">
       <div className="container-narrow">
-        
+
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <ScrollReveal delay={0.1}>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
-              Portfolio
-            </span>
-          </ScrollReveal>
-          <AnimatedHeading delay={0.2}>
-            <h2 className="text-3xl md:text-5xl font-bold flex flex-col items-center justify-center gap-1">
-              <span className="font-serif font-medium text-[#121212] italic">My</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Work</span>
-            </h2>
-          </AnimatedHeading>
-          <ScrollReveal delay={0.3}>
-            <p className="text-[#666666] text-sm md:text-base max-w-xl mx-auto mt-4 font-sans leading-relaxed">
-              Explore my latest projects and successful campaigns
-            </p>
-          </ScrollReveal>
+        <div className="text-left mb-10">
+          <h2 className="section-title">Work</h2>
+          <p className="text-mute text-sm md:text-base max-w-[62ch] mt-4 font-sans leading-relaxed">
+            Explore my latest projects and successful campaigns
+          </p>
         </div>
 
-        {/* Category Filter */}
-        <ScrollReveal delay={0.4} className="flex flex-wrap justify-center gap-3 mb-16">
+        {/* Category Filter — plain text buttons, ink underline for the active one */}
+        <div className="flex flex-wrap justify-start gap-x-6 gap-y-2 mb-12">
           {categories.map((category) => {
             const isActive = selectedCategory === category;
             return (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                aria-pressed={isActive}
+                className={`flex items-center gap-2 py-1 text-sm font-medium transition-colors border-b-2 ${
                   isActive
-                    ? 'bg-[#121212] text-white shadow-sm scale-105'
-                    : 'border border-black/10 text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] bg-transparent'
+                    ? 'border-signal text-ink'
+                    : 'border-transparent text-mute hover:text-ink'
                 }`}
               >
                 {category !== 'All' && getCategoryIcon(category)}
@@ -151,117 +138,91 @@ export function MyWorkSection() {
               </button>
             );
           })}
-        </ScrollReveal>
+        </div>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Project index — flat rows, no cards */}
+        <div>
           {filteredProjects.map((project, index) => (
-            <ScrollReveal key={project.id} delay={0.2 + index * 0.1} className="h-full">
-              <article
-                className="group h-full bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-md"
-              >
-                <div>
-                  {/* Project Image */}
-                  <div className="relative h-48 overflow-hidden bg-[#121212]/5 border-b border-black/5">
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-black/10">
-                        {getCategoryIcon(project.category)}
-                      </div>
-                    )}
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[#FF5733]/30 text-[#FF5733] bg-white/90 backdrop-blur-sm">
-                        {getCategoryIcon(project.category)}
-                        {project.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Project Details */}
-                  <div className="p-6">
-                    <h3 className="text-lg font-bold mb-3 text-[#121212] group-hover:text-[#FF5733] transition-colors">
-                      {project.title}
-                    </h3>
-                    <p className="text-[#666666] text-xs md:text-sm mb-4 leading-relaxed line-clamp-3">
-                      {project.description}
-                    </p>
-
-                    {/* Metrics (for SEO projects) */}
-                    {project.metrics && project.metrics.length > 0 && (
-                      <div className="grid grid-cols-3 gap-2 mb-4 p-3 bg-[#FF5733]/5 rounded-xl border border-[#FF5733]/10">
-                        {project.metrics.map((metric, idx) => (
-                          <div key={idx} className="text-center">
-                            <p className="text-base font-black text-[#FF5733]">{metric.value}</p>
-                            <p className="text-[10px] text-[#666666]/70 uppercase font-medium">{metric.label}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tags.slice(0, 3).map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[10px] px-2.5 py-1 bg-[#FF5733]/5 text-[#FF5733] border border-[#FF5733]/15 rounded-full font-medium"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {project.tags.length > 3 && (
-                        <span className="text-[10px] px-2 py-0.5 bg-black/5 text-[#666666] border border-black/5 rounded-full">
-                          +{project.tags.length - 3}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+            <article
+              key={project.id}
+              className={`flex flex-col sm:flex-row gap-5 sm:gap-8 py-8 ${index > 0 ? 'border-t border-ink/10' : ''}`}
+            >
+              {/* Thumbnail at the row's left (desktop) */}
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full sm:w-44 md:w-56 shrink-0 aspect-[3/2] object-cover rounded-2xl"
+                />
+              ) : (
+                <div className="w-full sm:w-44 md:w-56 shrink-0 aspect-[3/2] rounded-2xl bg-paper border border-ink/10 flex items-center justify-center text-mute">
+                  {getCategoryIcon(project.category)}
                 </div>
+              )}
 
-                {/* Action Links */}
-                <div className="p-6 pt-0 mt-4">
-                  <div className="flex gap-3 pt-4 border-t border-black/5">
+              <div className="min-w-0">
+                <p className="text-sm text-mute mb-1">{project.category}</p>
+                <h3 className="font-display text-xl font-bold mb-2 text-ink">
+                  {project.title}
+                </h3>
+                <p className="text-mute text-sm md:text-base mb-4 leading-relaxed max-w-[62ch]">
+                  {project.description}
+                </p>
+
+                {/* Metrics (for SEO projects) — values in Measure green */}
+                {project.metrics && project.metrics.length > 0 && (
+                  <div className="flex flex-wrap gap-x-8 gap-y-2 mb-4">
+                    {project.metrics.map((metric, idx) => (
+                      <div key={idx}>
+                        <p className="font-display text-xl font-extrabold text-measure">{metric.value}</p>
+                        <p className="text-xs text-mute">{metric.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Tags — plain text, comma separated */}
+                <p className="text-sm text-mute mb-4">
+                  {project.tags.join(', ')}
+                </p>
+
+                {/* Action Links — plain text links, underline on hover */}
+                {(project.liveUrl || project.githubUrl) && (
+                  <div className="flex gap-6">
                     {project.liveUrl && (
                       <button
-                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+                        className="text-sm font-medium text-ink underline-offset-4 hover:underline hover:text-signal-ink transition-colors"
                         onClick={() => window.open(project.liveUrl, '_blank')}
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
                         View Live
                       </button>
                     )}
                     {project.githubUrl && (
                       <button
-                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+                        className="text-sm font-medium text-ink underline-offset-4 hover:underline hover:text-signal-ink transition-colors"
                         onClick={() => window.open(project.githubUrl, '_blank')}
                       >
-                        <Github className="w-3.5 h-3.5" />
                         Code
                       </button>
                     )}
                   </div>
-                </div>
-              </article>
-            </ScrollReveal>
+                )}
+              </div>
+            </article>
           ))}
         </div>
 
         {/* Empty State */}
         {filteredProjects.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-[#666666] text-base mb-4">
+          <div className="py-20">
+            <p className="text-mute text-base mb-4">
               No projects found in this category yet.
             </p>
             <button
-              className="px-5 py-2.5 rounded-full border border-black/10 text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] text-xs font-bold uppercase tracking-wider"
+              className="text-sm font-medium text-ink underline-offset-4 hover:underline hover:text-signal-ink transition-colors"
               onClick={() => setSelectedCategory('All')}
             >
-              View All Projects
+              View all projects
             </button>
           </div>
         )}
