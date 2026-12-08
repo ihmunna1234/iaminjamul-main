@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Camera, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Photo {
@@ -79,12 +79,19 @@ export function PhotoGallerySection() {
   }, [activePhotoIndex]);
 
   return (
-    <section id="gallery" className="py-16 md:py-24 bg-paper text-ink relative overflow-hidden">
+    <section id="gallery" className="py-14 bg-white text-[#121212] border-t border-black/5 relative overflow-hidden">
       <div className="container-narrow relative z-10">
         {/* Section Header */}
-        <div className="text-left mb-12">
-          <h2 className="section-title">Moments &amp; memories</h2>
-          <p className="text-mute text-sm md:text-base max-w-[62ch] mt-4 font-sans leading-relaxed">
+        <div className="text-center mb-16 animate-fade-in">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
+            <Camera className="w-3.5 h-3.5 mr-1.5 inline-block" />
+            Photo Gallery
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold flex flex-col items-center justify-center gap-1">
+            <span className="font-serif font-medium text-[#121212] italic">Moments &</span>
+            <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Memories</span>
+          </h2>
+          <p className="text-[#666666] text-sm md:text-base max-w-xl mx-auto mt-4 font-sans leading-relaxed">
             A glimpse into my professional journey, events, and personal adventures
           </p>
         </div>
@@ -96,39 +103,45 @@ export function PhotoGallerySection() {
               key={photo.id}
               onClick={() => setActivePhotoIndex(index)}
               className={`
-                group relative overflow-hidden rounded-2xl cursor-pointer
-                transition-colors duration-200
-                hover:z-20 hover:border-2 hover:border-ink
+                group relative overflow-hidden rounded-lg cursor-pointer
+                ${index % 3 === 0 ? 'animate-float' : index % 3 === 1 ? 'animate-wave' : 'animate-bounce-subtle'}
+                ${index % 2 === 0 ? 'animate-rotate-3d' : 'animate-tilt'}
+                transition-all duration-700 ease-out
+                hover:scale-105 hover:z-20 hover:shadow-lg hover:-translate-y-1
                 ${getSizeClasses(photo.size)}
               `}
+              style={{ 
+                animationDelay: `${index * 0.05}s`,
+                animationDuration: `${4 + (index % 4)}s`,
+              }}
             >
               {/* Image Container */}
-              <div className="relative w-full h-full overflow-hidden bg-ink/5 border border-ink/10 rounded-2xl">
+              <div className="relative w-full h-full overflow-hidden bg-black/5 border border-black/5 rounded-lg">
                 <img
                   src={photo.url}
                   alt={photo.alt}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
                 
                 {/* Clean coral overlay border on hover */}
                 <div className="
                   absolute inset-0 
-                  border-2 border-transparent group-hover:border-ink rounded-2xl 
+                  border-2 border-transparent group-hover:border-[#FF5733]/40 rounded-lg 
                   transition-all duration-500
                 " />
 
                 {/* Corners */}
                 <div className="
                   absolute top-2 right-2 w-4 h-4 
-                  border-t border-r border-ink 
+                  border-t border-r border-[#FF5733] 
                   opacity-0 group-hover:opacity-100 
                   transition-all duration-500 
                   group-hover:w-6 group-hover:h-6
                 " />
                 <div className="
                   absolute bottom-2 left-2 w-4 h-4 
-                  border-b border-l border-ink 
+                  border-b border-l border-[#FF5733] 
                   opacity-0 group-hover:opacity-100 
                   transition-all duration-500
                   group-hover:w-6 group-hover:h-6

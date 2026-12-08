@@ -15,17 +15,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['IBM Plex Sans', 'sans-serif'],
-        display: ['Archivo', 'sans-serif'],
-        mono: ['IBM Plex Mono', 'monospace'],
+        sans: ['DM Sans', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
       },
       colors: {
-        paper: '#EDEFEC',
-        ink: '#17211D',
-        signal: '#FF5733',
-        'signal-ink': '#C23A17',
-        measure: '#22714F',
-        mute: '#5B6B64',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

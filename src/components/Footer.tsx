@@ -107,7 +107,7 @@ export function Footer(): ReactElement {
   };
 
   return (
-    <footer className="py-12 md:py-16 border-t border-white/10 bg-ink">
+    <footer className="py-12 md:py-16 border-t border-white/10 bg-[#121212]">
       <div className="container-wide">
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 md:gap-8">
           {/* Brand block */}
@@ -118,7 +118,7 @@ export function Footer(): ReactElement {
               onClick={handleHomeClick}
               className={`cursor-pointer text-center md:text-left ${FOCUS_RING} rounded`}
             >
-              <span className="font-display text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+              <span className="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
                 Injamul.Hoque
               </span>
             </button>
