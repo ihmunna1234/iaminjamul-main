@@ -79,7 +79,7 @@ export function BlogSection() {
 
                   {/* Content */}
                   <div className="p-6">
-                    <div className="flex items-center gap-2 text-[#666666]/50 text-[10px] font-mono mb-3">
+                    <div className="flex items-center gap-2 text-[#595959] text-[10px] font-mono mb-3">
                       <Calendar className="w-3.5 h-3.5" />
                       <span>{formatDate(post.date)}</span>
                     </div>

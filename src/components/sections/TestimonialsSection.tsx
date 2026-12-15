@@ -125,10 +125,10 @@ export function TestimonialsSection() {
 
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-3 mb-4 justify-center md:justify-start">
-                          <span className="text-xs text-[#666666]/50 uppercase font-medium">Reviews On</span>
+                          <span className="text-xs text-[#595959] uppercase font-medium">Reviews On</span>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-sm text-[#FF5733]">{testimonial.platform}</span>
-                            <span className="text-xs text-[#666666]/50">
+                            <span className="text-xs text-[#595959]">
                               4.9 / {testimonial.totalReviews} Reviews
                             </span>
                           </div>
@@ -148,7 +148,7 @@ export function TestimonialsSection() {
                         <div className="flex items-center justify-between border-t border-black/5 pt-4">
                           <div className="text-left">
                             <h4 className="font-bold text-[#121212] text-base">{testimonial.name}</h4>
-                            <p className="text-xs text-[#666666]/50 font-medium">{testimonial.role}</p>
+                            <p className="text-xs text-[#595959] font-medium">{testimonial.role}</p>
                           </div>
                           <span className="text-3xl font-black text-black/5 select-none font-sans">
                             0{index + 1}

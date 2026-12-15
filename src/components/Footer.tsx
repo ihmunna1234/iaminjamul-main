@@ -129,7 +129,7 @@ export function Footer(): ReactElement {
 
           {/* Quick Links */}
           <nav aria-label="Footer">
-            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50 text-center md:text-left">
+            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/75 text-center md:text-left">
               Quick Links
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col">
@@ -175,7 +175,7 @@ export function Footer(): ReactElement {
 
           {/* Connect / socials */}
           <div>
-            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/50 text-center md:text-left">
+            <h2 className="text-sm font-semibold tracking-widest uppercase text-white/75 text-center md:text-left">
               Connect
             </h2>
             <div className="mt-4 flex gap-3 justify-center md:justify-start">

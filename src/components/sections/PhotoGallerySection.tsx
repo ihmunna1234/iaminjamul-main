@@ -177,7 +177,7 @@ export function PhotoGallerySection() {
                 <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FF5733] font-sans">
                   Gallery Show
                 </span>
-                <span className="text-[11px] font-serif italic text-white/50 tracking-wider mt-0.5">
+                <span className="text-[11px] font-serif italic text-white/75 tracking-wider mt-0.5">
                   Frame {activePhotoIndex + 1} of {photos.length}
                 </span>
               </div>

@@ -37,14 +37,14 @@ export function Preloader() {
         </div>
 
         {/* Name Reveal */}
-        <motion.h1
+        <motion.p
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: 'easeOut' }}
           className="text-2xl sm:text-3xl font-serif italic text-white/95 tracking-[0.12em] text-center"
         >
           Injamul Hoque
-        </motion.h1>
+        </motion.p>
         
         {/* Subtitle */}
         <motion.p

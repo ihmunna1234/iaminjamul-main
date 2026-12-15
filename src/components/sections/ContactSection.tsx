@@ -104,7 +104,7 @@ export function ContactSection() {
                     <Mail className="w-5 h-5 text-[#FF5733]" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide">Email</p>
+                    <p className="text-[10px] text-[#595959] uppercase font-semibold tracking-wide">Email</p>
                     <a href="mailto:ihmunna1234@gmail.com" className="font-bold text-sm text-[#121212] hover:text-[#FF5733] transition-colors block">
                       ihmunna1234@gmail.com
                     </a>
@@ -119,7 +119,7 @@ export function ContactSection() {
                     <Phone className="w-5 h-5 text-[#FF5733]" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide">Phone</p>
+                    <p className="text-[10px] text-[#595959] uppercase font-semibold tracking-wide">Phone</p>
                     <a href="tel:+966582822130" className="font-bold text-sm text-[#121212] hover:text-[#FF5733] transition-colors">
                       +966 582 822 130
                     </a>
@@ -131,7 +131,7 @@ export function ContactSection() {
                     <MapPin className="w-5 h-5 text-[#FF5733]" />
                   </div>
                   <div>
-                    <p className="text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide">Location</p>
+                    <p className="text-[10px] text-[#595959] uppercase font-semibold tracking-wide">Location</p>
                     <p className="font-bold text-sm text-[#121212]">Makkah, Saudi Arabia</p>
                   </div>
                 </div>
@@ -158,7 +158,7 @@ export function ContactSection() {
               <div className="grid gap-5">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="name" className="block text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide mb-2">
+                    <label htmlFor="name" className="block text-[10px] text-[#595959] uppercase font-semibold tracking-wide mb-2">
                       Your Name
                     </label>
                     <input
@@ -172,7 +172,7 @@ export function ContactSection() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide mb-2">
+                    <label htmlFor="email" className="block text-[10px] text-[#595959] uppercase font-semibold tracking-wide mb-2">
                       Your Email
                     </label>
                     <input
@@ -189,7 +189,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide mb-2">
+                  <label htmlFor="subject" className="block text-[10px] text-[#595959] uppercase font-semibold tracking-wide mb-2">
                     Subject
                   </label>
                   <input
@@ -204,7 +204,7 @@ export function ContactSection() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-[10px] text-[#666666]/50 uppercase font-semibold tracking-wide mb-2">
+                  <label htmlFor="message" className="block text-[10px] text-[#595959] uppercase font-semibold tracking-wide mb-2">
                     Message
                   </label>
                   <textarea

@@ -179,7 +179,7 @@ export default function BlogPost() {
           {/* Related Posts */}
           {relatedPosts.length > 0 && (
             <div className="mt-16 pt-12 border-t border-border">
-              <h3 className="text-2xl font-bold mb-8">Related Articles</h3>
+              <h2 className="text-2xl font-bold mb-8">Related Articles</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {relatedPosts.map((relatedPost) => (
                   <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="group">
@@ -193,9 +193,9 @@ export default function BlogPost() {
                       </div>
                       <div className="p-4">
                         <span className="text-xs text-primary">{relatedPost.category}</span>
-                        <h4 className="font-semibold mt-2 line-clamp-2 group-hover:text-primary transition-colors">
+                        <h3 className="font-semibold mt-2 line-clamp-2 group-hover:text-primary transition-colors">
                           {relatedPost.title}
-                        </h4>
+                        </h3>
                       </div>
                     </div>
                   </Link>

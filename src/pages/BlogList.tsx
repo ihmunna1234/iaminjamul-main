@@ -79,7 +79,7 @@ export default function BlogList() {
                   key={category}
                   variant={selectedCategory === category ? 'default' : 'outline'}
                   onClick={() => setSelectedCategory(category)}
-                  className="whitespace-nowrap"
+                  className="whitespace-nowrap min-h-[44px]"
                 >
                   {category}
                 </Button>
@@ -89,7 +89,7 @@ export default function BlogList() {
 
           {/* Loading state */}
           {isLoading && (
-            <div className="flex justify-center items-center py-24">
+            <div className="flex justify-center items-center py-24 min-h-[640px]">
               <div className="flex flex-col items-center gap-4">
                 <Loader2 className="w-10 h-10 text-primary animate-spin" />
                 <p className="text-muted-foreground">Loading latest articles...</p>
@@ -120,11 +120,11 @@ export default function BlogList() {
                   onClick={() => handleBlogClick(post.id)}
                 >
                   {/* Image */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-48 aspect-[16/9] overflow-hidden bg-muted">
                     <img
                       src={post.image}
                       alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      width={640} height={360} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute top-4 left-4">
                       <span className="section-badge text-xs">{post.category}</span>
@@ -137,9 +137,9 @@ export default function BlogList() {
                       <Calendar className="w-4 h-4" />
                       <span>{formatDate(post.date)}</span>
                     </div>
-                    <h3 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
+                    <h2 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
                       {post.title}
-                    </h3>
+                    </h2>
                     <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                       {post.excerpt}
                     </p>
@@ -147,7 +147,7 @@ export default function BlogList() {
                       <span className="text-xs text-muted-foreground">{post.readTime}</span>
                       <Button
                         variant="ghost"
-                        className="p-0 h-auto text-primary hover:text-primary/80 group/btn"
+                        className="px-2 py-2 min-h-[44px] h-auto text-primary hover:text-primary/80 group/btn"
                         onClick={(e) => {
                           e.stopPropagation();
                           handleBlogClick(post.id);

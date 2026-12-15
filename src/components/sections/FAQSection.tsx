@@ -54,7 +54,7 @@ export function FAQSection() {
                 {/* Chat bubble */}
                 <div className="hidden lg:block absolute top-4 right-0 translate-x-8 max-w-[220px]">
                   <div className="bg-white text-[#121212] border border-black/5 rounded-2xl p-4 shadow-md">
-                    <p className="text-[10px] text-[#666666]/50 uppercase font-semibold mb-1">
+                    <p className="text-[10px] text-[#595959] uppercase font-semibold mb-1">
                       Need help?
                     </p>
                     <p className="text-xs font-bold leading-normal">

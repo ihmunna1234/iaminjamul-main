@@ -119,7 +119,7 @@ export function CertificationsSection() {
                 <p className="text-xs text-[#666666] mb-1 font-medium">
                   {cert.issuer}
                 </p>
-                <p className="text-[10px] text-[#666666]/50 font-mono">
+                <p className="text-[10px] text-[#595959] font-mono">
                   {cert.date}
                 </p>
               </div>
@@ -166,14 +166,14 @@ export function CertificationsSection() {
                   <div className="flex items-center gap-3 p-4 bg-[#F9F9F7] border border-black/5 rounded-xl">
                     <Building2 className="w-5 h-5 text-[#FF5733]" />
                     <div>
-                      <p className="text-[10px] text-[#666666]/50 uppercase font-medium">Issued By</p>
+                      <p className="text-[10px] text-[#595959] uppercase font-medium">Issued By</p>
                       <p className="font-bold text-sm text-[#121212]">{selectedCert.issuer}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-[#F9F9F7] border border-black/5 rounded-xl">
                     <Calendar className="w-5 h-5 text-[#FF5733]" />
                     <div>
-                      <p className="text-[10px] text-[#666666]/50 uppercase font-medium">Issue Date</p>
+                      <p className="text-[10px] text-[#595959] uppercase font-medium">Issue Date</p>
                       <p className="font-bold text-sm text-[#121212]">{selectedCert.date}</p>
                     </div>
                   </div>
@@ -182,7 +182,7 @@ export function CertificationsSection() {
                 {/* Description */}
                 {selectedCert.description && (
                   <div>
-                    <h3 className="font-bold text-sm uppercase tracking-wide text-[#666666]/50 mb-2 font-sans">About This Certification</h3>
+                    <h3 className="font-bold text-sm uppercase tracking-wide text-[#595959] mb-2 font-sans">About This Certification</h3>
                     <p className="text-[#666666] text-sm leading-relaxed font-sans">
                       {selectedCert.description}
                     </p>
@@ -192,7 +192,7 @@ export function CertificationsSection() {
                 {/* Skills */}
                 {selectedCert.skills && selectedCert.skills.length > 0 && (
                   <div>
-                    <h3 className="font-bold text-sm uppercase tracking-wide text-[#666666]/50 mb-3 flex items-center gap-2 font-sans">
+                    <h3 className="font-bold text-sm uppercase tracking-wide text-[#595959] mb-3 flex items-center gap-2 font-sans">
                       <CheckCircle2 className="w-4 h-4 text-[#FF5733]" />
                       Skills Covered
                     </h3>
@@ -213,13 +213,13 @@ export function CertificationsSection() {
                 <div className="border-t border-black/5 pt-6 space-y-3">
                   {selectedCert.credentialId && (
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#666666]/50 uppercase font-medium">Credential ID</span>
+                      <span className="text-[#595959] uppercase font-medium">Credential ID</span>
                       <span className="font-mono font-bold text-[#121212]">{selectedCert.credentialId}</span>
                     </div>
                   )}
                   {selectedCert.validUntil && (
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-[#666666]/50 uppercase font-medium">Valid Until</span>
+                      <span className="text-[#595959] uppercase font-medium">Valid Until</span>
                       <span className="font-bold text-[#121212]">{selectedCert.validUntil}</span>
                     </div>
                   )}

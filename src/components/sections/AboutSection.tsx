@@ -97,7 +97,7 @@ export function AboutSection() {
                 {/* Progress bar */}
                 <div className="mt-auto pt-4 border-t border-black/5">
                   <div className="flex justify-between text-xs mb-2">
-                    <span className="text-[#666666]/50">Proficiency</span>
+                    <span className="text-[#595959]">Proficiency</span>
                     <span className="font-semibold text-[#FF5733]">{skill.percentage}%</span>
                   </div>
                   <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
