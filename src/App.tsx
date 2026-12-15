@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import BlogList from "./pages/BlogList";
 import BlogPost from "./pages/BlogPost";
+import ServicePage from "./pages/ServicePage";
 
 import NotFound from "./pages/NotFound";
 
@@ -21,6 +22,8 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/seo-services-saudi-arabia" element={<ServicePage kind="seo" />} />
+          <Route path="/web-development-saudi-arabia" element={<ServicePage kind="web" />} />
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
 

@@ -4,6 +4,7 @@ import { Preloader } from '@/components/Preloader';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
 import { AboutSection } from '@/components/sections/AboutSection';
+import { SaudiServicesSection } from '@/components/sections/SaudiServicesSection';
 import { ExperienceSection } from '@/components/sections/ExperienceSection';
 import { MyWorkSection } from '@/components/sections/MyWorkSection';
 import { CertificationsSection } from '@/components/sections/CertificationsSection';
@@ -48,6 +49,7 @@ const Index = () => {
         <main>
           <HeroSection />
           <AboutSection />
+          <SaudiServicesSection />
           <ExperienceSection />
           <MyWorkSection />
           <CertificationsSection />

@@ -18,14 +18,14 @@ const skills = [
   },
   {
     icon: Search,
-    title: 'SEO',
-    description: 'Driving organic growth through technical SEO, content optimization, and link building strategies.',
+    title: 'SEO Services Saudi Arabia',
+    description: 'SEO services in Saudi Arabia: technical SEO, local SEO, AI SEO/AEO, content optimization, and link building.',
     percentage: 88,
   },
   {
     icon: Code,
-    title: 'Web Development',
-    description: 'Building modern, responsive websites using React, TypeScript, and cutting-edge technologies.',
+    title: 'Web Developer Saudi Arabia',
+    description: 'Web development in Saudi Arabia: modern, responsive React, TypeScript, and WordPress websites.',
     percentage: 82,
   },
 ];

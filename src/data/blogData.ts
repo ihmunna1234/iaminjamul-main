@@ -18,6 +18,53 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    id: 'ai-seo-aeo-saudi-arabia',
+    title: 'AI SEO and AEO in Saudi Arabia: How Businesses Get Found in AI Answers',
+    excerpt: 'AI SEO and AEO in Saudi Arabia explained: answer-first content, schema, and llms.txt so Google and AI tools can find and cite your business.',
+    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
+    author: 'Injamul Hoque', authorRole: 'SEO Consultant in Saudi Arabia', readTime: '5 min read',
+    tags: ['AI SEO Saudi Arabia', 'AEO', 'SEO services Saudi Arabia'],
+    content: [
+      { type: 'paragraph', text: 'Search in Saudi Arabia is changing. Customers still use Google, but they also ask AI tools for recommendations. AI SEO and AEO (Answer Engine Optimization) help your business appear in both.' },
+      { type: 'heading', text: 'What AI SEO / AEO Means' },
+      { type: 'paragraph', text: 'AEO means structuring your website so AI systems can understand who you are, what you offer, and where you offer it — then cite you in answers. Clear headings, direct answers, structured data, and an llms.txt file all help.' },
+      { type: 'heading', text: 'Practical Steps for Saudi Businesses' },
+      { type: 'list', items: ['Answer real customer questions directly at the top of each page', 'Add Person, Organization, and Service schema with Saudi Arabia service area', 'Publish an llms.txt file summarizing your business for AI crawlers', 'Keep titles and headings keyword-led, for example SEO services Saudi Arabia', 'Build local proof: reviews, case studies, and consistent business details'] },
+      { type: 'paragraph', text: 'Businesses in Saudi Arabia that fix technical SEO and add AEO basics now will be easier for both Google and AI tools to recommend.' },
+    ],
+  },
+  {
+    id: 'local-seo-saudi-arabia',
+    title: 'Local SEO in Saudi Arabia: A Practical Guide for Small Businesses',
+    excerpt: 'Local SEO in Saudi Arabia: Google Business Profile, local keywords, reviews, and location pages that bring nearby customers to your business.',
+    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
+    author: 'Injamul Hoque', authorRole: 'SEO Consultant in Saudi Arabia', readTime: '5 min read',
+    tags: ['Local SEO Saudi Arabia', 'SEO services Saudi Arabia', 'Google Business Profile'],
+    content: [
+      { type: 'paragraph', text: 'Most local customers in Saudi Arabia search on Google Maps and mobile search first. Local SEO makes sure your business shows up when they do.' },
+      { type: 'heading', text: 'The Local SEO Basics' },
+      { type: 'list', items: ['Complete Google Business Profile with correct category, hours, and photos', 'Use Saudi Arabia and city keywords naturally in titles and headings', 'Collect and reply to customer reviews', 'Keep name, address, and phone consistent everywhere', 'Add a fast, mobile-friendly website linked from your profile'] },
+      { type: 'paragraph', text: 'Local SEO in Saudi Arabia is not complicated, but it must be consistent. Small fixes, done properly, bring steady calls and visits.' },
+    ],
+  },
+  {
+    id: 'wordpress-react-web-development-saudi-arabia',
+    title: 'WordPress vs React for Web Development in Saudi Arabia',
+    excerpt: 'WordPress or React for your business website in Saudi Arabia? A web developer in Saudi Arabia explains cost, speed, SEO, and when to choose each.',
+    date: '2026-12-15', category: 'Web Development', image: '/images/blog/marketing.png',
+    author: 'Injamul Hoque', authorRole: 'Web Developer in Saudi Arabia', readTime: '5 min read',
+    tags: ['Web developer Saudi Arabia', 'WordPress developer', 'React developer'],
+    content: [
+      { type: 'paragraph', text: 'Choosing between WordPress and React is a common question in web development in Saudi Arabia. Both can rank well and convert visitors — the right choice depends on your goals.' },
+      { type: 'heading', text: 'When WordPress Fits' },
+      { type: 'paragraph', text: 'WordPress fits business sites, blogs, and shops that need easy updates by non-technical staff, with themes and plugins to move fast.' },
+      { type: 'heading', text: 'When React Fits' },
+      { type: 'paragraph', text: 'React fits custom web apps, dashboards, booking systems, and sites where speed and unique design matter most.' },
+      { type: 'paragraph', text: 'Whichever you choose, build SEO in from day one: fast loading, clear headings, schema, and keyword-led pages for Saudi Arabia searches.' },
+    ],
+  },
+
+  {
     id: '1',
     title: 'The Future of Digital Marketing in 2025',
     excerpt: 'Explore the latest trends in digital marketing and how businesses can adapt to stay ahead of the competition.',

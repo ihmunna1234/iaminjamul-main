@@ -75,6 +75,7 @@ export function HeroSection() {
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
               Injamul Hoque
+              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#FF5733] mt-3">Web Developer &amp; SEO Services Saudi Arabia</span>
             </h1>
 
             {/* Dynamic Profession */}
@@ -87,9 +88,8 @@ export function HeroSection() {
             </p>
 
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
-              A versatile professional specializing in sales, education consulting,
-              SEO, and web development. Turning ideas into functional, clean, and
-              highly optimized digital experiences.
+              Web developer in Saudi Arabia offering SEO services in Saudi Arabia.
+              Turning ideas into functional, clean, and highly optimized digital experiences.
             </p>
 
             {/* Social Links */}
