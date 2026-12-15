@@ -9,7 +9,7 @@ const swap = (html, {title, desc, url, body}) => html
   .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${desc}$2`)
   .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
   .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`)
-  .replace(/<div id="root">[\s\S]*?<\/div>\s*<script type="module"/, `<div id="root">${body}</div>\n    <script type="module"`);
+  .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${body}</div>`);
 writeFileSync('dist/blogs.html', swap(home, {
   title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
   desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
