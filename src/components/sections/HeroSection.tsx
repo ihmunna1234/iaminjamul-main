@@ -75,7 +75,6 @@ export function HeroSection() {
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
               Injamul Hoque
-              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#FF5733] mt-3">Web Developer &amp; SEO Services Saudi Arabia</span>
             </h1>
 
             {/* Dynamic Profession */}
