@@ -38,14 +38,14 @@ export function AboutSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <ScrollReveal delay={0.1}>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4 font-sans">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4 font-sans">
               About Me
             </span>
           </ScrollReveal>
           <AnimatedHeading delay={0.2}>
             <h2 className="text-3xl md:text-5xl font-bold flex flex-col items-center justify-center gap-1">
               <span className="font-serif font-medium text-[#121212] italic">Know More</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">About Me</span>
+              <span className="font-sans font-black uppercase tracking-tight text-[#C93A1E]">About Me</span>
             </h2>
           </AnimatedHeading>
         </div>
@@ -59,7 +59,7 @@ export function AboutSection() {
           ].map((stat, i) => (
             <ScrollReveal key={stat.label} delay={0.3 + i * 0.1}>
               <div className="bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-6 text-center min-w-[160px] transition-all duration-300 shadow-sm hover:shadow-md">
-                <p className="text-4xl md:text-5xl font-black text-[#FF5733] mb-2 font-sans">{stat.value}</p>
+                <p className="text-4xl md:text-5xl font-black text-[#C93A1E] mb-2 font-sans">{stat.value}</p>
                 <p className="text-[#666666] text-xs md:text-sm font-medium">{stat.label}</p>
               </div>
             </ScrollReveal>
@@ -86,7 +86,7 @@ export function AboutSection() {
               <div className="bg-white border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:-translate-y-1 h-full shadow-sm">
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-[#FF5733]/10 border border-[#FF5733]/20 flex items-center justify-center mb-5">
-                    <skill.icon className="w-6 h-6 text-[#FF5733]" />
+                    <skill.icon className="w-6 h-6 text-[#C93A1E]" />
                   </div>
                   <h3 className="text-lg font-bold mb-2 text-[#121212]">{skill.title}</h3>
                   <p className="text-[#666666] text-xs md:text-sm mb-6 leading-relaxed">
@@ -98,7 +98,7 @@ export function AboutSection() {
                 <div className="mt-auto pt-4 border-t border-black/5">
                   <div className="flex justify-between text-xs mb-2">
                     <span className="text-[#595959]">Proficiency</span>
-                    <span className="font-semibold text-[#FF5733]">{skill.percentage}%</span>
+                    <span className="font-semibold text-[#C93A1E]">{skill.percentage}%</span>
                   </div>
                   <div className="h-1.5 bg-black/5 rounded-full overflow-hidden">
                     <motion.div

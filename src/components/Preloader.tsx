@@ -62,7 +62,7 @@ export function Preloader() {
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}
             transition={{ duration: 0.8, ease: 'easeInOut' }}
-            className="absolute top-0 left-0 h-full bg-[#FF5733] shadow-[0_0_8px_#FF5733]"
+            className="absolute top-0 left-0 h-full bg-[#C93A1E] shadow-[0_0_8px_#FF5733]"
           />
         </div>
       </div>

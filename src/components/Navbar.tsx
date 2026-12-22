@@ -94,7 +94,7 @@ export function Navbar() {
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className="text-[#121212]/70 hover:text-[#FF5733] transition-colors duration-200 font-medium text-sm tracking-wide"
+                className="text-[#121212]/70 hover:text-[#C93A1E] transition-colors duration-200 font-medium text-sm tracking-wide"
               >
                 {item.name}
               </a>
@@ -106,7 +106,7 @@ export function Navbar() {
             <a
               href="/#contact"
               onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-              className="px-6 py-2 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300"
+              className="px-6 py-2 bg-[#121212] hover:bg-[#C93A1E] text-white font-semibold text-sm rounded-lg transition-all duration-300"
             >
               Contact Me
             </a>
@@ -134,7 +134,7 @@ export function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className="text-[#121212]/70 hover:text-[#FF5733] transition-colors duration-200 font-medium py-2"
+                  className="text-[#121212]/70 hover:text-[#C93A1E] transition-colors duration-200 font-medium py-2"
                 >
                   {item.name}
                 </a>
@@ -143,7 +143,7 @@ export function Navbar() {
               <a
                 href="/#contact"
                 onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-                className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full text-center"
+                className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#C93A1E] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full text-center"
               >
                 Contact Me
               </a>
