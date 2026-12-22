@@ -4,6 +4,7 @@ import { Calendar, Clock, Share2, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { AuthorBlock } from '@/components/AuthorBlock';
 import { useBlogPost, useBlogPosts } from '@/hooks/useBlogPosts';
 import { setPageMeta, injectSchema, breadcrumbSchema, blogPath, metaDescription } from '@/lib/seo';
 
@@ -155,12 +156,17 @@ export default function BlogPost() {
 
           {/* Author */}
           <div className="flex items-center gap-4 mb-12 pb-8 border-b border-border">
-            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-semibold text-lg">
-              {post.author.charAt(0)}
-            </div>
+            <img
+              src="/gallery/profile-photo-CKHWKAEt.jpg"
+              alt={`${post.author} — ${post.authorRole}`}
+              width={48}
+              height={48}
+              loading="lazy"
+              className="w-12 h-12 rounded-full object-cover border border-border"
+            />
             <div>
               <p className="font-semibold">{post.author}</p>
-              <p className="text-sm text-muted-foreground">{post.authorRole}</p>
+              <p className="text-sm text-muted-foreground">{post.authorRole} · Saudi Arabia</p>
             </div>
           </div>
 
@@ -188,6 +194,11 @@ export default function BlogPost() {
                 )}
               </div>
             ))}
+          </div>
+
+          {/* Author/entity block: photo, role, Saudi Arabia, profile links */}
+          <div className="mt-12">
+            <AuthorBlock />
           </div>
 
           {/* Tags */}

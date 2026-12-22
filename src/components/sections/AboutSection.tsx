@@ -2,6 +2,7 @@ import { Bot, TrendingUp, Search, Code } from 'lucide-react';
 import { ScrollReveal } from '../animations/ScrollReveal';
 import { AnimatedHeading } from '../animations/AnimatedHeading';
 import { motion } from 'framer-motion';
+import { AuthorBlock } from '../AuthorBlock';
 
 const skills = [
   {
@@ -67,12 +68,17 @@ export function AboutSection() {
         </div>
 
         {/* About Content */}
-        <ScrollReveal delay={0.4} className="max-w-3xl mx-auto text-center mb-20">
+        <ScrollReveal delay={0.4} className="max-w-3xl mx-auto text-center mb-10">
           <p className="text-[#666666] text-base md:text-lg leading-relaxed font-sans">
             I am a Web Developer, SEO and AI Expert. I combine fast, modern websites with technical
             SEO, AI SEO/AEO, and practical AI automation so businesses across Saudi Arabia get found on
             Google and in AI answers — and turn that visibility into enquiries, bookings, and sales.
           </p>
+        </ScrollReveal>
+
+        {/* Author/entity block: photo, role, Saudi Arabia, profile links */}
+        <ScrollReveal delay={0.45} className="max-w-3xl mx-auto mb-20">
+          <AuthorBlock />
         </ScrollReveal>
 
         {/* Skills Grid */}
