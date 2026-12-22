@@ -8,6 +8,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 const BlogList = lazy(() => import("./pages/BlogList"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
+const Admin = lazy(() => import("./pages/Admin"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -30,6 +31,7 @@ const App = () => (
           <Route path="/blog/:id" element={<BlogPost />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </Suspense>
