@@ -35,9 +35,10 @@ async function fetchAllPosts(): Promise<BlogPost[]> {
     return staticBlogPosts;
   }
 
+  // List view only: skip the heavy `content` column for every post.
   const { data, error } = await supabase
     .from('blog_posts')
-    .select('*')
+    .select('id,slug,title,excerpt,published_at,updated_at,category,image,author,author_role,read_time,tags')
     .order('published_at', { ascending: false });
 
   if (error) {
@@ -80,6 +81,9 @@ export function useBlogPosts() {
   return useQuery({
     queryKey: ['blog-posts'],
     queryFn: fetchAllPosts,
+    // Render instantly from bundled posts; Supabase data replaces them when it arrives.
+    // (Before this, /blogs showed a spinner until the Supabase round-trip finished.)
+    placeholderData: staticBlogPosts,
     staleTime: 5 * 60 * 1000,    // 5 minutes — don't refetch too often
     gcTime: 30 * 60 * 1000,      // Keep in cache for 30 minutes
     retry: 1,
