@@ -53,7 +53,12 @@ async function fetchAllPosts(): Promise<BlogPost[]> {
   }
 
   // Hide placeholder rows that were never finished (DB row itself is untouched)
-  return data.map(mapRow).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
+  const supabasePosts = data.map(mapRow).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
+  // Static posts are real published articles too — merge them in so /blogs
+  // lists every post. Supabase wins on slug/id/title clash.
+  const seen = new Set(supabasePosts.flatMap((x) => [x.slug, x.id, x.title.toLowerCase()]).filter(Boolean));
+  const extra = staticBlogPosts.filter((x) => ![x.slug, x.id, x.title.toLowerCase()].some((k) => k && seen.has(k)));
+  return [...supabasePosts, ...extra].sort((a, b) => b.date.localeCompare(a.date));
 }
 
 // ─── Fetch single post by id ─────────────────────────────────────────────────

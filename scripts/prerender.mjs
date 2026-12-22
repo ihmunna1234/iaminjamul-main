@@ -119,7 +119,7 @@ async function fetchPosts() {
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length) {
           console.log(`prerender: ${rows.length} posts from Supabase`);
-          return rows.map((r) => ({
+          const supabasePosts = rows.map((r) => ({
             id: String(r.id),
             rawSlug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug : '',
             slug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug.replace(/-\d{10,}$/, '') : '',
@@ -130,6 +130,13 @@ async function fetchPosts() {
             image: String(r.image || ''), tags: Array.isArray(r.tags) ? r.tags : [],
             content: Array.isArray(r.content) ? r.content : [],
           }));
+          // Static posts (blogData.ts) are real published articles too —
+          // merge them in so every post gets a prerendered shell, sitemap
+          // entry and llms.txt line. Supabase wins on slug/id/title clash.
+          const seen = new Set(supabasePosts.flatMap((x) => [x.slug, x.id, x.title.toLowerCase()]).filter(Boolean));
+          const extra = staticPosts().filter((x) => ![x.slug, x.id, x.title.toLowerCase()].some((k) => k && seen.has(k)));
+          console.log(`prerender: + ${extra.length} static posts merged`);
+          return [...supabasePosts, ...extra];
         }
       }
       console.warn('prerender: Supabase fetch not usable, using static blogData');
@@ -137,7 +144,11 @@ async function fetchPosts() {
       console.warn('prerender: Supabase fetch failed, using static blogData:', e.message);
     }
   }
-  // Static fallback: parse id/title/excerpt/date/category/image from blogData.ts
+  return staticPosts();
+}
+
+function staticPosts() {
+  // Parse id/title/excerpt/date/category/image from blogData.ts
   const src = readFileSync('src/data/blogData.ts', 'utf8');
   const posts = [];
   const re = /id:\s*'([^']+)',(?:\s*slug:\s*'([^']+)',)?\s*\n?\s*title:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*excerpt:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*date:\s*'([^']+)'(?:,\s*category:\s*'([^']+)')?(?:,\s*image:\s*'([^']+)')?/g;
