@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { levenshteinSimilarity } from "../src/similarity.js";
+import {
+  levenshteinSimilarity,
+  isNearDuplicateTitle,
+  topicSimilarity,
+} from "../src/similarity.js";
 
 describe("levenshteinSimilarity", () => {
   it("returns 1 for identical strings", () => {
@@ -38,5 +42,34 @@ describe("levenshteinSimilarity", () => {
     assert.equal(levenshteinSimilarity("", ""), 1);
     assert.equal(levenshteinSimilarity("", "something"), 0);
     assert.equal(levenshteinSimilarity("something", ""), 0);
+  });
+});
+
+describe("isNearDuplicateTitle", () => {
+  it("catches the same topic reworded (the duplicate-cluster bug)", () => {
+    assert.equal(
+      isNearDuplicateTitle(
+        "How AI is Transforming SEO Strategy in 2026",
+        "AI SEO strategies for 2026"
+      ),
+      true
+    );
+    assert.equal(
+      isNearDuplicateTitle(
+        "The Future of Freelancing: Opportunities in the Digital Economy",
+        "Freelancing opportunities in the digital economy"
+      ),
+      true
+    );
+  });
+
+  it("keeps genuinely different topics apart", () => {
+    assert.equal(
+      isNearDuplicateTitle("React 20 ships", "Freelance rates rise in 2026"),
+      false
+    );
+    assert.ok(
+      topicSimilarity("Google updates search ranking", "Startup funding rebounds") <= 0.5
+    );
   });
 });

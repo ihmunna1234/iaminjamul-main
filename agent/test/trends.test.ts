@@ -16,26 +16,9 @@ describe("fetchTrendingTopics", () => {
     globalThis.fetch = origFetch;
   });
 
-  it("returns evergreen fallback topics when NEWS_API_KEY is not set", async () => {
+  it("returns NO topics when NEWS_API_KEY is not set (no evergreen repeats)", async () => {
     const topics = await fetchTrendingTopics(3);
-    assert.equal(topics.length, 3);
-    for (const t of topics) {
-      assert.ok(t.title.length > 0);
-      assert.ok(t.description.length > 0);
-      assert.equal(t.source, "Evergreen");
-      assert.ok(t.category.length > 0);
-    }
-  });
-
-  it("fallback topics never mention Gemini", async () => {
-    const topics = await fetchTrendingTopics(6);
-    const text = JSON.stringify(topics).toLowerCase();
-    assert.ok(!text.includes("gemini"), "fallback text must not mention Gemini");
-  });
-
-  it("respects the requested count", async () => {
-    const topics = await fetchTrendingTopics(2);
-    assert.equal(topics.length, 2);
+    assert.deepEqual(topics, []);
   });
 
   it("filters NewsAPI articles to niche-relevant ones", async () => {
@@ -75,13 +58,60 @@ describe("fetchTrendingTopics", () => {
     assert.equal(calls.length, 3, "fetches technology, business and general");
   });
 
-  it("falls back to evergreen topics when NewsAPI fails", async () => {
+  it("deduplicates the same story arriving from multiple categories", async () => {
+    process.env.NEWS_API_KEY = "test-key";
+    globalThis.fetch = (async () => {
+      return {
+        ok: true,
+        json: async () => ({
+          articles: [
+            {
+              title: "Google AI search update rolls out",
+              description: "Google changes AI search results for websites",
+              source: { name: "TechNews" },
+            },
+            {
+              title: "Google rolls out AI search update",
+              description: "Websites see Google AI search changes",
+              source: { name: "BizDaily" },
+            },
+          ],
+        }),
+      } as unknown as Response;
+    }) as typeof fetch;
+
+    const topics = await fetchTrendingTopics(10);
+    assert.equal(topics.length, 1, "same story kept only once");
+  });
+
+  it("never pads with evergreen topics when few articles are relevant", async () => {
+    process.env.NEWS_API_KEY = "test-key";
+    globalThis.fetch = (async () => {
+      return {
+        ok: true,
+        json: async () => ({
+          articles: [
+            {
+              title: "New AI model beats benchmarks",
+              description: "Artificial intelligence researchers release a faster model",
+              source: { name: "TechNews" },
+            },
+          ],
+        }),
+      } as unknown as Response;
+    }) as typeof fetch;
+
+    const topics = await fetchTrendingTopics(5);
+    assert.equal(topics.length, 1);
+    assert.ok(!topics.some((t) => t.source === "Evergreen"));
+  });
+
+  it("returns NO topics when NewsAPI fails (skip, do not repeat)", async () => {
     process.env.NEWS_API_KEY = "test-key";
     globalThis.fetch = (async () => {
       throw new Error("network down");
     }) as typeof fetch;
     const topics = await fetchTrendingTopics(2);
-    assert.equal(topics.length, 2);
-    assert.equal(topics[0].source, "Evergreen");
+    assert.deepEqual(topics, []);
   });
 });

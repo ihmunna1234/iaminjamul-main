@@ -35,21 +35,22 @@ export async function saveBlogPost(post: GeneratedBlogPost): Promise<string> {
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  // Generate a unique slug
-  const baseSlug = createSlug(post.title);
-  const slug = `${baseSlug}-${Date.now()}`;
-  
+  // Deterministic slug (NO timestamp): a duplicate title produces the
+  // same slug, so the database rejects a repeat instead of silently
+  // publishing the same post again under a fresh URL.
+  const slug = createSlug(post.title);
+
   let finalImageUrl = post.image;
 
   if (post.imageBuffer) {
     console.log(`  ☁️  Uploading generated image to Supabase Storage...`);
     await ensureBucket(supabase, 'blog-images');
-    
+
     const filePath = `${slug}.png`;
     const { data: uploadData, error: uploadError } = await supabase.storage
       .from('blog-images')
       .upload(filePath, post.imageBuffer, { contentType: 'image/png', upsert: true });
-      
+
     if (uploadError) {
       console.error(`  ❌ Failed to upload image: ${uploadError.message}`);
     } else {
@@ -102,15 +103,15 @@ export async function getRecentPostTitles(limit = 10): Promise<string[]> {
 // Headings that are structural, not story titles (compared case-insensitively)
 const STORY_HEADING_BLOCKLIST = new Set(["the bottom line", "key takeaways"]);
 
-// Only posts written by the digest agent count as "covered today"
-const DIGEST_TITLE_PREFIX = "Tech & AI Daily Digest —";
-
 /**
- * Story titles covered by today's digest posts, so later runs the same
- * day can skip them and cover fresh news instead. Returns [] when
- * Supabase is not configured (same convention as getRecentPostTitles).
+ * Every topic covered by posts from the last `days` days: post titles
+ * plus story headings inside digest content, across ALL categories —
+ * not just today's digests. The old today-only check let the same
+ * topic return the next day, which built the duplicate clusters
+ * (AI-SEO x4, freelancing x5). Returns [] when Supabase is not
+ * configured (same convention as getRecentPostTitles).
  */
-export async function getTodayDigestStories(): Promise<string[]> {
+export async function getRecentCoveredStories(days = 90): Promise<string[]> {
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -118,21 +119,20 @@ export async function getTodayDigestStories(): Promise<string[]> {
 
   const supabase = createClient(supabaseUrl, supabaseKey);
 
-  const startOfToday = new Date();
-  startOfToday.setUTCHours(0, 0, 0, 0);
+  const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
   const { data } = await supabase
     .from("blog_posts")
     .select("title, content")
-    .eq("category", "Technology")
-    .gte("published_at", startOfToday.toISOString());
+    .gte("published_at", since.toISOString())
+    .order("published_at", { ascending: false })
+    .limit(500);
 
   if (!data) return [];
 
   const titles: string[] = [];
   for (const row of data as Array<{ title?: string; content: unknown }>) {
-    if (typeof row.title !== "string") continue;
-    if (!row.title.startsWith(DIGEST_TITLE_PREFIX)) continue;
+    if (typeof row.title === "string" && row.title) titles.push(row.title);
     if (!Array.isArray(row.content)) continue;
     for (const section of row.content as Array<{
       type?: string;
@@ -148,4 +148,9 @@ export async function getTodayDigestStories(): Promise<string[]> {
     }
   }
   return titles;
+}
+
+/** Backwards-compatible alias: covered stories, now over 90 days. */
+export async function getTodayDigestStories(): Promise<string[]> {
+  return getRecentCoveredStories(90);
 }
