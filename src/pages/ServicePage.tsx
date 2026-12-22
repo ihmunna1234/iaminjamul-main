@@ -96,7 +96,7 @@ export default function ServicePage({ kind }: { kind: ServiceKind }) {
     <div className="min-h-screen bg-[#F9F9F7] text-[#121212]">
       <Navbar />
       <main className="container-narrow pt-32 pb-20">
-        <p className="text-[#FF5733] text-sm font-bold uppercase tracking-wider mb-3 font-sans">Injamul Hoque — Saudi Arabia</p>
+        <p className="text-[#C93A1E] text-sm font-bold uppercase tracking-wider mb-3 font-sans">Injamul Hoque — Saudi Arabia</p>
         <h1 className="text-4xl md:text-6xl font-bold font-serif leading-tight mb-6">{c.h1}</h1>
         <p className="text-[#666666] text-base md:text-lg leading-relaxed max-w-3xl mb-12 font-sans">{c.intro}</p>
         <div className="grid md:grid-cols-2 gap-6 mb-12">
@@ -126,7 +126,7 @@ export default function ServicePage({ kind }: { kind: ServiceKind }) {
             ))}
           </div>
         </section>
-        <a href="/#contact" className="inline-block bg-[#FF5733] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity">
+        <a href="/#contact" className="inline-block bg-[#C93A1E] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity">
           Start a project
         </a>
       </main>
