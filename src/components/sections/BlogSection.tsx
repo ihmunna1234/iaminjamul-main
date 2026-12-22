@@ -1,6 +1,7 @@
 import { Calendar, ArrowRight, Loader2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useBlogPosts } from '@/hooks/useBlogPosts';
+import { blogPath } from '@/lib/seo';
 
 export function BlogSection() {
   const { data: blogPosts, isLoading, isError } = useBlogPosts();
@@ -88,7 +89,7 @@ export function BlogSection() {
 
                 <div className="p-6 pt-0">
                   <Link
-                    to={`/blog/${post.id}`}
+                    to={blogPath(post)}
                     aria-label={`Read more: ${post.title}`}
                     className="text-[#C93A1E] hover:text-[#A93218] font-bold uppercase tracking-wider text-xs inline-flex items-center gap-1.5 group/btn"
                   >

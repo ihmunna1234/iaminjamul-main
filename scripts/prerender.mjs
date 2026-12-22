@@ -24,33 +24,53 @@ const abs = (p) => {
   if (/^\/(?!\/)[^\s"'<>]*$/.test(v)) return `${SITE}${v}`;
   return `${SITE}/gallery/profile-photo-CKHWKAEt.jpg`;
 };
+// Meta description: ~155 chars on a word boundary (excerpts can be longer).
+const metaDesc = (t = '') => {
+  const clean = String(t).replace(/\s+/g, ' ').trim();
+  if (clean.length <= 155) return clean;
+  const cut = clean.slice(0, 154);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.-]+$/, '')}…`;
+};
+// JSON-LD inside <script>: neutralise </script> breakouts from DB content.
+// Real content-change dates for sitemap lastmod — NOT the build date.
+// Bump these by hand when the homepage / service copy actually changes;
+// blog dates come from the posts themselves.
+const CONTENT_LAST_MODIFIED = { home: '2026-12-22', services: '2026-12-22' };
 
 // Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
 const stripFaq = (html) =>
   html.replace(/<!-- FAQ Structured Data[^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 
-const swap = (html, { title, desc, url, body, image, type = 'website', schema = [] }) => {
-  const meta = (re, value) => (out) => out.replace(re, (_m, p1, p2) => `${p1}${esc(value)}${p2}`);
+const swap = (html, { title, desc, url, body, image, type = 'website', schema = [], publishedTime, modifiedTime }) => {
+  desc = metaDesc(desc);
+  const attr = (re, value) => (h) => h.replace(re, (_m, pre, post) => `${pre}${esc(value)}${post}`);
   let out = html
-    // Homepage-only static preloader: strip from service/blog/404 shells.
     .replace(/<!-- initial-preloader:start -->[\s\S]*?<!-- initial-preloader:end -->/g, '')
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${body}</div>`);
-  out = meta(/(<meta name="description" content=")[^"]*(")/, desc)(out);
-  out = meta(/(<link rel="canonical" href=")[^"]*(")/, url)(out);
-  out = meta(/(<meta property="og:type" content=")[^"]*(")/, type)(out);
-  out = meta(/(<meta property="og:url" content=")[^"]*(")/, url)(out);
-  out = meta(/(<meta property="og:title" content=")[^"]*(")/, title)(out);
-  out = meta(/(<meta property="og:description" content=")[^"]*(")/, desc)(out);
-  out = meta(/(<meta name="twitter:title" content=")[^"]*(")/, title)(out);
-  out = meta(/(<meta name="twitter:description" content=")[^"]*(")/, desc)(out);
+  for (const [re, value] of [
+    [/(<meta name="description" content=")[^"]*(")/, desc],
+    [/(<link rel="canonical" href=")[^"]*(")/, url],
+    [/(<meta property="og:type" content=")[^"]*(")/, type],
+    [/(<meta property="og:url" content=")[^"]*(")/, url],
+    [/(<meta property="og:title" content=")[^"]*(")/, title],
+    [/(<meta property="og:description" content=")[^"]*(")/, desc],
+    [/(<meta property="og:image:alt" content=")[^"]*(")/, title],
+    [/(<meta name="twitter:title" content=")[^"]*(")/, title],
+    [/(<meta name="twitter:description" content=")[^"]*(")/, desc],
+  ]) out = attr(re, value)(out);
   if (image) {
-    out = meta(/(<meta property="og:image" content=")[^"]*(")/, abs(image))(out);
-    out = meta(/(<meta name="twitter:image" content=")[^"]*(")/, abs(image))(out);
+    out = attr(/(<meta property="og:image" content=")[^"]*(")/, abs(image))(out);
+    out = attr(/(<meta name="twitter:image" content=")[^"]*(")/, abs(image))(out);
     out = out
       .replace(/\s*<meta property="og:image:width"[^>]*>/, '')
       .replace(/\s*<meta property="og:image:height"[^>]*>/, '');
   }
+  const articleMeta = [
+    publishedTime && `<meta property="article:published_time" content="${esc(publishedTime)}" />`,
+    modifiedTime && `<meta property="article:modified_time" content="${esc(modifiedTime)}" />`,
+  ].filter(Boolean).join('\n    ');
+  if (articleMeta) out = out.replace('</head>', () => `    ${articleMeta}\n  </head>`);
   if (schema.length) {
     const blocks = schema
       .map((s) => `<script type="application/ld+json">${safeJson(s)}</script>`)
@@ -89,8 +109,12 @@ async function fetchPosts() {
         if (Array.isArray(rows) && rows.length) {
           console.log(`prerender: ${rows.length} posts from Supabase`);
           return rows.map((r) => ({
-            id: String(r.id), title: String(r.title), excerpt: String(r.excerpt || ''),
-            date: String(r.published_at || '').split('T')[0], category: String(r.category || ''),
+            id: String(r.id),
+            slug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug : '',
+            title: String(r.title), excerpt: String(r.excerpt || ''),
+            date: String(r.published_at || '').split('T')[0],
+            modified: String(r.updated_at || r.published_at || '').split('T')[0],
+            category: String(r.category || ''),
             image: String(r.image || ''), tags: Array.isArray(r.tags) ? r.tags : [],
             content: Array.isArray(r.content) ? r.content : [],
           }));
@@ -108,8 +132,8 @@ async function fetchPosts() {
   let m;
   while ((m = re.exec(src))) {
     posts.push({
-      id: m[1], title: m[2].replace(/\\'/g, "'"), excerpt: m[3].replace(/\\'/g, "'"),
-      date: m[4], category: m[5] || '', image: m[6] || '', tags: [], content: [],
+      id: m[1], slug: '', title: m[2].replace(/\\'/g, "'"), excerpt: m[3].replace(/\\'/g, "'"),
+      date: m[4], modified: m[4], category: m[5] || '', image: m[6] || '', tags: [], content: [],
     });
   }
   // Fill category/image where formatting differed
@@ -134,7 +158,14 @@ const posts = (await fetchPosts())
     date: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : '',
     tags: (p.tags || []).map((t) => String(t)),
   }));
-const today = new Date().toISOString().split('T')[0];
+// Canonical blog key: keyword slug when present (Supabase `slug` column),
+// else the id. Duplicate slugs fall back to the id so no page overwrites another.
+const seenKeys = new Set();
+for (const p of posts) {
+  p.key = p.slug && !seenKeys.has(p.slug) ? p.slug : p.id;
+  seenKeys.add(p.key);
+}
+const blogUrl = (p) => `${SITE}/blog/${p.key}`;
 
 // ---------- service pages (content mirrors src/pages/ServicePage.tsx) ----------
 const CITIES = 'Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia';
@@ -212,7 +243,7 @@ for (const s of services) {
 
 // ---------- blog list ----------
 const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p><ul>` +
-  posts.map((p) => `<li><a href="/blog/${esc(p.id)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
+  posts.map((p) => `<li><a href="/blog/${esc(p.key)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
   `</ul></main>`;
 writeFileSync('dist/blogs.html', swap(stripFaq(home), {
   title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
@@ -220,7 +251,7 @@ writeFileSync('dist/blogs.html', swap(stripFaq(home), {
   url: `${SITE}/blogs`, body: listBody, image: '/images/blog/seo.png',
   schema: [
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Articles by Injamul Hoque',
-      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/blog/${p.id}`, name: p.title })) },
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: blogUrl(p), name: p.title })) },
     breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }]),
   ],
 }));
@@ -241,20 +272,34 @@ for (const p of posts) {
     `<p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
   const html = swap(stripFaq(home), {
     title: `${p.title} | Injamul Hoque`, desc: p.excerpt || p.title,
-    url: `${SITE}/blog/${p.id}`, body, image: p.image || '/images/blog/seo.png', type: 'article',
+    url: blogUrl(p), body, image: p.image || '/images/blog/seo.png', type: 'article',
+    publishedTime: p.date || undefined, modifiedTime: p.modified || p.date || undefined,
     schema: [
       { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title,
-        description: p.excerpt, image: abs(p.image || '/images/blog/seo.png'),
-        datePublished: p.date || undefined,
+        description: metaDesc(p.excerpt), image: abs(p.image || '/images/blog/seo.png'),
+        datePublished: p.date || undefined, dateModified: p.modified || p.date || undefined,
+        inLanguage: 'en',
         author: { '@id': `${SITE}/#person` }, publisher: { '@id': `${SITE}/#organization` },
-        mainEntityOfPage: `${SITE}/blog/${p.id}`, articleSection: p.category || undefined,
+        mainEntityOfPage: blogUrl(p), articleSection: p.category || undefined,
         keywords: (p.tags || []).join(', ') || undefined },
-      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path: `/blog/${p.id}` }]),
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path: `/blog/${p.key}` }]),
     ],
   });
-  mkdirSync(`dist/blog/${p.id}`, { recursive: true });
-  writeFileSync(`dist/blog/${p.id}/index.html`, html);
+  mkdirSync(`dist/blog/${p.key}`, { recursive: true });
+  writeFileSync(`dist/blog/${p.key}/index.html`, html);
+  // Legacy UUID/id URL keeps working (same shell, canonical already points
+  // at the slug; the SPA also replace-navigates to the slug). A true 301
+  // would need per-post redirects in vercel.json — see PR notes.
+  if (p.key !== p.id) {
+    mkdirSync(`dist/blog/${p.id}`, { recursive: true });
+    writeFileSync(`dist/blog/${p.id}/index.html`, html);
+  }
 }
+
+// ---------- homepage shell: latest articles ----------
+writeFileSync('dist/index.html', home.replace('<!--PRERENDER_ARTICLES-->',
+  '<ul>' + posts.slice(0, 3).map((p) =>
+    `<li><a href="/blog/${esc(p.key)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') + '</ul>'));
 
 // ---------- 404 ----------
 writeFileSync('dist/404.html', swap(stripFaq(home), {
@@ -265,16 +310,17 @@ writeFileSync('dist/404.html', swap(stripFaq(home), {
 }));
 
 // ---------- sitemap.xml ----------
+const latestPostDate = posts.map((p) => p.modified || p.date).filter(Boolean).sort().at(-1);
 const urls = [
-  { loc: `${SITE}/`, lastmod: today, freq: 'daily', pri: '1.0' },
-  { loc: `${SITE}/seo-services-saudi-arabia`, lastmod: today, freq: 'monthly', pri: '0.9' },
-  { loc: `${SITE}/web-development-saudi-arabia`, lastmod: today, freq: 'monthly', pri: '0.9' },
-  { loc: `${SITE}/blogs`, lastmod: posts[0]?.date || today, freq: 'weekly', pri: '0.8' },
-  ...posts.map((p) => ({ loc: `${SITE}/blog/${p.id}`, lastmod: p.date || today, freq: 'monthly', pri: '0.7' })),
-];
+  { loc: `${SITE}/`, lastmod: CONTENT_LAST_MODIFIED.home },
+  { loc: `${SITE}/seo-services-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
+  { loc: `${SITE}/web-development-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
+  { loc: `${SITE}/blogs`, lastmod: latestPostDate || CONTENT_LAST_MODIFIED.home },
+  ...posts.map((p) => ({ loc: blogUrl(p), lastmod: p.modified || p.date })),
+].filter((u) => u.lastmod);
 writeFileSync('dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join('\n') +
+  urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod></url>`).join('\n') +
   `\n</urlset>\n`);
 
 // ---------- llms.txt ----------
@@ -290,7 +336,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles
-${posts.map((p) => `- [${mdText(p.title)}](${SITE}/blog/${p.id})${p.date ? ` (${p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
+${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${p.date ? ` (${p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
 
 ## Keywords
 Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
