@@ -116,7 +116,7 @@ export function TestimonialsSection() {
                           <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-[#FF5733]/10 ring-offset-2 sm:ring-offset-4 ring-offset-white mx-auto md:mx-0">
                             <img
                               src={testimonial.image}
-                              alt={testimonial.name}
+                              alt={`Portrait of ${testimonial.name}`}
                               className="w-full h-full object-cover animate-none"
                             />
                           </div>

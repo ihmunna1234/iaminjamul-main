@@ -47,7 +47,7 @@ export function FAQSection() {
               <div className="aspect-square max-w-sm mx-auto relative">
                 <img
                   src={FaqPhoto}
-                  alt="Consultant"
+                  alt="Injamul Hoque, SEO and web development consultant in Saudi Arabia"
                   className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
                 />
                 

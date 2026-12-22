@@ -1,11 +1,16 @@
 import { useEffect } from 'react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { setPageMeta, injectSchema, breadcrumbSchema, faqSchema } from '@/lib/seo';
 
 export type ServiceKind = 'seo' | 'web';
 
+const CITIES = 'Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia';
+
 const content = {
   seo: {
+    path: '/seo-services-saudi-arabia',
+    image: '/images/blog/seo.png',
     title: 'SEO Services Saudi Arabia | Injamul Hoque',
     desc: 'SEO services in Saudi Arabia by Injamul Hoque: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
     h1: 'SEO Services Saudi Arabia',
@@ -17,8 +22,24 @@ const content = {
       ['AI SEO / AEO', 'Answer-first content, schema, and llms.txt so AI tools can understand and cite your business.'],
       ['Content & Keywords', 'Keyword research for Saudi Arabia search demand, then pages and articles built around what buyers actually search.'],
     ],
+    sections: [
+      { h: 'What SEO services do you offer in Saudi Arabia?', p: 'Technical SEO, local SEO, keyword-led content, and AI SEO/AEO. That covers crawl and indexing fixes, Google Business Profile and local keywords, service and location pages built around real Saudi search demand, and answer-first content with structured data so AI tools can cite your business.' },
+      { h: 'Which areas do you serve?', p: `I work with businesses in ${CITIES}. Most work is done remotely, with communication on WhatsApp, email, and video calls.` },
+      { h: 'How does the SEO process work?', p: 'First an audit of technical health, indexing, and current visibility. Then keyword and competitor research for your Saudi market. Then fixes in priority order: technical issues, page titles and headings, internal links, schema, and content. Finally, monitoring and reporting on visibility and enquiries so you can see what changed.' },
+      { h: 'What is AI SEO / AEO and why does it matter?', p: 'AEO (Answer Engine Optimization) structures your website so AI systems understand who you are, what you offer, and where you offer it, then cite you in answers. Clear headings, direct answers, Person/Service schema, and an llms.txt file all help. Customers in Saudi Arabia increasingly ask AI tools for recommendations, not only Google.' },
+    ],
+    faqs: [
+      { q: 'How long does SEO take to show results in Saudi Arabia?', a: 'Technical fixes can improve indexing within weeks. Ranking and enquiry growth usually builds over a few months, depending on competition in your city and niche. I report visibility and enquiries so progress is visible, not promised overnight.' },
+      { q: 'Do you offer local SEO for Google Maps?', a: 'Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.' },
+      { q: 'Can you help my business appear in AI answers?', a: 'Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
+      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
+    ],
+    serviceName: 'SEO Services Saudi Arabia',
+    serviceType: 'Search Engine Optimization',
   },
   web: {
+    path: '/web-development-saudi-arabia',
+    image: '/images/blog/marketing.png',
     title: 'Web Development Saudi Arabia | Injamul Hoque',
     desc: 'Web development in Saudi Arabia by Injamul Hoque: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
     h1: 'Web Development Saudi Arabia',
@@ -30,19 +51,46 @@ const content = {
       ['SEO-Ready Build', 'Titles, headings, schema, sitemap, and performance built in — not added as an afterthought.'],
       ['Support & Growth', 'Ongoing updates, SEO monitoring, and content support after launch.'],
     ],
+    sections: [
+      { h: 'What web development services do you offer in Saudi Arabia?', p: 'React and TypeScript websites and web apps, WordPress business sites, landing pages, and SEO-ready rebuilds. Every build includes fast loading, mobile-first responsive design, clear headings, schema, sitemap, and contact paths that turn visitors into enquiries.' },
+      { h: 'WordPress or React — which should my business choose?', p: 'WordPress fits business sites, blogs, and shops that non-technical staff need to update easily. React fits custom web apps, dashboards, booking systems, and sites where speed and unique design matter most. I will recommend based on your goals, not on habit.' },
+      { h: 'Which areas do you serve?', p: `I build websites for businesses in ${CITIES}. Projects run remotely with WhatsApp, email, and video calls for kickoff and reviews.` },
+      { h: 'How does a website project work?', p: 'First we agree scope, pages, and content. Then design and build with SEO structure from day one. Then review, revisions, and launch with titles, schema, sitemap, and analytics basics in place. After launch, support packages cover updates, SEO monitoring, and content changes.' },
+    ],
+    faqs: [
+      { q: 'How long does a business website take?', a: 'A simple landing page typically takes 3-5 days. A full business website usually takes 2-4 weeks, depending on pages, content readiness, and revisions. I give a clear timeline estimate before starting.' },
+      { q: 'Will my website be SEO-ready?', a: 'Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.' },
+      { q: 'Can I update the website myself?', a: 'With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.' },
+      { q: 'How do we start?', a: 'Send a message through the contact section with your business type and city. I will reply with scope options and next steps.' },
+    ],
+    serviceName: 'Web Development Saudi Arabia',
+    serviceType: 'Web Development',
   },
 } as const;
 
 export default function ServicePage({ kind }: { kind: ServiceKind }) {
   const c = content[kind];
   useEffect(() => {
-    document.title = c.title;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', c.desc);
-    document.querySelector('link[rel="canonical"]')?.setAttribute(
-      'href',
-      `https://www.iaminjamul.com/${kind === 'seo' ? 'seo-services-saudi-arabia' : 'web-development-saudi-arabia'}`,
-    );
-  }, [c, kind]);
+    setPageMeta({ title: c.title, desc: c.desc, path: c.path, image: c.image });
+    const cleanups = [
+      injectSchema('service-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: c.serviceName,
+        serviceType: c.serviceType,
+        description: c.desc,
+        url: `https://www.iaminjamul.com${c.path}`,
+        provider: { '@id': 'https://www.iaminjamul.com/#person' },
+        areaServed: { '@type': 'Country', name: 'Saudi Arabia' },
+      }),
+      injectSchema('breadcrumb-schema', breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: c.h1, path: c.path },
+      ])),
+      injectSchema('service-faq-schema', faqSchema([...c.faqs])),
+    ];
+    return () => cleanups.forEach((fn) => fn());
+  }, [c]);
 
   return (
     <div className="min-h-screen bg-[#F9F9F7] text-[#121212]">
@@ -59,10 +107,26 @@ export default function ServicePage({ kind }: { kind: ServiceKind }) {
             </article>
           ))}
         </div>
-        <a
-          href="/#contact"
-          className="inline-block bg-[#FF5733] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity"
-        >
+        <div className="max-w-3xl space-y-10 mb-12">
+          {c.sections.map((s) => (
+            <section key={s.h}>
+              <h2 className="text-2xl font-bold mb-3 font-sans">{s.h}</h2>
+              <p className="text-[#666666] leading-relaxed font-sans">{s.p}</p>
+            </section>
+          ))}
+        </div>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-6 font-sans">Frequently Asked Questions</h2>
+          <div className="space-y-6">
+            {c.faqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="font-bold mb-2 font-sans">{f.q}</h3>
+                <p className="text-[#666666] leading-relaxed font-sans">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <a href="/#contact" className="inline-block bg-[#FF5733] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity">
           Start a project
         </a>
       </main>

@@ -20,10 +20,10 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Keep loading screen active for exactly 3 seconds
+    // Short branded splash only — keep LCP fast
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 3000);
+    }, 900);
 
     // Disable body scroll when loading
     if (isLoading) {

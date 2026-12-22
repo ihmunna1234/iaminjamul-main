@@ -56,7 +56,7 @@ export function HeroSection() {
               <div className="absolute inset-0 rounded-3xl overflow-hidden border border-black/5 bg-white shadow-lg p-2">
                 <img
                   src={heroPhoto}
-                  alt="Injamul Hoque Portrait"
+                  alt="Injamul Hoque, web developer and SEO consultant in Saudi Arabia"
                   className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
                 />
               </div>
@@ -75,6 +75,7 @@ export function HeroSection() {
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
               Injamul Hoque
+              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#FF5733] mt-2">Web Developer &amp; SEO Services Saudi Arabia</span>
             </h1>
 
             {/* Dynamic Profession */}
@@ -144,12 +145,13 @@ export function HeroSection() {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 justify-start lg:justify-start">
-              <button
-                onClick={handleContactClick}
+              <a
+                href="/#contact"
+                onClick={(e) => { e.preventDefault(); handleContactClick(); }}
                 className="px-8 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-bold text-sm rounded-lg transition-all duration-200 shadow-sm"
               >
                 Contact Me
-              </button>
+              </a>
             </div>
           </motion.div>
 

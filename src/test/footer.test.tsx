@@ -193,15 +193,15 @@ describe("Footer", () => {
       }
     });
 
-    it("Home is a button with a handler, not a plain link (architect correction C)", () => {
+    it("Home is a crawlable anchor with a handler (SEO audit fix)", () => {
       renderFooterAt("/");
       const nav = footerNav();
       expect(
-        within(nav).getByRole("button", { name: /^home$/i })
+        within(nav).getByRole("link", { name: /^home$/i })
       ).toBeInTheDocument();
       expect(
-        within(nav).queryByRole("link", { name: /^home$/i })
-      ).not.toBeInTheDocument();
+        within(nav).getByRole("link", { name: /^home$/i }).getAttribute("href")
+      ).toBe("/");
     });
 
     it("Work points to #works — not #work", () => {
@@ -271,10 +271,10 @@ describe("Footer", () => {
     });
   });
 
-  describe("logo button behaviour", () => {
+  describe("logo anchor behaviour", () => {
     it("on / scrolls to #home and does not navigate or write pendingScrollHash", () => {
       const { spies } = renderFooterAt("/");
-      const logoButton = screen.getByRole("button", {
+      const logoButton = screen.getByRole("link", {
         name: /injamul\.hoque/i,
       });
       expect(logoButton.getAttribute("aria-label")).toBe(
@@ -292,7 +292,7 @@ describe("Footer", () => {
     it("from /blogs sets pendingScrollHash to #home AND navigates to / (architect correction B)", () => {
       renderFooterAt("/blogs");
       fireEvent.click(
-        screen.getByRole("button", { name: /injamul\.hoque/i })
+        screen.getByRole("link", { name: /injamul\.hoque/i })
       );
       expect(sessionStorage.getItem("pendingScrollHash")).toBe("#home");
       expect(currentPath()).toBe("/");
@@ -300,10 +300,10 @@ describe("Footer", () => {
   });
 
   describe("quick-link behaviour", () => {
-    it("Home button on / scrolls to #home (architect correction C)", () => {
+    it("Home link on / scrolls to #home (architect correction C)", () => {
       const { spies } = renderFooterAt("/");
       fireEvent.click(
-        within(footerNav()).getByRole("button", { name: /^home$/i })
+        within(footerNav()).getByRole("link", { name: /^home$/i })
       );
       expect(spies.home).toHaveBeenCalledWith(
         expect.objectContaining({ behavior: "smooth" })
@@ -312,10 +312,10 @@ describe("Footer", () => {
       expect(sessionStorage.getItem("pendingScrollHash")).toBeNull();
     });
 
-    it("Home button from /blogs sets pendingScrollHash to #home and navigates to /", () => {
+    it("Home link from /blogs sets pendingScrollHash to #home and navigates to /", () => {
       renderFooterAt("/blogs");
       fireEvent.click(
-        within(footerNav()).getByRole("button", { name: /^home$/i })
+        within(footerNav()).getByRole("link", { name: /^home$/i })
       );
       expect(sessionStorage.getItem("pendingScrollHash")).toBe("#home");
       expect(currentPath()).toBe("/");
@@ -405,7 +405,7 @@ describe("Footer", () => {
       try {
         const { spies } = renderFooterAt("/");
         fireEvent.click(
-          screen.getByRole("button", { name: /injamul\.hoque/i })
+          screen.getByRole("link", { name: /injamul\.hoque/i })
         );
         expect(spies.home).toHaveBeenCalledWith(
           expect.objectContaining({ behavior: "auto" })

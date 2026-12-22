@@ -8,6 +8,14 @@
 - [Web Development Saudi Arabia](https://www.iaminjamul.com/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
 - [Blog](https://www.iaminjamul.com/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
+## Articles
+- [AI SEO and AEO in Saudi Arabia: How Businesses Get Found in AI Answers](https://www.iaminjamul.com/blog/ai-seo-aeo-saudi-arabia) (2026-12-15): AI SEO and AEO in Saudi Arabia explained: answer-first content, schema, and llms.txt so Google and AI tools can find and cite your business.
+- [Local SEO in Saudi Arabia: A Practical Guide for Small Businesses](https://www.iaminjamul.com/blog/local-seo-saudi-arabia) (2026-12-15): Local SEO in Saudi Arabia: Google Business Profile, local keywords, reviews, and location pages that bring nearby customers to your business.
+- [WordPress vs React for Web Development in Saudi Arabia](https://www.iaminjamul.com/blog/wordpress-react-web-development-saudi-arabia) (2026-12-15): WordPress or React for your business website in Saudi Arabia? A web developer in Saudi Arabia explains cost, speed, SEO, and when to choose each.
+- [The Future of Digital Marketing in 2025](https://www.iaminjamul.com/blog/1) (2025-01-20): Explore the latest trends in digital marketing and how businesses can adapt to stay ahead of the competition.
+- [How to Choose the Right University Abroad](https://www.iaminjamul.com/blog/2) (2025-01-15): A comprehensive guide for students looking to pursue higher education in foreign countries.
+- [SEO Best Practices for Small Businesses](https://www.iaminjamul.com/blog/3) (2025-01-10): Learn the essential SEO strategies that can help small businesses improve their online visibility.
+
 ## Keywords
 Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
 

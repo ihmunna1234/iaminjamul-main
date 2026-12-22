@@ -3,12 +3,12 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
 const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Projects', href: '#works' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Expertise', href: '#certifications' },
-  { name: 'Articles', href: '#blog' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'About', href: '/#about' },
+  { name: 'Projects', href: '/#works' },
+  { name: 'Experience', href: '/#experience' },
+  { name: 'Expertise', href: '/#certifications' },
+  { name: 'Articles', href: '/#blog' },
+  { name: 'Contact', href: '/#contact' },
 ];
 
 export function Navbar() {
@@ -45,12 +45,12 @@ export function Navbar() {
     setIsOpen(false);
     
     if (location.pathname === '/') {
-      const element = document.querySelector(href);
+      const element = document.querySelector(href.replace('/', ''));
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      sessionStorage.setItem('pendingScrollHash', href);
+      sessionStorage.setItem('pendingScrollHash', href.replace('/', ''));
       navigate('/');
     }
   };
@@ -66,8 +66,11 @@ export function Navbar() {
       <div className="container-wide">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <button
-            onClick={() => {
+          <a
+            href="/"
+            aria-label="Injamul Hoque — home"
+            onClick={(e) => {
+              e.preventDefault();
               if (location.pathname === '/') {
                 handleNavClick('#home');
               } else {
@@ -79,7 +82,7 @@ export function Navbar() {
             <span className="font-sans text-xl md:text-2xl font-black text-[#121212] tracking-tight">
               Injamul.Hoque
             </span>
-          </button>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
@@ -100,12 +103,13 @@ export function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden md:flex items-center">
-            <button
-              onClick={() => handleNavClick('#contact')}
+            <a
+              href="/#contact"
+              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
               className="px-6 py-2 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300"
             >
               Contact Me
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -136,12 +140,13 @@ export function Navbar() {
                 </a>
               ))}
 
-              <button
-                onClick={() => handleNavClick('#contact')}
-                className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full"
+              <a
+                href="/#contact"
+                onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+                className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full text-center"
               >
                 Contact Me
-              </button>
+              </a>
             </div>
           </div>
         )}
