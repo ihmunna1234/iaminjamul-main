@@ -39,7 +39,18 @@ const CONTENT_LAST_MODIFIED = { home: '2026-12-23', services: '2026-12-23' };
 
 // Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
 const stripFaq = (html) =>
-  html.replace(/<!-- FAQ Structured Data[^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  html.replace(/<!-- FAQ Structured Data[^>]*-->\s*<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/, '');
+
+// Prerendered page schema must carry the same id React's injectSchema uses,
+// so hydration replaces it instead of duplicating the same JSON-LD block.
+const SCHEMA_IDS = {
+  Service: 'service-schema',
+  BreadcrumbList: 'breadcrumb-schema',
+  FAQPage: 'service-faq-schema',
+  ContactPage: 'contact-schema',
+  ItemList: 'blog-itemlist-schema',
+  BlogPosting: 'blogposting-schema',
+};
 
 const swap = (html, { title, desc, url, body, image, type = 'website', schema = [], publishedTime, modifiedTime }) => {
   desc = metaDesc(desc);
@@ -73,7 +84,7 @@ const swap = (html, { title, desc, url, body, image, type = 'website', schema = 
   if (articleMeta) out = out.replace('</head>', () => `    ${articleMeta}\n  </head>`);
   if (schema.length) {
     const blocks = schema
-      .map((s) => `<script type="application/ld+json">${safeJson(s)}</script>`)
+      .map((s) => `<script type="application/ld+json"${SCHEMA_IDS[s['@type']] ? ` id="${SCHEMA_IDS[s['@type']]}"` : ''}>${safeJson(s)}</script>`)
       .join('\n    ');
     out = out.replace('</head>', () => `    ${blocks}\n  </head>`);
   }

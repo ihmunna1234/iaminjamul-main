@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
+import { injectSchema, faqSchema } from '@/lib/seo';
 import {
   Accordion,
   AccordionContent,
@@ -41,6 +43,12 @@ const faqs = [
 ];
 
 export function FAQSection() {
+  // Schema mirrors the visible FAQs below; cleanup removes it on SPA
+  // navigation so the homepage FAQPage never leaks onto other pages.
+  useEffect(
+    () => injectSchema('home-faq-schema', faqSchema(faqs.map((f) => ({ q: f.question, a: f.answer })))),
+    [],
+  );
   return (
     <section id="faq" className="py-14 bg-white text-[#121212] border-t border-black/5 relative overflow-hidden">
       <div className="container-narrow">

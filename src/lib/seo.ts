@@ -46,9 +46,21 @@ export function setPageMeta(opts: { title: string; desc: string; path: string; i
   }
 }
 
-/** Inject/replace a JSON-LD block by id; returns cleanup. */
+/** Inject/replace a JSON-LD block by id; returns cleanup. Also removes any
+ * prerendered/stale block of the same @type (e.g. homepage FAQPage carried
+ * into a service page by SPA navigation) so a page never carries duplicate
+ * or wrong-page structured data. @graph entity blocks have no top-level
+ * @type and are never touched. */
 export function injectSchema(id: string, data: unknown): () => void {
   document.getElementById(id)?.remove();
+  const type = (data as { '@type'?: string } | null)?.['@type'];
+  if (type) {
+    document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+      try {
+        if (JSON.parse(s.textContent || '{}')['@type'] === type) s.remove();
+      } catch { /* unparseable block: leave it alone */ }
+    });
+  }
   const el = document.createElement('script');
   el.type = 'application/ld+json';
   el.id = id;
