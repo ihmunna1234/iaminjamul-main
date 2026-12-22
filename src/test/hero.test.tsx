@@ -50,7 +50,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("intro paragraph is not centred with mx-auto on mobile", () => {
     renderHero();
-    const para = screen.getByText(/Web Developer, SEO and AI Expert in Saudi Arabia/);
+    const para = screen.getByText(/Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia/);
     expect(para.className).not.toContain("mx-auto");
     expect(para.className).toContain("lg:mx-0");
   });
@@ -86,7 +86,7 @@ describe("HeroSection — content unchanged", () => {
     expect(screen.getByText("And I'm a")).toBeInTheDocument();
     expect(screen.getByText("Web Developer")).toBeInTheDocument();
     expect(
-      screen.getByText(/Web Developer, SEO and AI Expert in Saudi Arabia/)
+      screen.getByText(/Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia/)
     ).toBeInTheDocument();
   });
 
@@ -114,12 +114,12 @@ describe("HeroSection — content unchanged", () => {
     expect(
       screen.getByRole("link", { name: "Contact Me" })
     ).toBeInTheDocument();
-    for (const value of ["7+", "100+", "10+", "50+"]) {
-      expect(screen.getByText(value)).toBeInTheDocument();
+    for (const value of ["7+", "10+", "Makkah"]) {
+      expect(screen.getAllByText(value).length).toBeGreaterThan(0);
     }
     expect(screen.getByText("Years of experience")).toBeInTheDocument();
-    expect(screen.getByText("Projects completed")).toBeInTheDocument();
+    expect(screen.getByText("Projects delivered")).toBeInTheDocument();
     expect(screen.getByText("Technologies mastered")).toBeInTheDocument();
-    expect(screen.getByText("Satisfied Clients")).toBeInTheDocument();
+    expect(screen.getByText("Based in Saudi Arabia")).toBeInTheDocument();
   });
 });

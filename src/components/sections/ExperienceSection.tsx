@@ -19,7 +19,7 @@ const experiences = [
     title: 'SEO Expert',
     company: 'Injamul Hoque',
     duration: '2020 - Present',
-    description: 'Developed and executed SEO strategies for multiple clients. Increased organic traffic by an average of 180% within 6 months for client websites.',
+    description: 'Developed and executed SEO strategies for multiple clients. Focused on technical SEO, keyword-led content, and measurable visibility growth for client websites.',
   },
   {
     title: 'Web Developer',

@@ -32,14 +32,9 @@ const projects: Project[] = [
   {
     id: '2',
     title: 'SEO Campaign - Tech Startup',
-    description: 'Increased organic traffic by 250% through comprehensive SEO strategy, keyword optimization, and content marketing.',
+    description: 'SEO strategy, keyword optimization, and content marketing to grow organic visibility.',
     category: 'SEO',
     tags: ['SEO', 'Google Analytics', 'Content Strategy', 'Link Building'],
-    metrics: [
-      { label: 'Traffic Increase', value: '+250%' },
-      { label: 'Keyword Rankings', value: '45+ Top 10' },
-      { label: 'Domain Authority', value: '+18' },
-    ],
   },
   {
     id: '3',
@@ -67,11 +62,6 @@ const projects: Project[] = [
     description: 'Local SEO optimization for a restaurant chain, resulting in increased foot traffic and online orders.',
     category: 'SEO',
     tags: ['Local SEO', 'Google My Business', 'Citations', 'Reviews'],
-    metrics: [
-      { label: 'Local Rankings', value: 'Top 3' },
-      { label: 'Online Orders', value: '+180%' },
-      { label: 'Foot Traffic', value: '+65%' },
-    ],
   },
   {
     id: '6',

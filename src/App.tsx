@@ -26,6 +26,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/seo-services-saudi-arabia" element={<ServicePage kind="seo" />} />
           <Route path="/web-development-saudi-arabia" element={<ServicePage kind="web" />} />
+          <Route path="/ai-expert-saudi-arabia" element={<ServicePage kind="ai" />} />
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
 

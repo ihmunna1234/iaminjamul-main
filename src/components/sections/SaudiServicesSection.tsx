@@ -24,8 +24,8 @@ const services = [
     title: 'AI Expert Saudi Arabia',
     description:
       'AI expertise for Saudi businesses: AI SEO/AEO so AI tools can find and cite you, plus practical AI automation and AI-powered website features that save time and grow enquiries.',
-    href: '/seo-services-saudi-arabia',
-    linkText: 'AI SEO/AEO services',
+    href: '/ai-expert-saudi-arabia',
+    linkText: 'AI Expert services in Saudi Arabia',
   },
 ];
 
