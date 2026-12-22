@@ -1,13 +1,13 @@
 /**
  * digest.ts — Daily digest helpers (pure functions, no I/O)
  *
- * The blog agent publishes ONE digest per run, three runs a day
- * (Morning / Afternoon / Evening UTC). Each digest covers the fresh
- * tech + AI stories of its slot, never repeating stories from
- * earlier runs that day.
+ * The blog agent publishes ONE digest per run. Each digest covers
+ * fresh tech + AI stories, never repeating a topic covered by any
+ * recent post (checked over a 90-day window in blog-agent.ts) and
+ * never repeating a topic within the same digest.
  */
 
-import { levenshteinSimilarity } from "./similarity.js";
+import { isNearDuplicateTitle } from "./similarity.js";
 import type { TrendingTopic } from "./trends.js";
 
 export type DigestSlot = "Morning" | "Afternoon" | "Evening";
@@ -45,17 +45,25 @@ export function hasDigestForSlot(
 
 /**
  * Drop topics that are near-duplicates of stories already covered
- * (similarity > 0.6 against any covered title).
+ * (same topic, even reworded) AND near-duplicates of each other
+ * within this batch — the same story arriving from several NewsAPI
+ * categories/sources must only be covered once.
  */
 export function filterAlreadyCovered(
   topics: TrendingTopic[],
   coveredTitles: string[]
 ): TrendingTopic[] {
-  if (coveredTitles.length === 0) return topics;
-  return topics.filter(
-    (topic) =>
-      !coveredTitles.some(
-        (covered) => levenshteinSimilarity(covered, topic.title) > 0.6
-      )
-  );
+  const kept: TrendingTopic[] = [];
+  for (const topic of topics) {
+    const covered = coveredTitles.some((title) =>
+      isNearDuplicateTitle(title, topic.title)
+    );
+    if (covered) continue;
+    const duplicateInBatch = kept.some((other) =>
+      isNearDuplicateTitle(other.title, topic.title)
+    );
+    if (duplicateInBatch) continue;
+    kept.push(topic);
+  }
+  return kept;
 }

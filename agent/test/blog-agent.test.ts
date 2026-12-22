@@ -8,8 +8,8 @@ import { parseCliArgs } from "../blog-agent.js";
 const execFileAsync = promisify(execFile);
 
 describe("parseCliArgs", () => {
-  it("defaults to 5 stories, live mode", () => {
-    assert.deepEqual(parseCliArgs([]), { isDryRun: false, storiesPerDigest: 5 });
+  it("defaults to 5 stories, DRY RUN (posting needs --publish)", () => {
+    assert.deepEqual(parseCliArgs([]), { isDryRun: true, storiesPerDigest: 5 });
   });
 
   it("accepts --count=8", () => {
@@ -22,6 +22,11 @@ describe("parseCliArgs", () => {
 
   it("accepts --dry-run", () => {
     assert.equal(parseCliArgs(["--dry-run"]).isDryRun, true);
+  });
+
+  it("only --publish enables posting, and --dry-run wins over it", () => {
+    assert.equal(parseCliArgs(["--publish"]).isDryRun, false);
+    assert.equal(parseCliArgs(["--publish", "--dry-run"]).isDryRun, true);
   });
 
   it("defaults to 5 for NaN, zero, negative and junk counts", () => {
@@ -45,7 +50,7 @@ describe("blog-agent CLI (subprocess, no real keys)", () => {
     assert.equal(typeof mod.parseCliArgs, "function");
   });
 
-  it("exits 1 with an OPENAI_API_KEY error when no key is set", async () => {
+  it("skips cleanly (exit 0, nothing posted) when no fresh topics exist", async () => {
     const cleanEnv: NodeJS.ProcessEnv = { ...process.env };
     delete cleanEnv.OPENAI_API_KEY;
     delete cleanEnv.SUPABASE_URL;
@@ -55,25 +60,21 @@ describe("blog-agent CLI (subprocess, no real keys)", () => {
     const tsx = resolve(process.cwd(), "node_modules/.bin/tsx");
     const entry = resolve(process.cwd(), "blog-agent.ts");
 
-    let code: number | undefined;
-    let output = "";
-    try {
-      const { stdout, stderr } = await execFileAsync(
-        "node",
-        [tsx, entry, "--dry-run", "--count=abc"],
-        { env: cleanEnv, timeout: 30_000 }
-      );
-      output = stdout + stderr;
-    } catch (err) {
-      const e = err as { code?: number; stdout?: string; stderr?: string };
-      code = e.code;
-      output = (e.stdout ?? "") + (e.stderr ?? "");
-    }
-
-    assert.equal(code, 1, `expected exit 1, got ${code}; output: ${output}`);
+    // No NEWS_API_KEY -> no fresh topics -> skip instead of posting
+    // an evergreen repeat. Must not reach the writer/OpenAI at all.
+    const { stdout, stderr } = await execFileAsync(
+      "node",
+      [tsx, entry, "--count=abc"],
+      { env: cleanEnv, timeout: 30_000 }
+    );
+    const output = stdout + stderr;
     assert.ok(
-      output.includes("OPENAI_API_KEY"),
-      `expected OPENAI_API_KEY error in output: ${output}`
+      output.includes("skipping this run, nothing posted"),
+      `expected clean skip in output: ${output}`
+    );
+    assert.ok(
+      output.includes("DRY RUN"),
+      `expected dry-run default in output: ${output}`
     );
   });
 });

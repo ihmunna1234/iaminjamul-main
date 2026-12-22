@@ -11,7 +11,7 @@ import type { TrendingTopic } from "../src/trends.js";
 const DATE = new Date("2026-12-07T09:00:00Z");
 
 function topic(title: string): TrendingTopic {
-  return { title, description: "d", source: "Evergreen", category: "Technology" };
+  return { title, description: "d", source: "News", category: "Technology" };
 }
 
 describe("buildDigestTitle", () => {
@@ -54,7 +54,7 @@ describe("hasDigestForSlot", () => {
 });
 
 describe("filterAlreadyCovered", () => {
-  it("drops topics already covered today, keeps fresh ones", () => {
+  it("drops topics already covered, keeps fresh ones", () => {
     const topics = [
       topic("AI agents write production code"),
       topic("Freelance rates rise in 2026"),
@@ -68,8 +68,34 @@ describe("filterAlreadyCovered", () => {
     );
   });
 
-  it("keeps everything when nothing was covered", () => {
-    const topics = [topic("A"), topic("B")];
+  it("drops a reworded version of a covered topic", () => {
+    const topics = [
+      topic("AI SEO strategies for 2026"),
+      topic("React 20 ships"),
+    ];
+    const covered = ["How AI is Transforming SEO Strategy in 2026"];
+    const fresh = filterAlreadyCovered(topics, covered);
+    assert.deepEqual(
+      fresh.map((t) => t.title),
+      ["React 20 ships"]
+    );
+  });
+
+  it("drops duplicates within the same batch", () => {
+    const topics = [
+      topic("Google AI search update rolls out"),
+      topic("Google rolls out AI search update"),
+      topic("React 20 ships"),
+    ];
+    const fresh = filterAlreadyCovered(topics, []);
+    assert.deepEqual(
+      fresh.map((t) => t.title),
+      ["Google AI search update rolls out", "React 20 ships"]
+    );
+  });
+
+  it("keeps distinct topics when nothing was covered", () => {
+    const topics = [topic("React 20 ships"), topic("Freelance rates rise")];
     assert.equal(filterAlreadyCovered(topics, []).length, 2);
   });
 });

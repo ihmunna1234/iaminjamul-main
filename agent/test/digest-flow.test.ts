@@ -47,7 +47,7 @@ describe("dry-run flow (mocked network, no saves)", () => {
 
   beforeEach(() => {
     process.env.OPENAI_API_KEY = "test-key";
-    delete process.env.NEWS_API_KEY; // force evergreen fallbacks for topics
+    delete process.env.NEWS_API_KEY; // no fresh news available
   });
 
   afterEach(() => {
@@ -59,16 +59,16 @@ describe("dry-run flow (mocked network, no saves)", () => {
   });
 
   it("produces exactly one digest with fresh stories only", async () => {
-    // Morning run already covered one story
-    const coveredToday = ["AI agents write production code now"];
+    // Earlier run already covered one story
+    const covered = ["AI agents write production code now"];
 
-    // Step 1: topics (fallbacks here; in production these come from NewsAPI)
+    // Step 1: without NEWS_API_KEY there are NO fallback topics —
+    // the agent must never re-cover evergreen repeats.
     const topics = await fetchTrendingTopics(30);
-    assert.ok(topics.length > 0);
+    assert.deepEqual(topics, []);
 
-    // Step 2: mix in the fresh pool and drop covered stories
-    const pool = [...topics, ...POOL];
-    const fresh = filterAlreadyCovered(pool, coveredToday);
+    // Step 2: fresh pool, drop covered stories
+    const fresh = filterAlreadyCovered(POOL, covered);
     assert.ok(
       !fresh.some((t) => t.title === "AI agents write production code"),
       "covered story must not appear again"

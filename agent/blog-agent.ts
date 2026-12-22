@@ -2,19 +2,28 @@
  * blog-agent.ts — Main entry point for the AI daily-digest blog agent
  *
  * Writes ONE digest per run: the most important tech + AI stories of
- * the moment, summarised and analysed. Runs 3 times a day
- * (08:00, 14:00, 20:00 UTC) so each digest covers fresh news.
+ * the moment, summarised and analysed.
+ *
+ * PAUSED by owner (Dec 2026): the GitHub workflow has no schedule
+ * and this CLI is DRY-RUN BY DEFAULT — nothing is posted unless the
+ * owner explicitly passes --publish. Duplicate-topic guards:
+ *  - no evergreen fallback topics (no fresh news = skip the run)
+ *  - topics checked against every post/story from the last 90 days,
+ *    including reworded versions of the same topic
+ *  - duplicates within one batch are dropped
+ *  - not enough fresh stories = skip, never pad with repeats
  *
  * Usage:
- *   node blog-agent.ts                 → Generate and save 1 digest
- *   node blog-agent.ts --dry-run       → Generate but don't save (preview only)
+ *   node blog-agent.ts                 → Dry run (preview, no save)
+ *   node blog-agent.ts --publish       → Generate and save 1 digest
  *   node blog-agent.ts --count=8       → 8 stories in the digest (default 5)
  *
  * Required environment variables:
  *   OPENAI_API_KEY              → Get at https://platform.openai.com
  *   SUPABASE_URL                → From your Supabase project settings
  *   SUPABASE_SERVICE_ROLE_KEY   → From Supabase → Settings → API
- *   NEWS_API_KEY                → Get free at https://newsapi.org (optional)
+ *   NEWS_API_KEY                → Get free at https://newsapi.org (required
+ *                                 for fresh topics; without it the run skips)
  */
 
 import { readFileSync } from "fs";
@@ -42,7 +51,7 @@ import { writeDailyDigest } from "./src/writer.js";
 import {
   saveBlogPost,
   getRecentPostTitles,
-  getTodayDigestStories,
+  getRecentCoveredStories,
 } from "./src/storage.js";
 import {
   buildDigestTitle,
@@ -67,10 +76,12 @@ function parseCount(value: string | undefined): number {
 
 /**
  * Parse CLI flags. Accepts both `--count=5` and `--count 5`.
+ * DRY-RUN BY DEFAULT: posting requires the explicit `--publish`
+ * flag (`--dry-run` is still accepted and wins over `--publish`).
  * Exported so tests can exercise it without running the agent.
  */
 export function parseCliArgs(args: string[]): CliOptions {
-  const isDryRun = args.includes("--dry-run");
+  const isDryRun = args.includes("--dry-run") || !args.includes("--publish");
   let countValue: string | undefined;
   const eqArg = args.find((a) => a.startsWith("--count="));
   if (eqArg) {
@@ -103,43 +114,50 @@ async function main() {
   const { isDryRun, storiesPerDigest } = CLI;
 
   console.log("\n🤖  AI Daily Digest Agent Starting...");
-  console.log(`📝  Mode: ${isDryRun ? "DRY RUN (no saves)" : "LIVE"}`);
+  console.log(
+    `📝  Mode: ${isDryRun ? "DRY RUN (no saves — pass --publish to post)" : "PUBLISH"}`
+  );
   console.log(`📰  Digest: "${title}" (${storiesPerDigest} stories)`);
   separator();
 
   // Step 1: Skip if this slot's digest already exists (idempotent reruns)
   log("📚 Checking whether this digest already exists...");
-  const recentTitles = await getRecentPostTitles(30);
+  const recentTitles = await getRecentPostTitles(200);
   if (hasDigestForSlot(recentTitles, now, slot)) {
     log(`   ⏭️  "${title}" already exists — nothing to do.`);
     process.exit(0);
   }
 
-  // Step 2: Stories already covered by today's earlier digests
-  log("📚 Fetching stories covered by today's earlier digests...");
-  const coveredToday = await getTodayDigestStories();
-  log(`   Found ${coveredToday.length} stories already covered today`);
+  // Step 2: Every topic covered in the last 90 days (titles + story
+  // headings, all categories) — a topic may not return next day.
+  log("📚 Fetching topics covered in the last 90 days...");
+  const covered = await getRecentCoveredStories(90);
+  log(`   Found ${covered.length} covered topics to avoid repeating`);
 
-  // Step 3: Fetch the day's topics
+  // Step 3: Fetch fresh topics (no evergreen fallbacks — see trends.ts)
   log("📰 Fetching today's trending topics...");
   const topics = await fetchTrendingTopics(30);
   log(`   Found ${topics.length} topics`);
 
-  // Step 4: Drop stories already covered today, take the top fresh ones
-  const freshTopics = filterAlreadyCovered(topics, coveredToday);
+  // Step 4: Drop already-covered and in-batch duplicate topics
+  const freshTopics = filterAlreadyCovered(topics, covered);
   log(
-    `   ${freshTopics.length} fresh topics after removing already-covered stories`
+    `   ${freshTopics.length} fresh topics after removing covered/duplicate stories`
   );
   const stories = freshTopics.slice(0, storiesPerDigest);
 
-  if (stories.length === 0) {
-    log("   ❌ No fresh stories left for this digest.");
-    process.exit(1);
+  if (stories.length < storiesPerDigest) {
+    // Never pad a digest with repeat/evergreen topics. Skipping a
+    // run is correct; posting a near-duplicate is the bug.
+    log(
+      `   ⏭️  Only ${stories.length}/${storiesPerDigest} fresh stories — skipping this run, nothing posted.`
+    );
+    process.exit(0);
   }
 
   separator();
 
-  // Step 5: Write the digest (and save unless this is a dry run)
+  // Step 5: Write the digest (and save only with --publish)
   try {
     log(`📝 Writing the ${slot} digest (${stories.length} stories)...`);
     const post = await writeDailyDigest(stories, now);
@@ -156,7 +174,7 @@ async function main() {
         .map((s) => s.text);
       log(`   📰 Stories: ${headings.join(" | ")}`);
       console.log("\n⚠️  DRY RUN — no post was saved to Supabase");
-      console.log("   Remove --dry-run flag to save the digest\n");
+      console.log("   Pass --publish to save the digest\n");
     } else {
       log("   💾 Saving to Supabase...");
       const id = await saveBlogPost(post);

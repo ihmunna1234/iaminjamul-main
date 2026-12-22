@@ -1,10 +1,18 @@
 /**
  * trends.ts — Fetches trending topics from NewsAPI
- * 
+ *
  * Gets the top headlines in technology, business, and general news,
  * then filters them to topics relevant to the portfolio niche:
  * SEO, web development, digital marketing, education, technology.
+ *
+ * NO evergreen fallback topics: the old fixed fallback list was the
+ * main source of duplicate posts — every run without a working
+ * NEWS_API_KEY re-covered the same 6 topics (AI-SEO, freelancing…).
+ * When fresh news is unavailable this returns [] and the agent
+ * skips the run instead of posting a repeat.
  */
+
+import { isNearDuplicateTitle } from "./similarity.js";
 
 export interface TrendingTopic {
   title: string;
@@ -63,8 +71,10 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
   const apiKey = process.env.NEWS_API_KEY;
 
   if (!apiKey) {
-    console.warn('⚠️  NEWS_API_KEY not set — using fallback topics');
-    return getFallbackTopics(count);
+    console.warn(
+      '⚠️  NEWS_API_KEY not set — no fresh topics, agent will skip this run (no fallback repeats)'
+    );
+    return [];
   }
 
   try {
@@ -80,15 +90,20 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
       allArticles.push(...data.articles);
     }
 
-    // Filter to niche-relevant articles and deduplicate
-    const seen = new Set<string>();
+    // Filter to niche-relevant articles and deduplicate by topic —
+    // the same story from different categories/sources, even with a
+    // reworded headline, is kept only once.
     const relevant: TrendingTopic[] = [];
 
     for (const article of allArticles) {
       if (!article.title || !article.description) continue;
-      const key = article.title.slice(0, 40);
-      if (seen.has(key)) continue;
-      seen.add(key);
+      if (
+        relevant.some((topic) =>
+          isNearDuplicateTitle(topic.title, article.title)
+        )
+      ) {
+        continue;
+      }
 
       const fullText = `${article.title} ${article.description}`;
       if (!isRelevant(fullText)) continue;
@@ -103,63 +118,13 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
       if (relevant.length >= count) break;
     }
 
-    if (relevant.length < count) {
-      console.warn(`⚠️  Only found ${relevant.length} relevant topics, padding with fallbacks`);
-      const fallbacks = getFallbackTopics(count - relevant.length);
-      relevant.push(...fallbacks);
-    }
-
+    // Never pad with evergreen topics: fewer fresh stories is fine,
+    // repeating an old topic is not. The caller skips the run when
+    // there are not enough fresh stories for a digest.
     return relevant.slice(0, count);
   } catch (err) {
     console.error('❌ Failed to fetch trends:', err);
-    console.log('📋 Using fallback topics instead...');
-    return getFallbackTopics(count);
+    console.log('📋 No fresh topics — agent will skip this run instead of repeating old topics.');
+    return [];
   }
-}
-
-/**
- * Fallback topics used when NewsAPI is unavailable.
- * These are evergreen, high-value topics for the portfolio niche.
- */
-function getFallbackTopics(count: number): TrendingTopic[] {
-  const fallbacks: TrendingTopic[] = [
-    {
-      title: 'How AI is Transforming SEO Strategy in 2026',
-      description: 'The rise of AI tools like ChatGPT is fundamentally changing how marketers approach search engine optimization.',
-      source: 'Evergreen',
-      category: 'SEO',
-    },
-    {
-      title: 'Top Web Development Trends Every Business Should Know',
-      description: 'From edge computing to server components, the web development ecosystem is evolving faster than ever.',
-      source: 'Evergreen',
-      category: 'Web Development',
-    },
-    {
-      title: 'The Future of Freelancing: Opportunities in the Digital Economy',
-      description: 'Remote work and digital platforms are opening new doors for freelancers worldwide.',
-      source: 'Evergreen',
-      category: 'Freelancing',
-    },
-    {
-      title: 'Digital Marketing Strategies That Actually Work in 2026',
-      description: 'Cutting through the noise with proven, data-driven marketing approaches for modern businesses.',
-      source: 'Evergreen',
-      category: 'Marketing',
-    },
-    {
-      title: 'Choosing the Right Tech Stack for Your Next Web Project',
-      description: 'A practical guide to selecting frameworks, databases, and hosting platforms for different project types.',
-      source: 'Evergreen',
-      category: 'Web Development',
-    },
-    {
-      title: 'How Students Can Build a Career in Tech Without a CS Degree',
-      description: 'Self-taught paths, bootcamps, and certifications are creating new routes into the tech industry.',
-      source: 'Evergreen',
-      category: 'Education',
-    },
-  ];
-
-  return fallbacks.slice(0, count);
 }
