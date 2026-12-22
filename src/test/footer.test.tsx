@@ -221,12 +221,12 @@ describe("Footer", () => {
       expect(anchor?.getAttribute("href")).toBe("/blogs");
     });
 
-    it("Contact points to #contact", () => {
+    it("Contact points to /contact", () => {
       renderFooterAt("/");
       const contact = within(footerNav()).getByText("Contact");
       const anchor = contact.closest("a");
       expect(anchor).not.toBeNull();
-      expect(anchor?.getAttribute("href")).toMatch(/#contact$/);
+      expect(anchor?.getAttribute("href")).toBe("/contact");
     });
   });
 
@@ -340,21 +340,18 @@ describe("Footer", () => {
       expect(spies.works).not.toHaveBeenCalled();
     });
 
-    it("Contact on / scrolls directly to #contact with no sessionStorage write", () => {
+    it("Contact navigates to the dedicated /contact page", () => {
       const { spies } = renderFooterAt("/");
       fireEvent.click(within(footerNav()).getByText("Contact"));
-      expect(spies.contact).toHaveBeenCalledWith(
-        expect.objectContaining({ behavior: "smooth" })
-      );
-      expect(currentPath()).toBe("/");
+      expect(currentPath()).toBe("/contact");
+      expect(spies.contact).not.toHaveBeenCalled();
       expect(sessionStorage.getItem("pendingScrollHash")).toBeNull();
     });
 
-    it("Contact from /blogs sets pendingScrollHash to #contact and navigates to /", () => {
+    it("Contact from /blogs navigates to /contact", () => {
       const { spies } = renderFooterAt("/blogs");
       fireEvent.click(within(footerNav()).getByText("Contact"));
-      expect(sessionStorage.getItem("pendingScrollHash")).toBe("#contact");
-      expect(currentPath()).toBe("/");
+      expect(currentPath()).toBe("/contact");
       expect(spies.contact).not.toHaveBeenCalled();
     });
 

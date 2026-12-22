@@ -6,9 +6,6 @@ import { motion } from 'framer-motion';
 const professions = ['Web Developer', 'SEO Expert', 'AI Expert'];
 
 export function HeroSection() {
-  const handleContactClick = () => {
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   const [index, setIndex] = useState(0);
   const [fade, setFade] = useState(true);
@@ -145,8 +142,7 @@ export function HeroSection() {
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 justify-start lg:justify-start">
               <a
-                href="/#contact"
-                onClick={(e) => { e.preventDefault(); handleContactClick(); }}
+                href="/contact"
                 className="px-8 py-3 bg-[#121212] hover:bg-[#C93A1E] text-white font-bold text-sm rounded-lg transition-all duration-200 shadow-sm"
               >
                 Contact Me

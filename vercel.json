@@ -82,6 +82,10 @@
     {
       "source": "/ai-expert-saudi-arabia",
       "destination": "/ai-expert-saudi-arabia.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
     }
   ],
   "redirects": [
@@ -118,6 +122,11 @@
     {
       "source": "/blog/:slug/",
       "destination": "/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
       "permanent": true
     }
   ]

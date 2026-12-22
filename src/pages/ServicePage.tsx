@@ -33,7 +33,7 @@ const content = {
       { q: 'How long does SEO take to show results in Saudi Arabia?', a: 'Technical fixes can improve indexing within weeks. Ranking and enquiry growth usually builds over a few months, depending on competition in your city and niche. I report visibility and enquiries so progress is visible, not promised overnight.' },
       { q: 'Do you offer local SEO for Google Maps?', a: 'Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.' },
       { q: 'Can you help my business appear in AI answers?', a: 'Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
     ],
     serviceName: 'SEO Services Saudi Arabia',
     serviceType: 'Search Engine Optimization',
@@ -62,7 +62,7 @@ const content = {
       { q: 'How long does a business website take?', a: 'A simple landing page typically takes 3-5 days. A full business website usually takes 2-4 weeks, depending on pages, content readiness, and revisions. I give a clear timeline estimate before starting.' },
       { q: 'Will my website be SEO-ready?', a: 'Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.' },
       { q: 'Can I update the website myself?', a: 'With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your business type and city. I will reply with scope options and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your business type and city. I will reply with scope options and next steps.' },
     ],
     serviceName: 'Web Development Saudi Arabia',
     serviceType: 'Web Development',
@@ -91,7 +91,7 @@ const content = {
       { q: 'Can you help my business appear in AI answers?', a: 'Yes. AI SEO/AEO uses answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
       { q: 'Do I need a new website for AI features?', a: 'Not always. Many AI features and automation tools connect to your existing website. If your site is slow or hard to update, I will tell you honestly and quote a rebuild only if it is needed.' },
       { q: 'Where are you based?', a: 'Saudi Arabia. I serve clients across the country remotely on WhatsApp, email, and video calls.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
     ],
     serviceName: 'AI Expert Saudi Arabia',
     serviceType: 'AI SEO, AEO and AI Automation',
@@ -164,7 +164,7 @@ export default function ServicePage({ kind }: { kind: ServiceKind }) {
             ))}
         </nav>
         <p className="max-w-3xl mb-8 text-[#666666] font-sans">Injamul Hoque — Web Developer, SEO and AI Expert, serving clients across Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p>
-        <Link to="/#contact" className="inline-block bg-[#C93A1E] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity">
+        <Link to="/contact" className="inline-block bg-[#C93A1E] text-white font-semibold px-8 py-3.5 rounded-full hover:opacity-90 transition-opacity">
           Start a project
         </Link>
       </main>

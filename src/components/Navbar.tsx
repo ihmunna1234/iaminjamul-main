@@ -8,7 +8,7 @@ const navItems = [
   { name: 'Experience', href: '/#experience' },
   { name: 'Expertise', href: '/#certifications' },
   { name: 'Articles', href: '/#blog' },
-  { name: 'Contact', href: '/#contact' },
+  { name: 'Contact', href: '/contact' },
 ];
 
 export function Navbar() {
@@ -43,6 +43,11 @@ export function Navbar() {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
+    if (href === '/contact') {
+      navigate('/contact');
+      window.scrollTo(0, 0);
+      return;
+    }
     
     if (location.pathname === '/') {
       const element = document.querySelector(href.replace('/', ''));
@@ -104,8 +109,8 @@ export function Navbar() {
           {/* CTA Button */}
           <div className="hidden md:flex items-center">
             <a
-              href="/#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+              href="/contact"
+              onClick={(e) => { e.preventDefault(); setIsOpen(false); navigate('/contact'); window.scrollTo(0, 0); }}
               className="px-6 py-2 bg-[#121212] hover:bg-[#C93A1E] text-white font-semibold text-sm rounded-lg transition-all duration-300"
             >
               Contact Me
@@ -141,8 +146,8 @@ export function Navbar() {
               ))}
 
               <a
-                href="/#contact"
-                onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+                href="/contact"
+                onClick={(e) => { e.preventDefault(); setIsOpen(false); navigate('/contact'); window.scrollTo(0, 0); }}
                 className="mt-2 px-6 py-3 bg-[#121212] hover:bg-[#C93A1E] text-white font-semibold text-sm rounded-lg transition-all duration-300 w-full text-center"
               >
                 Contact Me

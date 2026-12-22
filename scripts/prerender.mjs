@@ -192,7 +192,7 @@ const services = [
       { q: 'How long does SEO take to show results in Saudi Arabia?', a: 'Technical fixes can improve indexing within weeks. Ranking and enquiry growth usually builds over a few months, depending on competition in your city and niche. I report visibility and enquiries so progress is visible, not promised overnight.' },
       { q: 'Do you offer local SEO for Google Maps?', a: 'Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.' },
       { q: 'Can you help my business appear in AI answers?', a: 'Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
     ],
   },
   {
@@ -217,7 +217,7 @@ const services = [
       { q: 'How long does a business website take?', a: 'A simple landing page typically takes 3-5 days. A full business website usually takes 2-4 weeks, depending on pages, content readiness, and revisions. I give a clear timeline estimate before starting.' },
       { q: 'Will my website be SEO-ready?', a: 'Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.' },
       { q: 'Can I update the website myself?', a: 'With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your business type and city. I will reply with scope options and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your business type and city. I will reply with scope options and next steps.' },
     ],
   },
   {
@@ -242,7 +242,7 @@ const services = [
       { q: 'Can you help my business appear in AI answers?', a: 'Yes. AI SEO/AEO uses answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
       { q: 'Do I need a new website for AI features?', a: 'Not always. Many AI features and automation tools connect to your existing website. If your site is slow or hard to update, I will tell you honestly and quote a rebuild only if it is needed.' },
       { q: 'Where are you based?', a: 'Saudi Arabia. I serve clients across the country remotely on WhatsApp, email, and video calls.' },
-      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
+      { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
     ],
   },
 ];
@@ -253,7 +253,7 @@ for (const s of services) {
     s.sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('') +
     `<h2>Frequently Asked Questions</h2>` +
     s.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') +
-    `<p>Related: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/blogs">Articles</a></p><p>Injamul Hoque — Web Developer, SEO and AI Expert, serving clients across Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p><p><a href="/#contact">Start a project</a></p></main>`;
+    `<p>Related: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/blogs">Articles</a></p><p>Injamul Hoque — Web Developer, SEO and AI Expert, serving clients across Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p><p><a href="/contact">Start a project</a></p></main>`;
   writeFileSync(s.file, swap(stripFaq(home), {
     title: s.title, desc: s.desc, url: `${SITE}${s.path}`, body, image: s.image,
     schema: [
@@ -265,6 +265,19 @@ for (const s of services) {
     ],
   }));
 }
+
+// ---------- contact page ----------
+writeFileSync('dist/contact.html', swap(stripFaq(home), {
+  title: 'Contact | Injamul Hoque — Web Developer, SEO and AI Expert',
+  desc: 'Contact Injamul Hoque, Web Developer, SEO and AI Expert serving clients across Saudi Arabia. Send a project enquiry by form, email, phone, or WhatsApp.',
+  url: `${SITE}/contact`,
+  body: '<main><h1>Contact Injamul Hoque</h1><p>Start a project with Injamul Hoque, Web Developer, SEO and AI Expert serving clients across Saudi Arabia. Tell me about your website, SEO, or AI project using the contact form, or reach me directly.</p><p>Email: <a href="mailto:ihmunna1234@gmail.com">ihmunna1234@gmail.com</a> · <a href="mailto:ihmunna212@gmail.com">ihmunna212@gmail.com</a></p><p>Phone / WhatsApp: <a href="tel:+966582822130">+966 582 822 130</a> · <a href="https://wa.me/966582822130">Chat on WhatsApp</a></p><p>Location: Saudi Arabia (serving clients nationwide)</p><p><a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a></p></main>',
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Injamul Hoque',
+      url: `${SITE}/contact`, about: { '@id': `${SITE}/#person` } },
+    breadcrumb([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+  ],
+}));
 
 // ---------- blog list ----------
 const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p><ul>` +
@@ -341,6 +354,7 @@ const urls = [
   { loc: `${SITE}/seo-services-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/web-development-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/ai-expert-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
+  { loc: `${SITE}/contact`, lastmod: CONTENT_LAST_MODIFIED.home },
   { loc: `${SITE}/blogs`, lastmod: latestPostDate || CONTENT_LAST_MODIFIED.home },
   ...posts.map((p) => ({ loc: blogUrl(p), lastmod: p.modified || p.date })),
 ].filter((u) => u.lastmod);
@@ -360,6 +374,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [SEO Services Saudi Arabia](${SITE}/seo-services-saudi-arabia): Technical SEO, local SEO, AI SEO and AEO services in Saudi Arabia.
 - [Web Development Saudi Arabia](${SITE}/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
 - [AI Expert Saudi Arabia](${SITE}/ai-expert-saudi-arabia): AI SEO/AEO, AI automation, and AI-powered website features, serving clients across Saudi Arabia.
+- [Contact](${SITE}/contact): Start a project — contact form, email, phone, and WhatsApp.
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles

@@ -1,10 +1,6 @@
 import { MessageCircle, ArrowUpRight } from 'lucide-react';
 
 export function FreelanceCTASection() {
-  const handleHireClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <section className="py-14 bg-[#F9F9F7] text-[#121212] relative overflow-hidden border-t border-black/5">
@@ -29,8 +25,7 @@ export function FreelanceCTASection() {
           </div>
 
           <a
-            href="#contact"
-            onClick={handleHireClick}
+            href="/contact"
             className="rounded-xl bg-[#121212] hover:bg-[#C93A1E] text-white font-bold uppercase tracking-wider px-8 py-4 border-none flex items-center gap-1.5 transition-all text-xs shadow-sm"
           >
             Contact Me
