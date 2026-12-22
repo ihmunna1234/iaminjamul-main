@@ -27,22 +27,22 @@ export function SaudiServicesSection() {
       <div className="container-narrow">
         <div className="text-center mb-12">
           <ScrollReveal delay={0.1}>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4 font-sans">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4 font-sans">
               Services in Saudi Arabia
             </span>
           </ScrollReveal>
           <h2 className="text-3xl md:text-5xl font-bold font-serif">
-            SEO &amp; Web Development <span className="text-[#FF5733]">Saudi Arabia</span>
+            SEO &amp; Web Development <span className="text-[#C93A1E]">Saudi Arabia</span>
           </h2>
         </div>
         <div className="grid md:grid-cols-2 gap-6">
           {services.map((s, i) => (
             <ScrollReveal key={s.title} delay={0.2 + i * 0.1}>
               <article className="bg-white border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 h-full">
-                <s.icon className="w-10 h-10 text-[#FF5733] mb-4" />
+                <s.icon className="w-10 h-10 text-[#C93A1E] mb-4" />
                 <h3 className="text-2xl font-bold mb-3 font-sans">{s.title}</h3>
                 <p className="text-[#666666] leading-relaxed mb-6 font-sans">{s.description}</p>
-                <Link to={s.href} className="inline-flex items-center gap-2 font-semibold text-[#FF5733] hover:gap-3 transition-all">
+                <Link to={s.href} className="inline-flex items-center gap-2 font-semibold text-[#C93A1E] hover:gap-3 transition-all">
                   {s.linkText} <ArrowRight className="w-4 h-4" />
                 </Link>
               </article>
