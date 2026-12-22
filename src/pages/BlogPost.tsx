@@ -210,7 +210,7 @@ export default function BlogPost() {
           {/* Service internal links */}
           <div className="mt-12 pt-8 border-t border-border">
             <h2 className="text-xl font-bold mb-4">Work with Injamul Hoque</h2>
-            <p className="text-muted-foreground mb-4">Based in Makkah, serving businesses across Saudi Arabia.</p>
+            <p className="text-muted-foreground mb-4">Serving businesses across Saudi Arabia.</p>
             <div className="flex flex-wrap gap-3">
               <Link to="/seo-services-saudi-arabia" className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium">SEO Services Saudi Arabia</Link>
               <Link to="/web-development-saudi-arabia" className="px-4 py-2 border border-border rounded-full text-sm font-medium">Web Development Saudi Arabia</Link>

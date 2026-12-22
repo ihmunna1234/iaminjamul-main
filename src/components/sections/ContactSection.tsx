@@ -210,7 +210,7 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="text-[10px] text-[#595959] uppercase font-semibold tracking-wide">Location</p>
-                    <p className="font-bold text-sm text-[#121212]">Makkah, Saudi Arabia</p>
+                    <p className="font-bold text-sm text-[#121212]">Saudi Arabia</p>
                   </div>
                 </div>
               </div>

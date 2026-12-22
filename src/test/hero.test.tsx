@@ -50,7 +50,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("intro paragraph is not centred with mx-auto on mobile", () => {
     renderHero();
-    const para = screen.getByText(/Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia/);
+    const para = screen.getByText(/Web Developer, SEO and AI Expert serving clients across Saudi Arabia/);
     expect(para.className).not.toContain("mx-auto");
     expect(para.className).toContain("lg:mx-0");
   });
@@ -86,7 +86,7 @@ describe("HeroSection — content unchanged", () => {
     expect(screen.getByText("And I'm a")).toBeInTheDocument();
     expect(screen.getByText("Web Developer")).toBeInTheDocument();
     expect(
-      screen.getByText(/Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia/)
+      screen.getByText(/Web Developer, SEO and AI Expert serving clients across Saudi Arabia/)
     ).toBeInTheDocument();
   });
 
@@ -114,7 +114,7 @@ describe("HeroSection — content unchanged", () => {
     expect(
       screen.getByRole("link", { name: "Contact Me" })
     ).toBeInTheDocument();
-    for (const value of ["7+", "10+", "Makkah"]) {
+    for (const value of ["7+", "10+", "Saudi Arabia"]) {
       expect(screen.getAllByText(value).length).toBeGreaterThan(0);
     }
     expect(screen.getByText("Years of experience")).toBeInTheDocument();

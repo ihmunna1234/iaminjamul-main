@@ -87,7 +87,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
-              Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia. I build fast websites,
+              Web Developer, SEO and AI Expert serving clients across Saudi Arabia. I build fast websites,
               grow Google and AI-answer visibility, and turn ideas into highly optimized digital experiences.
             </p>
 
@@ -165,19 +165,19 @@ export function HeroSection() {
               { value: '7+', label: 'Years of experience' },
               { value: '10+', label: 'Projects delivered' },
               { value: '10+', label: 'Technologies mastered' },
-              { value: 'Makkah', label: 'Based in Saudi Arabia' },
+              { value: 'Saudi Arabia', label: 'Serving clients nationwide' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 + i * 0.1 }}
-                className="py-6 md:py-8 px-4 flex items-center justify-center gap-3"
+                className="py-6 md:py-8 px-2 sm:px-4 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3 text-center min-w-0"
               >
-                <span className="text-3xl md:text-4xl font-bold text-[#121212] font-sans tracking-tight">
+                <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#121212] font-sans tracking-tight break-words leading-tight">
                   {stat.value}
                 </span>
-                <span className="text-[#666666] text-xs md:text-sm leading-tight">
+                <span className="text-[#666666] text-xs md:text-sm leading-tight text-center sm:text-left">
                   {stat.label}
                 </span>
               </motion.div>

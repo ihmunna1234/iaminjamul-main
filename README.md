@@ -1,6 +1,6 @@
 # Injamul Hoque — Portfolio
 
-Personal portfolio website for **Injamul Hoque** — Digital Specialist, SEO Expert & Developer, based in Makkah, Saudi Arabia.
+Personal portfolio website for **Injamul Hoque** — Digital Specialist, SEO Expert & Developer, serving clients across Saudi Arabia.
 
 **Live site:** https://www.iaminjamul.com/
 
