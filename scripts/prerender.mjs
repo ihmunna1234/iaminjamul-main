@@ -15,6 +15,8 @@ const stripFaq = (html) =>
 
 const swap = (html, { title, desc, url, body, image, type = 'website', schema = [] }) => {
   let out = html
+    // Homepage-only static preloader: strip from service/blog/404 shells.
+    .replace(/<!-- initial-preloader:start -->[\s\S]*?<!-- initial-preloader:end -->/g, '')
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
