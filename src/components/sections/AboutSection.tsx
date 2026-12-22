@@ -51,15 +51,15 @@ export function AboutSection() {
         </div>
 
         {/* Stats Row */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-16 max-w-3xl mx-auto w-full">
           {[
             { value: '7+', label: 'Years of Experience' },
             { value: '10+', label: 'Projects Delivered' },
-            { value: 'Makkah', label: 'Based in Saudi Arabia' }
+            { value: 'Saudi Arabia', label: 'Serving clients nationwide' }
           ].map((stat, i) => (
             <ScrollReveal key={stat.label} delay={0.3 + i * 0.1}>
-              <div className="bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-6 text-center min-w-[160px] transition-all duration-300 shadow-sm hover:shadow-md">
-                <p className="text-4xl md:text-5xl font-black text-[#C93A1E] mb-2 font-sans">{stat.value}</p>
+              <div className="bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-5 sm:p-6 text-center w-full min-w-0 transition-all duration-300 shadow-sm hover:shadow-md">
+                <p className="text-3xl md:text-5xl font-black text-[#C93A1E] mb-2 font-sans break-words leading-tight">{stat.value}</p>
                 <p className="text-[#666666] text-xs md:text-sm font-medium">{stat.label}</p>
               </div>
             </ScrollReveal>
@@ -70,7 +70,7 @@ export function AboutSection() {
         <ScrollReveal delay={0.4} className="max-w-3xl mx-auto text-center mb-20">
           <p className="text-[#666666] text-base md:text-lg leading-relaxed font-sans">
             I am a Web Developer, SEO and AI Expert. I combine fast, modern websites with technical
-            SEO, AI SEO/AEO, and practical AI automation so businesses in Makkah and across Saudi Arabia get found on
+            SEO, AI SEO/AEO, and practical AI automation so businesses across Saudi Arabia get found on
             Google and in AI answers — and turn that visibility into enquiries, bookings, and sales.
           </p>
         </ScrollReveal>
