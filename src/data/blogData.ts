@@ -25,7 +25,7 @@ export const blogPosts: BlogPost[] = [
     id: 'ai-seo-aeo-saudi-arabia',
     title: 'AI SEO and AEO in Saudi Arabia: How Businesses Get Found in AI Answers',
     excerpt: 'AI SEO and AEO in Saudi Arabia explained: answer-first content, schema, and llms.txt so Google and AI tools can find and cite your business.',
-    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
+    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.webp',
     author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['AI SEO Saudi Arabia', 'AEO', 'SEO services Saudi Arabia'],
     content: [
@@ -41,7 +41,7 @@ export const blogPosts: BlogPost[] = [
     id: 'local-seo-saudi-arabia',
     title: 'Local SEO in Saudi Arabia: A Practical Guide for Small Businesses',
     excerpt: 'Local SEO in Saudi Arabia: Google Business Profile, local keywords, reviews, and location pages that bring nearby customers to your business.',
-    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
+    date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.webp',
     author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['Local SEO Saudi Arabia', 'SEO services Saudi Arabia', 'Google Business Profile'],
     content: [
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     id: 'wordpress-react-web-development-saudi-arabia',
     title: 'WordPress vs React for Web Development in Saudi Arabia',
     excerpt: 'WordPress or React for your business website in Saudi Arabia? A web developer in Saudi Arabia explains cost, speed, SEO, and when to choose each.',
-    date: '2026-12-15', category: 'Web Development', image: '/images/blog/marketing.png',
+    date: '2026-12-15', category: 'Web Development', image: '/images/blog/marketing.webp',
     author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['Web developer Saudi Arabia', 'WordPress developer', 'React developer'],
     content: [
@@ -70,11 +70,12 @@ export const blogPosts: BlogPost[] = [
 
   {
     id: '1',
+    slug: 'future-of-digital-marketing',
     title: 'The Future of Digital Marketing in 2026',
     excerpt: 'Updated for 2026: AI search, short-form video, social commerce and privacy-first marketing — how businesses in Saudi Arabia and beyond can adapt.',
     date: '2025-01-20', dateModified: '2026-12-22',
     category: 'Marketing',
-    image: '/images/blog/marketing.png',
+    image: '/images/blog/marketing.webp',
     author: 'Injamul Hoque',
     authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '5 min read',
@@ -134,11 +135,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: '2',
+    slug: 'choose-right-university-abroad',
     title: 'How to Choose the Right University Abroad',
     excerpt: 'Updated for 2026: a practical guide for students comparing universities abroad — rankings, cost, scholarships, visa rules and career outcomes.',
     date: '2025-01-15', dateModified: '2026-12-22',
     category: 'Education',
-    image: '/images/blog/education.png',
+    image: '/images/blog/education.webp',
     author: 'Injamul Hoque',
     authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '7 min read',
@@ -212,11 +214,12 @@ export const blogPosts: BlogPost[] = [
   },
   {
     id: '3',
+    slug: 'seo-best-practices-small-businesses',
     title: 'SEO Best Practices for Small Businesses',
     excerpt: 'Updated for 2026: essential SEO for small businesses — local search, helpful content, site speed and AI-answer visibility.',
     date: '2025-01-10', dateModified: '2026-12-22',
     category: 'SEO',
-    image: '/images/blog/seo.png',
+    image: '/images/blog/seo.webp',
     author: 'Injamul Hoque',
     authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '6 min read',

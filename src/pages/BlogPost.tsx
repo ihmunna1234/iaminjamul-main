@@ -177,7 +177,7 @@ export default function BlogPost() {
           <div className="relative h-[400px] rounded-2xl overflow-hidden mb-12">
             <img
               src={post.image}
-              alt={post.title}
+              alt={`${post.title} — cover image`}
               className="w-full h-full object-cover"
             />
           </div>
@@ -289,7 +289,7 @@ export default function BlogPost() {
                       <div className="relative h-32 overflow-hidden">
                         <img
                           src={relatedPost.image}
-                          alt={relatedPost.title}
+                          alt={`${relatedPost.title} — cover image`}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                       </div>

@@ -63,8 +63,8 @@ const content = {
       'Ongoing monitoring versus one-time fixes',
     ],
     articles: [
-      ['/blog/harnessing-ai-for-transformative-seo-strategies-in-2025-1783610219964', 'AI for transformative SEO strategies'],
-      ['/blog/proven-digital-marketing-strategies-for-success-in-2025-1783610241072', 'Digital marketing strategies that support SEO'],
+      ['/blog/harnessing-ai-for-transformative-seo-strategies-in-2025', 'AI for transformative SEO strategies'],
+      ['/blog/proven-digital-marketing-strategies-for-success-in-2025', 'Digital marketing strategies that support SEO'],
     ],
     serviceName: 'SEO Services Saudi Arabia',
     serviceType: 'Search Engine Optimization',
@@ -123,8 +123,8 @@ const content = {
       'Revisions and post-launch support',
     ],
     articles: [
-      ['/blog/web-development-trends-every-entrepreneur-must-know-1783505574471', 'Web development trends every entrepreneur must know'],
-      ['/blog/mastering-digital-marketing-proven-strategies-for-2025-1783594276153', 'Digital marketing strategies for a new website'],
+      ['/blog/web-development-trends-every-entrepreneur-must-know', 'Web development trends every entrepreneur must know'],
+      ['/blog/mastering-digital-marketing-proven-strategies-for-2025', 'Digital marketing strategies for a new website'],
     ],
     serviceName: 'Web Development Saudi Arabia',
     serviceType: 'Web Development',
@@ -183,8 +183,8 @@ const content = {
       'Ongoing monitoring versus one-time setup',
     ],
     articles: [
-      ['/blog/harnessing-ai-for-a-future-ready-seo-strategy-1783594252279', 'AI for a future-ready SEO strategy'],
-      ['/blog/harnessing-ai-revolutionizing-seo-strategies-by-2025-1783505564943', 'How AI is changing SEO strategies'],
+      ['/blog/harnessing-ai-for-a-future-ready-seo-strategy', 'AI for a future-ready SEO strategy'],
+      ['/blog/harnessing-ai-revolutionizing-seo-strategies-by-2025', 'How AI is changing SEO strategies'],
     ],
     serviceName: 'AI Expert Saudi Arabia',
     serviceType: 'AI SEO, AEO and AI Automation',

@@ -62,7 +62,7 @@ export function BlogSection() {
                   <div className="relative h-48 overflow-hidden bg-black/5 border-b border-black/5">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt={`${post.title} — cover image`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4">
