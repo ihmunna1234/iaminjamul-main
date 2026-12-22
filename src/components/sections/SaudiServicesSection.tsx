@@ -1,4 +1,4 @@
-import { Search, Code, ArrowRight } from 'lucide-react';
+import { Search, Code, Bot, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ScrollReveal } from '../animations/ScrollReveal';
 
@@ -19,6 +19,14 @@ const services = [
     href: '/web-development-saudi-arabia',
     linkText: 'Web development in Saudi Arabia',
   },
+  {
+    icon: Bot,
+    title: 'AI Expert Saudi Arabia',
+    description:
+      'AI expertise for Saudi businesses: AI SEO/AEO so AI tools can find and cite you, plus practical AI automation and AI-powered website features that save time and grow enquiries.',
+    href: '/seo-services-saudi-arabia',
+    linkText: 'AI SEO/AEO services',
+  },
 ];
 
 export function SaudiServicesSection() {
@@ -28,14 +36,14 @@ export function SaudiServicesSection() {
         <div className="text-center mb-12">
           <ScrollReveal delay={0.1}>
             <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4 font-sans">
-              Services in Saudi Arabia
+              Web Developer, SEO and AI Expert
             </span>
           </ScrollReveal>
           <h2 className="text-3xl md:text-5xl font-bold font-serif">
-            SEO &amp; Web Development <span className="text-[#C93A1E]">Saudi Arabia</span>
+            Web Development, SEO &amp; AI <span className="text-[#C93A1E]">Expert Services</span>
           </h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           {services.map((s, i) => (
             <ScrollReveal key={s.title} delay={0.2 + i * 0.1}>
               <article className="bg-white border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-8 shadow-sm hover:shadow-md transition-all duration-300 h-full">

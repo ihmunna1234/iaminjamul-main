@@ -3,7 +3,7 @@ import { Github, Linkedin, Facebook, Instagram } from 'lucide-react';
 const heroPhoto = '/gallery/profile-photo-CKHWKAEt.jpg';
 import { motion } from 'framer-motion';
 
-const professions = ['Web Developer', 'AI Expert', 'SEO Expert', 'Digital Marketer'];
+const professions = ['Web Developer', 'SEO Expert', 'AI Expert'];
 
 export function HeroSection() {
   const handleContactClick = () => {
@@ -57,7 +57,7 @@ export function HeroSection() {
                 <img
                   src={heroPhoto}
                   width={979} height={1341} fetchPriority="high" decoding="async"
-                  alt="Injamul Hoque, web developer and SEO consultant in Saudi Arabia"
+                  alt="Injamul Hoque, Web Developer, SEO and AI Expert in Saudi Arabia"
                   className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
                 />
               </div>
@@ -76,7 +76,7 @@ export function HeroSection() {
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
               Injamul Hoque
-              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#C93A1E] mt-2">Web Developer &amp; SEO Services Saudi Arabia</span>
+              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#C93A1E] mt-2">Web Developer, SEO and AI Expert</span>
             </h1>
 
             {/* Dynamic Profession */}
@@ -89,8 +89,8 @@ export function HeroSection() {
             </p>
 
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
-              Web developer in Saudi Arabia offering SEO services in Saudi Arabia.
-              Turning ideas into functional, clean, and highly optimized digital experiences.
+              Web Developer, SEO and AI Expert in Saudi Arabia. I build fast websites,
+              grow Google and AI-answer visibility, and turn ideas into highly optimized digital experiences.
             </p>
 
             {/* Social Links */}

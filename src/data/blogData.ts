@@ -26,7 +26,7 @@ export const blogPosts: BlogPost[] = [
     title: 'AI SEO and AEO in Saudi Arabia: How Businesses Get Found in AI Answers',
     excerpt: 'AI SEO and AEO in Saudi Arabia explained: answer-first content, schema, and llms.txt so Google and AI tools can find and cite your business.',
     date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
-    author: 'Injamul Hoque', authorRole: 'SEO Consultant in Saudi Arabia', readTime: '5 min read',
+    author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['AI SEO Saudi Arabia', 'AEO', 'SEO services Saudi Arabia'],
     content: [
       { type: 'paragraph', text: 'Search in Saudi Arabia is changing. Customers still use Google, but they also ask AI tools for recommendations. AI SEO and AEO (Answer Engine Optimization) help your business appear in both.' },
@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Local SEO in Saudi Arabia: A Practical Guide for Small Businesses',
     excerpt: 'Local SEO in Saudi Arabia: Google Business Profile, local keywords, reviews, and location pages that bring nearby customers to your business.',
     date: '2026-12-15', category: 'SEO', image: '/images/blog/seo.png',
-    author: 'Injamul Hoque', authorRole: 'SEO Consultant in Saudi Arabia', readTime: '5 min read',
+    author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['Local SEO Saudi Arabia', 'SEO services Saudi Arabia', 'Google Business Profile'],
     content: [
       { type: 'paragraph', text: 'Most local customers in Saudi Arabia search on Google Maps and mobile search first. Local SEO makes sure your business shows up when they do.' },
@@ -56,7 +56,7 @@ export const blogPosts: BlogPost[] = [
     title: 'WordPress vs React for Web Development in Saudi Arabia',
     excerpt: 'WordPress or React for your business website in Saudi Arabia? A web developer in Saudi Arabia explains cost, speed, SEO, and when to choose each.',
     date: '2026-12-15', category: 'Web Development', image: '/images/blog/marketing.png',
-    author: 'Injamul Hoque', authorRole: 'Web Developer in Saudi Arabia', readTime: '5 min read',
+    author: 'Injamul Hoque', authorRole: 'Web Developer, SEO and AI Expert', readTime: '5 min read',
     tags: ['Web developer Saudi Arabia', 'WordPress developer', 'React developer'],
     content: [
       { type: 'paragraph', text: 'Choosing between WordPress and React is a common question in web development in Saudi Arabia. Both can rank well and convert visitors — the right choice depends on your goals.' },
@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Marketing',
     image: '/images/blog/marketing.png',
     author: 'Injamul Hoque',
-    authorRole: 'Digital Marketing Expert',
+    authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '5 min read',
     tags: ['Digital Marketing', 'SEO', 'Social Media', 'Trends'],
     content: [
@@ -140,7 +140,7 @@ export const blogPosts: BlogPost[] = [
     category: 'Education',
     image: '/images/blog/education.png',
     author: 'Injamul Hoque',
-    authorRole: 'Education Consultant',
+    authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '7 min read',
     tags: ['Education', 'Study Abroad', 'University', 'Career'],
     content: [
@@ -218,7 +218,7 @@ export const blogPosts: BlogPost[] = [
     category: 'SEO',
     image: '/images/blog/seo.png',
     author: 'Injamul Hoque',
-    authorRole: 'SEO Specialist',
+    authorRole: 'Web Developer, SEO and AI Expert',
     readTime: '6 min read',
     tags: ['SEO', 'Small Business', 'Google', 'Local SEO'],
     content: [

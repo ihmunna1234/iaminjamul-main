@@ -53,7 +53,7 @@ export function Preloader() {
           transition={{ delay: 0.15, duration: 0.3 }}
           className="text-[10px] sm:text-xs font-sans tracking-[0.25em] uppercase text-white/40 mt-2 text-center"
         >
-          Digital Specialist & Developer
+          Web Developer, SEO and AI Expert
         </motion.p>
         
         {/* Progress Line */}

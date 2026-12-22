@@ -25,7 +25,7 @@ export default function BlogList() {
 
   useEffect(() => {
     setPageMeta({
-      title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
+      title: 'Blog | Injamul Hoque — Web Development, SEO & AI Articles',
       desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
       path: '/blogs',
       image: '/images/blog/seo.png',

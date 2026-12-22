@@ -1,19 +1,19 @@
-import { TrendingUp, GraduationCap, Search, Code } from 'lucide-react';
+import { Bot, TrendingUp, Search, Code } from 'lucide-react';
 import { ScrollReveal } from '../animations/ScrollReveal';
 import { AnimatedHeading } from '../animations/AnimatedHeading';
 import { motion } from 'framer-motion';
 
 const skills = [
   {
-    icon: TrendingUp,
-    title: 'Sales',
-    description: 'Expert in B2B and B2C sales strategies, client relationship management, and achieving targets.',
+    icon: Bot,
+    title: 'AI Expert',
+    description: 'AI SEO/AEO, AI automation, and practical AI tools that help businesses get found in AI answers and work faster.',
     percentage: 90,
   },
   {
-    icon: GraduationCap,
-    title: 'Education Consulting',
-    description: 'Helping students achieve their academic goals with personalized guidance and career counseling.',
+    icon: TrendingUp,
+    title: 'Digital Growth',
+    description: 'Data-led growth strategy combining websites, search visibility, and AI to turn visitors into enquiries and sales.',
     percentage: 85,
   },
   {
@@ -69,10 +69,9 @@ export function AboutSection() {
         {/* About Content */}
         <ScrollReveal delay={0.4} className="max-w-3xl mx-auto text-center mb-20">
           <p className="text-[#666666] text-base md:text-lg leading-relaxed font-sans">
-            As a versatile professional, I bring a unique combination of skills in sales, education consulting, 
-            SEO, and web development. With over 7 years of experience across these domains, I excel in 
-            creating value-driven solutions that help businesses grow and individuals achieve their goals. 
-            My passion lies in turning ideas into functional and aesthetically pleasing digital experiences.
+            I am a Web Developer, SEO and AI Expert. I combine fast, modern websites with technical
+            SEO, AI SEO/AEO, and practical AI automation so businesses in Saudi Arabia get found on
+            Google and in AI answers — and turn that visibility into enquiries, bookings, and sales.
           </p>
         </ScrollReveal>
 

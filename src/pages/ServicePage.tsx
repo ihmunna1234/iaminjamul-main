@@ -12,7 +12,7 @@ const content = {
     path: '/seo-services-saudi-arabia',
     image: '/images/blog/seo.png',
     title: 'SEO Services Saudi Arabia | Injamul Hoque',
-    desc: 'SEO services in Saudi Arabia by Injamul Hoque: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
+    desc: 'SEO services in Saudi Arabia by Injamul Hoque, Web Developer, SEO and AI Expert: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
     h1: 'SEO Services Saudi Arabia',
     intro:
       'I help businesses in Saudi Arabia get found on Google and in AI answers. My SEO services in Saudi Arabia combine technical fixes, keyword-led content, local SEO, and AI SEO/AEO — practical work, measured by visibility and enquiries, not vanity reports.',
@@ -41,7 +41,7 @@ const content = {
     path: '/web-development-saudi-arabia',
     image: '/images/blog/marketing.png',
     title: 'Web Development Saudi Arabia | Injamul Hoque',
-    desc: 'Web development in Saudi Arabia by Injamul Hoque: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
+    desc: 'Web development in Saudi Arabia by Injamul Hoque, Web Developer, SEO and AI Expert: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
     h1: 'Web Development Saudi Arabia',
     intro:
       'I am a web developer in Saudi Arabia building fast, responsive websites for businesses that need enquiries, bookings, and sales. Every site is SEO-ready from day one — clean structure, fast loading, and content Google and AI tools can understand.',
