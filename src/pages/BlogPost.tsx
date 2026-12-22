@@ -6,7 +6,29 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { AuthorBlock } from '@/components/AuthorBlock';
 import { useBlogPost, useBlogPosts } from '@/hooks/useBlogPosts';
-import { setPageMeta, injectSchema, breadcrumbSchema, blogPath, metaDescription } from '@/lib/seo';
+import { setPageMeta, injectSchema, breadcrumbSchema, faqSchema, blogPath, metaDescription } from '@/lib/seo';
+import { relevantServiceFor, otherServices, extractFaqs, parseInlineLinks } from '@/lib/internalLinks';
+
+/** Render guide text with markdown-style [anchor](url) links as real links. */
+function InlineText({ text }: { text: string }) {
+  return (
+    <>
+      {parseInlineLinks(text).map((segment, i) =>
+        segment.type === 'text' ? (
+          <span key={i}>{segment.text}</span>
+        ) : segment.external ? (
+          <a key={i} href={segment.href} target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">
+            {segment.text}
+          </a>
+        ) : (
+          <Link key={i} to={segment.href} className="text-primary font-medium hover:underline">
+            {segment.text}
+          </Link>
+        )
+      )}
+    </>
+  );
+}
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
@@ -47,6 +69,9 @@ export default function BlogPost() {
         { name: post.title, path: blogPath(post) },
       ])),
     ];
+    // FAQPage schema only when the guide visibly contains FAQs.
+    const faqs = extractFaqs(post.content);
+    if (faqs.length) cleanups.push(injectSchema('faq-schema', faqSchema(faqs)));
     return () => cleanups.forEach((fn) => fn());
   }, [post, id, navigate]);
 
@@ -135,6 +160,9 @@ export default function BlogPost() {
               <Calendar className="w-4 h-4" />
               <span>{formatDate(post.date)}</span>
             </div>
+            {post.dateModified && post.dateModified > post.date && (
+              <span>Updated {formatDate(post.dateModified)}</span>
+            )}
             <div className="flex items-center gap-2">
               <Clock className="w-4 h-4" />
               <span>{post.readTime}</span>
@@ -175,7 +203,7 @@ export default function BlogPost() {
             {post.content.map((section, index) => (
               <div key={index} className="mb-8">
                 {section.type === 'paragraph' && (
-                  <p className="text-foreground/90 leading-relaxed mb-6">{section.text}</p>
+                  <p className="text-foreground/90 leading-relaxed mb-6"><InlineText text={section.text ?? ''} /></p>
                 )}
                 {section.type === 'heading' && (
                   <h2 className="text-2xl font-bold mb-4 mt-8">{section.text}</h2>
@@ -183,7 +211,7 @@ export default function BlogPost() {
                 {section.type === 'list' && (
                   <ul className="list-disc pl-6 mb-6 space-y-2">
                     {section.items?.map((item, i) => (
-                      <li key={i} className="text-foreground/90">{item}</li>
+                      <li key={i} className="text-foreground/90"><InlineText text={item} /></li>
                     ))}
                   </ul>
                 )}
@@ -191,6 +219,16 @@ export default function BlogPost() {
                   <blockquote className="border-l-4 border-primary pl-6 italic my-8 text-lg text-muted-foreground">
                     {section.text}
                   </blockquote>
+                )}
+                {section.type === 'faq' && (
+                  <dl className="space-y-6">
+                    {extractFaqs([section]).map((faq) => (
+                      <div key={faq.q}>
+                        <dt className="font-semibold text-foreground mb-1">{faq.q}</dt>
+                        <dd className="text-foreground/90 leading-relaxed">{faq.a}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 )}
               </div>
             ))}
@@ -218,16 +256,27 @@ export default function BlogPost() {
             </div>
           )}
 
-          {/* Service internal links */}
-          <div className="mt-12 pt-8 border-t border-border">
-            <h2 className="text-xl font-bold mb-4">Work with Injamul Hoque</h2>
-            <p className="text-muted-foreground mb-4">Serving businesses across Saudi Arabia.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/seo-services-saudi-arabia" className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium">SEO Services Saudi Arabia</Link>
-              <Link to="/web-development-saudi-arabia" className="px-4 py-2 border border-border rounded-full text-sm font-medium">Web Development Saudi Arabia</Link>
-              <Link to="/ai-expert-saudi-arabia" className="px-4 py-2 border border-border rounded-full text-sm font-medium">AI Expert Saudi Arabia</Link>
-            </div>
-          </div>
+          {/* Internal-link hub: relevant service first, then the rest + contact */}
+          {(() => {
+            const primary = relevantServiceFor(post);
+            return (
+              <div className="mt-12 pt-8 border-t border-border">
+                <h2 className="text-xl font-bold mb-4">Work with Injamul Hoque</h2>
+                <p className="text-muted-foreground mb-4">
+                  Serving businesses across Saudi Arabia. For this topic, start with my{' '}
+                  <Link to={primary.path} className="text-primary font-medium hover:underline">{primary.anchor}</Link>
+                  {' '}— or{' '}
+                  <Link to="/contact" className="text-primary font-medium hover:underline">start a project</Link>
+                  {' '}and tell me about your website and goals.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  {otherServices(primary).map((service) => (
+                    <Link key={service.path} to={service.path} className="px-4 py-2 border border-border rounded-full text-sm font-medium">{service.label}</Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Related Posts */}
           {relatedPosts.length > 0 && (

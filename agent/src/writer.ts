@@ -10,6 +10,15 @@
 
 import type { TrendingTopic } from "./trends.js";
 import { buildDigestTitle, digestSlotFor } from "./digest.js";
+import {
+  AUTHOR_NAME,
+  AUTHOR_ROLE,
+  GUIDE_QUALITY_PROMPT_RULES,
+  appendGuideSections,
+  validateFaqs,
+  validateGuideQuality,
+  type GuideContentSection,
+} from "./guide-quality.js";
 
 // Must match the BlogPost interface in src/data/blogData.ts
 export interface GeneratedBlogPost {
@@ -22,14 +31,14 @@ export interface GeneratedBlogPost {
   readTime: string;
   author: string;
   authorRole: string;
+  /** ISO timestamp written as both published_at and updated_at. */
+  updatedAt: string;
   content: ContentSection[];
 }
 
-interface ContentSection {
-  type: "paragraph" | "heading" | "list" | "quote";
-  text?: string;
-  items?: string[];
-}
+// "faq" items are "Question? | Answer" (guide-quality gate); the site
+// renders them visibly and as FAQPage schema.
+type ContentSection = GuideContentSection;
 
 // Curated Unsplash images by category (free, no API key needed)
 const CATEGORY_IMAGES: Record<string, string[]> = {
@@ -159,9 +168,11 @@ function validateDigest(
     excerpt: string;
     tags: unknown;
     content: ContentSection[];
+    faq: unknown;
   },
   storyCount: number
 ): void {
+  validateFaqs(parsed.faq);
   if (!parsed.excerpt || !parsed.content?.length) {
     throw new Error("OpenAI response missing required fields");
   }
@@ -193,7 +204,7 @@ const DIGEST_PROMPT_TEMPLATE = (
   slot: string,
   dateLabel: string
 ) => `
-You are Injamul Hoque, a versatile professional specializing in sales, education consulting, SEO, and web development serving clients across Saudi Arabia. Write a daily digest of the most important tech and AI news for ${slot}, ${dateLabel}.
+You are Injamul Hoque, a Web Developer, SEO and AI Expert serving clients across Saudi Arabia. Write a daily digest of the most important tech and AI news for ${slot}, ${dateLabel}.
 
 STORIES TO COVER (ranked by importance — cover them in this order):
 ${topics
@@ -204,7 +215,7 @@ ${topics
   .join("\n")}
 
 Write a digest post (800-1200 words) that:
-- Opens with a short intro paragraph: what happened today in tech and AI
+- Opens with an ANSWER-FIRST intro paragraph: the single most important development and why it matters, stated directly in the first two sentences
 - Covers EVERY story above: for each one, a heading with the story title,
   then a summary paragraph, then an analysis paragraph starting with
   "Why it matters:" — what this story means for developers, businesses,
@@ -217,6 +228,9 @@ You MUST respond with ONLY valid JSON (no markdown, no code blocks, just raw JSO
 {
   "excerpt": "A compelling 1-2 sentence summary naming the biggest stories (max 160 chars)",
   "tags": ["Daily Digest", "AI", "Technology", "tag4"],
+  "faq": [
+    { "q": "A real question a Saudi business owner would ask about these stories?", "a": "Direct 1-3 sentence answer." }
+  ],
   "content": [
     { "type": "paragraph", "text": "Intro paragraph..." },
     { "type": "heading", "text": "First story title..." },
@@ -231,8 +245,11 @@ You MUST respond with ONLY valid JSON (no markdown, no code blocks, just raw JSO
   ]
 }
 
+${GUIDE_QUALITY_PROMPT_RULES}
+
 Rules:
 - content must have at least 8 sections
+- "faq" must have 3-5 items; do NOT put FAQ, Sources, author bio, or service links inside "content" — those sections are appended by the system
 - Include exactly 1 list (the "Key takeaways" list) and exactly 1 quote
 - Use headings ONLY for story titles, plus optionally one final heading "The bottom line" before the conclusion
 - Every story above must have its own heading + summary + analysis
@@ -312,6 +329,7 @@ export async function writeDailyDigest(
     excerpt: string;
     tags: unknown;
     content: ContentSection[];
+    faq: unknown;
   };
   try {
     parsed = JSON.parse(jsonText);
@@ -336,6 +354,18 @@ export async function writeDailyDigest(
     ])
   ).slice(0, 5);
 
+  // Guide-quality gate (Month 3 #2): append the deterministic FAQ /
+  // Sources / service-link / author-bio sections, then validate the
+  // whole post. A draft that fails throws here and is never saved —
+  // dry-run stays the default and --publish is still required to post.
+  const content = appendGuideSections(
+    parsed.content,
+    validateFaqs(parsed.faq),
+    topics,
+    "Technology"
+  );
+  validateGuideQuality(content, topics, date);
+
   const blogPost: GeneratedBlogPost = {
     title,
     excerpt: parsed.excerpt,
@@ -343,10 +373,11 @@ export async function writeDailyDigest(
     tags,
     image: fallbackImage, // Will be overwritten if imageBuffer is uploaded successfully
     imageBuffer: imageBuffer || undefined,
-    readTime: estimateReadTime(parsed.content),
-    author: "Injamul Hoque",
-    authorRole: "Tech Professional",
-    content: parsed.content,
+    readTime: estimateReadTime(content),
+    author: AUTHOR_NAME,
+    authorRole: AUTHOR_ROLE,
+    updatedAt: date.toISOString(),
+    content,
   };
 
   return blogPost;

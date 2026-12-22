@@ -14,7 +14,7 @@ export interface BlogPost {
   readTime: string;
   tags: string[];
   content: {
-    type: 'paragraph' | 'heading' | 'list' | 'quote';
+    type: 'paragraph' | 'heading' | 'list' | 'quote' | 'faq';
     text?: string;
     items?: string[];
   }[];

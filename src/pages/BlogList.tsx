@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { useBlogPosts } from '@/hooks/useBlogPosts';
+import { SERVICE_LINKS } from '@/lib/internalLinks';
 
 export default function BlogList() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -185,6 +186,24 @@ export default function BlogList() {
               ))}
             </div>
           )}
+
+          {/* Internal-link hub: articles -> services + contact */}
+          <div className="mt-16 pt-10 border-t border-border text-center">
+            <h2 className="text-xl font-bold mb-3">Work with Injamul Hoque</h2>
+            <p className="text-muted-foreground mb-5">
+              Web Developer, SEO and AI Expert serving businesses across Saudi Arabia.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {SERVICE_LINKS.map((service) => (
+                <Link key={service.path} to={service.path} className="px-4 py-2 border border-border rounded-full text-sm font-medium hover:border-primary hover:text-primary transition-colors">
+                  {service.label}
+                </Link>
+              ))}
+              <Link to="/contact" className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium">
+                Start a project
+              </Link>
+            </div>
+          </div>
 
           {/* Empty / no results state */}
           {!isLoading && !isError && filteredBlogs.length === 0 && (

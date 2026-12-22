@@ -19,6 +19,8 @@ export interface TrendingTopic {
   description: string;
   source: string;
   category: string;
+  /** Original article URL, cited in the post's Sources section. */
+  url?: string;
 }
 
 // Maps niche keywords → blog category
@@ -80,7 +82,7 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
   try {
     // Fetch from multiple NewsAPI categories
     const categories = ['technology', 'business', 'general'];
-    const allArticles: Array<{ title: string; description: string; source: { name: string } }> = [];
+    const allArticles: Array<{ title: string; description: string; url?: string; source: { name: string } }> = [];
 
     for (const cat of categories) {
       const url = `https://newsapi.org/v2/top-headlines?category=${cat}&language=en&pageSize=20&apiKey=${apiKey}`;
@@ -113,6 +115,7 @@ export async function fetchTrendingTopics(count = 3): Promise<TrendingTopic[]> {
         description: article.description,
         source: article.source?.name || 'News',
         category: detectCategory(fullText),
+        url: article.url,
       });
 
       if (relevant.length >= count) break;
