@@ -71,12 +71,12 @@ export function TestimonialsSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16">
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4">
               Testimonials
             </span>
             <h2 className="text-3xl md:text-5xl font-bold flex flex-col gap-1">
               <span className="font-serif font-medium text-[#121212] italic">Client</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Testimonials</span>
+              <span className="font-sans font-black uppercase tracking-tight text-[#C93A1E]">Testimonials</span>
             </h2>
           </div>
 
@@ -87,7 +87,7 @@ export function TestimonialsSection() {
                   key={index}
                   onClick={() => api?.scrollTo(index)}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    index === current ? 'bg-[#FF5733] w-8 shadow-sm' : 'bg-black/10'
+                    index === current ? 'bg-[#C93A1E] w-8 shadow-sm' : 'bg-black/10'
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
@@ -113,7 +113,7 @@ export function TestimonialsSection() {
                     <div className="flex flex-col md:flex-row gap-8">
                       <div className="flex-shrink-0">
                         <div className="relative">
-                          <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-[#FF5733]/10 ring-offset-2 sm:ring-offset-4 ring-offset-white mx-auto md:mx-0">
+                          <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ring-[#C93A1E]/10 ring-offset-2 sm:ring-offset-4 ring-offset-white mx-auto md:mx-0">
                             <img
                               src={testimonial.image}
                               alt={`Portrait of ${testimonial.name}`}
@@ -127,19 +127,19 @@ export function TestimonialsSection() {
                         <div className="flex flex-wrap items-center gap-3 mb-4 justify-center md:justify-start">
                           <span className="text-xs text-[#595959] uppercase font-medium">Reviews On</span>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-[#FF5733]">{testimonial.platform}</span>
+                            <span className="font-bold text-sm text-[#C93A1E]">{testimonial.platform}</span>
                             <span className="text-xs text-[#595959]">
                               4.9 / {testimonial.totalReviews} Reviews
                             </span>
                           </div>
                           <div className="flex gap-0.5 ml-2">
                             {[...Array(testimonial.rating)].map((_, i) => (
-                              <Star key={i} className="w-3.5 h-3.5 fill-[#FF5733] text-[#FF5733]" />
+                              <Star key={i} className="w-3.5 h-3.5 fill-[#FF5733] text-[#C93A1E]" />
                             ))}
                           </div>
                         </div>
 
-                        <Quote className="w-10 h-10 text-[#FF5733]/10 mb-2 mx-auto md:mx-0" />
+                        <Quote className="w-10 h-10 text-[#C93A1E]/10 mb-2 mx-auto md:mx-0" />
 
                         <p className="text-[#666666] text-sm md:text-base leading-relaxed mb-6 font-sans italic text-center md:text-left">
                           "{testimonial.review}"

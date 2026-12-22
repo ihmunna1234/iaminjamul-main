@@ -6,39 +6,56 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://www.iaminjamul.com';
 const home = readFileSync('dist/index.html', 'utf8');
-const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const abs = (p) => (p && p.startsWith('http') ? p : `${SITE}${p || '/gallery/profile-photo-CKHWKAEt.jpg'}`);
+const esc = (s = '') => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// JSON inside <script> must not be able to close the element: a title
+// containing "</script>" would otherwise break out into live HTML (XSS
+// from a compromised/typo'd Supabase row). \u003c etc. are valid JSON
+// string escapes, so parsers still read the original values.
+const safeJson = (v) => JSON.stringify(v)
+  .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+  .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+// Only allow http(s) or site-relative image URLs, with no characters that
+// could break out of an attribute; anything else falls back to the default.
+const abs = (p) => {
+  const v = String(p || '').trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(v)) return v;
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(v)) return `${SITE}${v}`;
+  return `${SITE}/gallery/profile-photo-CKHWKAEt.jpg`;
+};
 
 // Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
 const stripFaq = (html) =>
   html.replace(/<!-- FAQ Structured Data[^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
 
 const swap = (html, { title, desc, url, body, image, type = 'website', schema = [] }) => {
+  const meta = (re, value) => (out) => out.replace(re, (_m, p1, p2) => `${p1}${esc(value)}${p2}`);
   let out = html
     // Homepage-only static preloader: strip from service/blog/404 shells.
     .replace(/<!-- initial-preloader:start -->[\s\S]*?<!-- initial-preloader:end -->/g, '')
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
-    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
-    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
-    .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${body}</div>`);
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${body}</div>`);
+  out = meta(/(<meta name="description" content=")[^"]*(")/, desc)(out);
+  out = meta(/(<link rel="canonical" href=")[^"]*(")/, url)(out);
+  out = meta(/(<meta property="og:type" content=")[^"]*(")/, type)(out);
+  out = meta(/(<meta property="og:url" content=")[^"]*(")/, url)(out);
+  out = meta(/(<meta property="og:title" content=")[^"]*(")/, title)(out);
+  out = meta(/(<meta property="og:description" content=")[^"]*(")/, desc)(out);
+  out = meta(/(<meta name="twitter:title" content=")[^"]*(")/, title)(out);
+  out = meta(/(<meta name="twitter:description" content=")[^"]*(")/, desc)(out);
   if (image) {
+    out = meta(/(<meta property="og:image" content=")[^"]*(")/, abs(image))(out);
+    out = meta(/(<meta name="twitter:image" content=")[^"]*(")/, abs(image))(out);
     out = out
-      .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs(image)}$2`)
-      .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${abs(image)}$2`)
       .replace(/\s*<meta property="og:image:width"[^>]*>/, '')
       .replace(/\s*<meta property="og:image:height"[^>]*>/, '');
   }
   if (schema.length) {
     const blocks = schema
-      .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+      .map((s) => `<script type="application/ld+json">${safeJson(s)}</script>`)
       .join('\n    ');
-    out = out.replace('</head>', `    ${blocks}\n  </head>`);
+    out = out.replace('</head>', () => `    ${blocks}\n  </head>`);
   }
   return out;
 };
@@ -104,7 +121,19 @@ async function fetchPosts() {
   return posts;
 }
 
-const posts = (await fetchPosts()).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
+const SLUG = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+const posts = (await fetchPosts())
+  .filter((p) => p.title.trim() !== 'Your New Blog Title Here')
+  .filter((p) => {
+    if (SLUG.test(p.id)) return true;
+    console.warn(`prerender: skipping post with unsafe id ${JSON.stringify(p.id)}`);
+    return false;
+  })
+  .map((p) => ({
+    ...p,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : '',
+    tags: (p.tags || []).map((t) => String(t)),
+  }));
 const today = new Date().toISOString().split('T')[0];
 
 // ---------- service pages (content mirrors src/pages/ServicePage.tsx) ----------
@@ -197,9 +226,10 @@ writeFileSync('dist/blogs.html', swap(stripFaq(home), {
 }));
 
 // ---------- article pages ----------
-const contentHtml = (content) => (content || []).map((c) => {
+const contentHtml = (content) => (Array.isArray(content) ? content : []).map((c) => {
+  if (!c || typeof c !== 'object') return '';
   if (c.type === 'heading') return `<h2>${esc(c.text)}</h2>`;
-  if (c.type === 'list') return `<ul>${(c.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (c.type === 'list') return `<ul>${(Array.isArray(c.items) ? c.items : []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
   if (c.type === 'quote') return `<blockquote>${esc(c.text)}</blockquote>`;
   return `<p>${esc(c.text)}</p>`;
 }).join('');
@@ -244,10 +274,11 @@ const urls = [
 ];
 writeFileSync('dist/sitemap.xml',
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join('\n') +
+  urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${esc(u.lastmod)}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join('\n') +
   `\n</urlset>\n`);
 
 // ---------- llms.txt ----------
+const mdText = (t) => String(t ?? '').replace(/[\[\]\r\n]+/g, ' ').trim();
 writeFileSync('dist/llms.txt', `# Injamul Hoque
 
 > Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, AI SEO/AEO, local SEO, React and WordPress web development.
@@ -259,7 +290,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles
-${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.id})${p.date ? ` (${p.date})` : ''}: ${p.excerpt}`).join('\n')}
+${posts.map((p) => `- [${mdText(p.title)}](${SITE}/blog/${p.id})${p.date ? ` (${p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
 
 ## Keywords
 Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.

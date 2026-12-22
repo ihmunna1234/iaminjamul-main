@@ -71,18 +71,18 @@ export function HeroSection() {
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
             className="z-10 flex flex-col justify-center text-left lg:text-left"
           >
-            <p className="text-[#FF5733] text-sm md:text-base font-bold uppercase tracking-wider mb-3 font-sans">
+            <p className="text-[#C93A1E] text-sm md:text-base font-bold uppercase tracking-wider mb-3 font-sans">
               Hello, I'm
             </p>
             <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
               Injamul Hoque
-              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#FF5733] mt-2">Web Developer &amp; SEO Services Saudi Arabia</span>
+              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#C93A1E] mt-2">Web Developer &amp; SEO Services Saudi Arabia</span>
             </h1>
 
             {/* Dynamic Profession */}
             <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-start lg:justify-start">
               <span className="text-[#666666]">And I'm a </span>
-              <span className={`text-[#FF5733] ml-1.5 font-bold transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+              <span className={`text-[#C93A1E] ml-1.5 font-bold transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
                 }`}>
                 {professions[index]}
               </span>
@@ -100,7 +100,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] transition-all duration-200 bg-white shadow-sm"
+                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] transition-all duration-200 bg-white shadow-sm"
               >
                 <Github className="w-5 h-5" />
               </a>
@@ -109,7 +109,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] transition-all duration-200 bg-white shadow-sm"
+                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] transition-all duration-200 bg-white shadow-sm"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
@@ -118,7 +118,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
-                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] transition-all duration-200 bg-white shadow-sm"
+                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] transition-all duration-200 bg-white shadow-sm"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -129,7 +129,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] transition-all duration-200 bg-white shadow-sm"
+                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] transition-all duration-200 bg-white shadow-sm"
               >
                 <Facebook className="w-5 h-5" />
               </a>
@@ -138,7 +138,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] transition-all duration-200 bg-white shadow-sm"
+                className="w-10 h-10 border border-black/10 rounded-lg flex items-center justify-center text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] transition-all duration-200 bg-white shadow-sm"
               >
                 <Instagram className="w-5 h-5" />
               </a>
@@ -149,7 +149,7 @@ export function HeroSection() {
               <a
                 href="/#contact"
                 onClick={(e) => { e.preventDefault(); handleContactClick(); }}
-                className="px-8 py-3 bg-[#121212] hover:bg-[#FF5733] text-white font-bold text-sm rounded-lg transition-all duration-200 shadow-sm"
+                className="px-8 py-3 bg-[#121212] hover:bg-[#C93A1E] text-white font-bold text-sm rounded-lg transition-all duration-200 shadow-sm"
               >
                 Contact Me
               </a>
