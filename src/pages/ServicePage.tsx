@@ -34,6 +34,37 @@ const content = {
       { q: 'Do you offer local SEO for Google Maps?', a: 'Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.' },
       { q: 'Can you help my business appear in AI answers?', a: 'Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
       { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
+      { q: 'Do you guarantee first place on Google?', a: 'No. Nobody honest can guarantee a ranking, because Google controls the results. I guarantee the agreed work, clear reporting, and fixes based on evidence.' },
+      { q: 'Do you work with Arabic websites?', a: 'I can structure SEO for Arabic and English pages, including headings, schema and local keywords. Tell me your target cities and languages in the contact form and I will scope it honestly.' },
+      { q: 'What do you need from me to start?', a: 'Your website address, business type, target cities in Saudi Arabia, and access details only if a fix requires them. I explain every access request before you share anything.' },
+    ],
+    deliverables: [
+      'Technical SEO audit: indexing, canonicals, redirects, sitemap, robots, speed and structured data',
+      'Keyword map for your Saudi market: service, city and buyer-intent searches matched to pages',
+      'On-page fixes: titles, headings, internal links, image alt text and content structure',
+      'Local SEO setup: Google Business Profile guidance, local keywords and location-page structure',
+      'AI SEO/AEO basics: answer-first sections, Person/Service/FAQ schema and llms.txt',
+      'Plain-language report: what was fixed, what changed, and the next priority steps',
+    ],
+    process: [
+      ['1. Audit', 'I check indexing, technical health, current visibility and your Google Business Profile, then list issues in priority order.'],
+      ['2. Keyword and competitor research', 'I map what buyers in Saudi Arabia actually search for in your niche and city, and what competing pages already cover.'],
+      ['3. Fixes in priority order', 'Technical issues first, then page titles and headings, internal links, schema and content improvements.'],
+      ['4. Local and AI visibility', 'Local signals and answer-first content are aligned so Google, Maps and AI tools describe your business consistently.'],
+      ['5. Monitor and report', 'Visibility and enquiries are tracked so you can see what changed. No ranking is guaranteed; the report shows evidence, not promises.'],
+    ],
+    who: 'This is for Saudi businesses that have a website but few enquiries from Google, businesses opening in a new city, and owners who want local and AI-answer visibility without guessing. If your site has indexing errors, thin service pages, or no local presence, start with the audit.',
+    quote: 'SEO is quoted by scope, not by a fixed package price. After the audit I give a written scope: what will be fixed, what content is included, and what is not included, so you approve the work before it starts.',
+    quoteFactors: [
+      'Number of pages and locations',
+      'Technical condition of the current website',
+      'Amount of new or rewritten content needed',
+      'Local SEO and Google Business Profile work',
+      'Ongoing monitoring versus one-time fixes',
+    ],
+    articles: [
+      ['/blog/harnessing-ai-for-transformative-seo-strategies-in-2025-1783610219964', 'AI for transformative SEO strategies'],
+      ['/blog/proven-digital-marketing-strategies-for-success-in-2025-1783610241072', 'Digital marketing strategies that support SEO'],
     ],
     serviceName: 'SEO Services Saudi Arabia',
     serviceType: 'Search Engine Optimization',
@@ -63,6 +94,37 @@ const content = {
       { q: 'Will my website be SEO-ready?', a: 'Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.' },
       { q: 'Can I update the website myself?', a: 'With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.' },
       { q: 'How do we start?', a: 'Send a message through the contact page with your business type and city. I will reply with scope options and next steps.' },
+      { q: 'Can you rebuild my existing website?', a: 'Yes. I first check what is worth keeping: content, URLs that already rank, and enquiries paths. Redirects are planned so existing Google visibility is not thrown away.' },
+      { q: 'Do you provide hosting and domain?', a: 'I can guide setup and connect your domain and hosting, but accounts stay in your name so you own your website assets.' },
+      { q: 'What do you need from me to start?', a: 'Your business type, target cities in Saudi Arabia, services list, logo and photos if available, and examples of websites you like.' },
+    ],
+    deliverables: [
+      'Responsive website design that works on phones, tablets and desktop',
+      'React/TypeScript or WordPress build, chosen for how your team will update the site',
+      'SEO-ready structure: titles, headings, schema, sitemap, internal links and fast loading',
+      'Contact paths: form, WhatsApp and call buttons placed where visitors actually look',
+      'Service pages written around Saudi search demand, not generic filler',
+      'Launch checklist: metadata, redirects, analytics basics and a handover explanation',
+    ],
+    process: [
+      ['1. Scope', 'We agree pages, content, features and what is not included, in writing, before building.'],
+      ['2. Content and structure', 'Headings and page structure are planned around your services and Saudi searches first, so design supports SEO.'],
+      ['3. Design and build', 'The site is built mobile-first with fast loading, clear contact paths and schema from day one.'],
+      ['4. Review and revisions', 'You review the real site, request changes within the agreed scope, and approve before launch.'],
+      ['5. Launch and support', 'Launch includes titles, sitemap, redirects and analytics basics. Support after launch is scoped separately and honestly.'],
+    ],
+    who: 'This is for Saudi businesses that need a first website, a rebuild of a slow or outdated site, or landing pages for a specific service or city. If visitors cannot find your services, prices process, or contact button quickly on a phone, a rebuild is usually worth scoping.',
+    quote: 'Websites are quoted by scope, not by a fixed price. You receive a written scope with pages, features and revisions included, so there are no surprise additions later.',
+    quoteFactors: [
+      'Number of pages and landing pages',
+      'React custom build versus WordPress',
+      'Content writing and image preparation',
+      'Booking, shop, payment or dashboard features',
+      'Revisions and post-launch support',
+    ],
+    articles: [
+      ['/blog/web-development-trends-every-entrepreneur-must-know-1783505574471', 'Web development trends every entrepreneur must know'],
+      ['/blog/mastering-digital-marketing-proven-strategies-for-2025-1783594276153', 'Digital marketing strategies for a new website'],
     ],
     serviceName: 'Web Development Saudi Arabia',
     serviceType: 'Web Development',
@@ -92,6 +154,37 @@ const content = {
       { q: 'Do I need a new website for AI features?', a: 'Not always. Many AI features and automation tools connect to your existing website. If your site is slow or hard to update, I will tell you honestly and quote a rebuild only if it is needed.' },
       { q: 'Where are you based?', a: 'Saudi Arabia. I serve clients across the country remotely on WhatsApp, email, and video calls.' },
       { q: 'How do we start?', a: 'Send a message through the contact page with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
+      { q: 'Can you guarantee AI tools will recommend my business?', a: 'No. AI answers are controlled by each platform and change over time. I improve the signals they read: clear entity data, answer-first content and schema, then monitor real questions.' },
+      { q: 'Will AI automation replace my staff?', a: 'The goal is removing repetitive work, not people. Automation handles first replies, sorting and follow-up reminders; your team handles real conversations and decisions.' },
+      { q: 'What do you need from me to start?', a: 'Your website address, business type, target cities in Saudi Arabia, and the repetitive tasks or visibility problems you want solved first.' },
+    ],
+    deliverables: [
+      'AI visibility audit: how Google and AI tools currently describe your business',
+      'Entity clarity: consistent name, services, Saudi Arabia service area and profile links',
+      'Answer-first content sections that AI tools can quote accurately',
+      'Structured data: Person, Service, FAQ and Breadcrumb schema, plus llms.txt',
+      'Practical automation scope: enquiry handling, follow-ups and repetitive office tasks',
+      'Plain-language report: what was changed, what to watch, and honest next steps',
+    ],
+    process: [
+      ['1. Audit', 'I check your website, search visibility, schema and how AI tools answer questions about your business.'],
+      ['2. Priority choice', 'We agree one priority first: AI visibility, automation, or AI website features. Small checked steps beat big vague projects.'],
+      ['3. Build', 'Content, schema and tools are implemented in stages, with each change verified before the next.'],
+      ['4. Test answers', 'We test real buyer questions and check whether answers describe your business correctly. AI answers change, so this is monitoring, not a guarantee.'],
+      ['5. Report', 'You receive what changed, what evidence shows, and what remains, in plain language.'],
+    ],
+    who: 'This is for Saudi businesses that want to be understood and cited by AI tools, and teams losing time on repetitive enquiry and office work. If AI answers describe your business wrongly, or not at all, start with the visibility audit.',
+    quote: 'AI work is quoted by scope, not by a fixed package price. After the audit you approve a written scope: visibility fixes, automation, or website features, with limits stated clearly.',
+    quoteFactors: [
+      'Size and condition of the current website',
+      'Amount of answer-first content needed',
+      'Automation tools and integrations involved',
+      'AI chat, search or form features',
+      'Ongoing monitoring versus one-time setup',
+    ],
+    articles: [
+      ['/blog/harnessing-ai-for-a-future-ready-seo-strategy-1783594252279', 'AI for a future-ready SEO strategy'],
+      ['/blog/harnessing-ai-revolutionizing-seo-strategies-by-2025-1783505564943', 'How AI is changing SEO strategies'],
     ],
     serviceName: 'AI Expert Saudi Arabia',
     serviceType: 'AI SEO, AEO and AI Automation',
@@ -145,6 +238,40 @@ export default function ServicePage({ kind }: { kind: ServiceKind }) {
             </section>
           ))}
         </div>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-4 font-sans">What you get</h2>
+          <ul className="list-disc pl-6 space-y-2 text-[#666666] leading-relaxed font-sans">
+            {c.deliverables.map((d) => (<li key={d}>{d}</li>))}
+          </ul>
+        </section>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-4 font-sans">How it works</h2>
+          <div className="space-y-5">
+            {c.process.map(([h, p]) => (
+              <div key={h}><h3 className="font-bold mb-1 font-sans">{h}</h3><p className="text-[#666666] leading-relaxed font-sans">{p}</p></div>
+            ))}
+          </div>
+        </section>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-3 font-sans">Who this is for</h2>
+          <p className="text-[#666666] leading-relaxed font-sans">{c.who}</p>
+        </section>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-3 font-sans">How pricing works</h2>
+          <p className="text-[#666666] leading-relaxed font-sans mb-3">{c.quote}</p>
+          <p className="font-bold font-sans mb-2">Your quote depends on:</p>
+          <ul className="list-disc pl-6 space-y-1 text-[#666666] leading-relaxed font-sans">
+            {c.quoteFactors.map((f) => (<li key={f}>{f}</li>))}
+          </ul>
+        </section>
+        <section className="max-w-3xl mb-12">
+          <h2 className="text-2xl font-bold mb-4 font-sans">Related articles</h2>
+          <ul className="space-y-2 font-sans">
+            {c.articles.map(([href, label]) => (
+              <li key={href}><a href={href} className="text-[#C93A1E] font-semibold hover:underline">{label}</a></li>
+            ))}
+          </ul>
+        </section>
         <section className="max-w-3xl mb-12">
           <h2 className="text-2xl font-bold mb-6 font-sans">Frequently Asked Questions</h2>
           <div className="space-y-6">
