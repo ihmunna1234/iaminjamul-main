@@ -296,7 +296,7 @@ for (const s of services) {
     `<h2>Related articles</h2><ul>` + s.articles.map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('') + `</ul>` +
     `<h2>Frequently Asked Questions</h2>` +
     s.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') +
-    `<p>Related: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/blogs">Articles</a></p><p>Injamul Hoque — Web Developer, SEO and AI Expert, serving clients across Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p><p><a href="/contact">Start a project</a></p></main>`;
+    `<p>Related: ` + [['/seo-services-saudi-arabia','SEO Services Saudi Arabia'],['/web-development-saudi-arabia','Web Development Saudi Arabia'],['/ai-expert-saudi-arabia','AI Expert Saudi Arabia'],['/blogs','Articles']].filter(([href]) => href !== s.path).map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ') + `</p><p>Injamul Hoque — Web Developer, SEO and AI Expert, serving clients across Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p><p><a href="/contact">Start a project</a></p></main>`;
   writeFileSync(s.file, swap(stripFaq(home), {
     title: s.title, desc: s.desc, url: `${SITE}${s.path}`, body, image: s.image,
     schema: [
@@ -325,7 +325,7 @@ writeFileSync('dist/contact.html', swap(stripFaq(home), {
 // ---------- blog list ----------
 const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p><ul>` +
   posts.map((p) => `<li><a href="/blog/${esc(p.key)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
-  `</ul></main>`;
+  `</ul><h2>Work with Injamul Hoque</h2><p>Web Developer, SEO and AI Expert serving businesses across Saudi Arabia: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/contact">Start a project</a></p></main>`;
 writeFileSync('dist/blogs.html', swap(stripFaq(home), {
   title: 'Blog | Injamul Hoque — Web Development, SEO & AI Articles',
   desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
@@ -338,20 +338,41 @@ writeFileSync('dist/blogs.html', swap(stripFaq(home), {
 }));
 
 // ---------- article pages ----------
+// Markdown-style [anchor](url) links in guide text -> real links.
+// Only site-relative paths and https URLs linkify; text is escaped first.
+const inlineHtml = (text) => esc(text).replace(
+  /\[([^\]]+)\]\((\/[^\s)]*|https:\/\/[^\s)]+)\)/g,
+  (m, anchor, href) => href.startsWith('https://')
+    ? `<a href="${href}" target="_blank" rel="noopener noreferrer">${anchor}</a>`
+    : `<a href="${href}">${anchor}</a>`
+);
+// FAQ pairs from a guide's faq section ("Question? | Answer"); [] when absent.
+const extractFaqs = (content) => {
+  const section = (Array.isArray(content) ? content : []).find((c) => c && c.type === 'faq');
+  if (!section || !Array.isArray(section.items)) return [];
+  return section.items.map((item) => {
+    const split = String(item).indexOf(' | ');
+    if (split < 0) return null;
+    const q = String(item).slice(0, split).trim();
+    const a = String(item).slice(split + 3).trim();
+    return q.endsWith('?') && a.length >= 10 ? { q, a } : null;
+  }).filter(Boolean);
+};
 const contentHtml = (content) => (Array.isArray(content) ? content : []).map((c) => {
   if (!c || typeof c !== 'object') return '';
   if (c.type === 'heading') return `<h2>${esc(c.text)}</h2>`;
-  if (c.type === 'list') return `<ul>${(Array.isArray(c.items) ? c.items : []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (c.type === 'list') return `<ul>${(Array.isArray(c.items) ? c.items : []).map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
   if (c.type === 'quote') return `<blockquote>${esc(c.text)}</blockquote>`;
-  return `<p>${esc(c.text)}</p>`;
+  if (c.type === 'faq') return extractFaqs([c]).map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('');
+  return `<p>${inlineHtml(c.text)}</p>`;
 }).join('');
 
 for (const p of posts) {
   const body = `<main><article><h1>${esc(p.title)}</h1>` +
-    (p.date ? `<p>Published ${esc(p.date)} by Injamul Hoque${p.category ? ` · ${esc(p.category)}` : ''}</p>` : '') +
+    (p.date ? `<p>Published ${esc(p.date)}${p.modified && p.modified > p.date ? ` · Updated ${esc(p.modified)}` : ''} by Injamul Hoque${p.category ? ` · ${esc(p.category)}` : ''}</p>` : '') +
     `<p>${esc(p.excerpt)}</p>${contentHtml(p.content)}` +
     `<aside aria-label="About the author"><img src="/gallery/profile-photo-CKHWKAEt.jpg" alt="Injamul Hoque — Web Developer, SEO and AI Expert in Saudi Arabia" width="96" height="96" loading="lazy" /><p>Written by <strong>Injamul Hoque</strong> — Web Developer, SEO and AI Expert, Saudi Arabia (serving clients nationwide).</p><p><a href="https://github.com/ihmunna1234" rel="me noopener noreferrer" target="_blank">GitHub</a> · <a href="https://www.linkedin.com/in/injamul-hoque-164988224" rel="me noopener noreferrer" target="_blank">LinkedIn</a> · <a href="https://www.facebook.com/profile.php?id=100068977550578" rel="me noopener noreferrer" target="_blank">Facebook</a> · <a href="https://www.instagram.com/ihmunna212/" rel="me noopener noreferrer" target="_blank">Instagram</a> · <a href="https://x.com/ihmunna212" rel="me noopener noreferrer" target="_blank">X</a> · <a href="/contact">Start a project</a></p></aside>` +
-    `<p>Work with Injamul Hoque: <a href="/seo-services-saudi-arabia">SEO Services</a> · <a href="/web-development-saudi-arabia">Web Development</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a></p><p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
+    `<p>Work with Injamul Hoque: <a href="/seo-services-saudi-arabia">SEO services in Saudi Arabia</a> · <a href="/web-development-saudi-arabia">web development in Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI expert services in Saudi Arabia</a> · <a href="/contact">start a project</a></p><p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
   const html = swap(stripFaq(home), {
     title: `${p.title} | Injamul Hoque`, desc: p.excerpt || p.title,
     url: blogUrl(p), body, image: p.image || '/images/blog/seo.png', type: 'article',
@@ -365,6 +386,7 @@ for (const p of posts) {
         mainEntityOfPage: blogUrl(p), articleSection: p.category || undefined,
         keywords: (p.tags || []).join(', ') || undefined },
       breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path: `/blog/${p.key}` }]),
+      ...(extractFaqs(p.content).length ? [faqSchema(extractFaqs(p.content))] : []),
     ],
   });
   mkdirSync(`dist/blog/${p.key}`, { recursive: true });

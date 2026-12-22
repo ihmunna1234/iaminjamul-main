@@ -73,7 +73,10 @@ export async function saveBlogPost(post: GeneratedBlogPost): Promise<string> {
       author: post.author,
       author_role: post.authorRole,
       read_time: post.readTime,
-      published_at: new Date().toISOString(),
+      // Published + updated dates together (guide-quality rule): the site
+      // shows "Updated <date>" whenever updated_at later moves ahead.
+      published_at: post.updatedAt,
+      updated_at: post.updatedAt,
     })
     .select('id')
     .single();
