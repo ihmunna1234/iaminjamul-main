@@ -1,19 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { Preloader } from '@/components/Preloader';
 import { Navbar } from '@/components/Navbar';
 import { HeroSection } from '@/components/sections/HeroSection';
-import { AboutSection } from '@/components/sections/AboutSection';
-import { SaudiServicesSection } from '@/components/sections/SaudiServicesSection';
-import { ExperienceSection } from '@/components/sections/ExperienceSection';
-import { MyWorkSection } from '@/components/sections/MyWorkSection';
-import { CertificationsSection } from '@/components/sections/CertificationsSection';
-import { PhotoGallerySection } from '@/components/sections/PhotoGallerySection';
-import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
-import { BlogSection } from '@/components/sections/BlogSection';
-import { FreelanceCTASection } from '@/components/sections/FreelanceCTASection';
-import { FAQSection } from '@/components/sections/FAQSection';
-import { ContactSection } from '@/components/sections/ContactSection';
+const AboutSection = lazy(() => import('@/components/sections/AboutSection').then(m => ({ default: m.AboutSection })));
+const SaudiServicesSection = lazy(() => import('@/components/sections/SaudiServicesSection').then(m => ({ default: m.SaudiServicesSection })));
+const ExperienceSection = lazy(() => import('@/components/sections/ExperienceSection').then(m => ({ default: m.ExperienceSection })));
+const MyWorkSection = lazy(() => import('@/components/sections/MyWorkSection').then(m => ({ default: m.MyWorkSection })));
+const CertificationsSection = lazy(() => import('@/components/sections/CertificationsSection').then(m => ({ default: m.CertificationsSection })));
+const PhotoGallerySection = lazy(() => import('@/components/sections/PhotoGallerySection').then(m => ({ default: m.PhotoGallerySection })));
+const TestimonialsSection = lazy(() => import('@/components/sections/TestimonialsSection').then(m => ({ default: m.TestimonialsSection })));
+const BlogSection = lazy(() => import('@/components/sections/BlogSection').then(m => ({ default: m.BlogSection })));
+const FreelanceCTASection = lazy(() => import('@/components/sections/FreelanceCTASection').then(m => ({ default: m.FreelanceCTASection })));
+const FAQSection = lazy(() => import('@/components/sections/FAQSection').then(m => ({ default: m.FAQSection })));
+const ContactSection = lazy(() => import('@/components/sections/ContactSection').then(m => ({ default: m.ContactSection })));
 import { Footer } from '@/components/Footer';
 
 const Index = () => {
@@ -23,7 +23,7 @@ const Index = () => {
     // Short branded splash only — keep LCP fast
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 900);
+    }, 400);
 
     // Disable body scroll when loading
     if (isLoading) {
@@ -48,6 +48,7 @@ const Index = () => {
         <Navbar />
         <main>
           <HeroSection />
+          <Suspense fallback={null}>
           <AboutSection />
           <SaudiServicesSection />
           <ExperienceSection />
@@ -59,6 +60,7 @@ const Index = () => {
           <FreelanceCTASection />
           <FAQSection />
           <ContactSection />
+          </Suspense>
         </main>
         <Footer />
       </div>
