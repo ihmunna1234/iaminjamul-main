@@ -66,7 +66,7 @@ export function FAQSection() {
                       href="https://wa.me/966582822130"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 bg-[#FF5733] hover:bg-[#e04e2b] rounded-2xl flex items-center justify-center shadow-sm hover:scale-105 transition-all"
+                      className="w-12 h-12 bg-[#C93A1E] hover:bg-[#A93218] rounded-2xl flex items-center justify-center shadow-sm hover:scale-105 transition-all"
                     >
                       <MessageCircle className="w-5 h-5 text-white" />
                     </a>
@@ -78,12 +78,12 @@ export function FAQSection() {
 
           {/* Right side - FAQ */}
           <div>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4">
               FAQ
             </span>
             <h2 className="text-3xl md:text-5xl font-bold flex flex-col gap-1 mb-8">
               <span className="font-serif font-medium text-[#121212] italic">Frequently Asked</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Questions</span>
+              <span className="font-sans font-black uppercase tracking-tight text-[#C93A1E]">Questions</span>
             </h2>
 
             <Accordion type="single" collapsible className="space-y-4">
@@ -93,7 +93,7 @@ export function FAQSection() {
                   value={`item-${index}`}
                   className="bg-[#F9F9F7] rounded-2xl border border-black/5 px-6 data-[state=open]:border-[#FF5733]/30 transition-all duration-200"
                 >
-                  <AccordionTrigger className="text-left text-sm md:text-base font-bold hover:no-underline py-4 text-[#121212] hover:text-[#FF5733] transition-colors">
+                  <AccordionTrigger className="text-left text-sm md:text-base font-bold hover:no-underline py-4 text-[#121212] hover:text-[#C93A1E] transition-colors">
                     {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-[#666666] text-xs md:text-sm font-sans leading-relaxed pb-4">
