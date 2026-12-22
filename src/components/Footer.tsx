@@ -57,7 +57,7 @@ const SOCIAL_LINKS = [
   },
 ] as const;
 
-type SectionHash = "#home" | "#works" | "#contact";
+type SectionHash = "#home" | "#works";
 
 /** 'smooth' unless the user prefers reduced motion, then jump instantly. */
 function scrollBehavior(): ScrollBehavior {
@@ -107,9 +107,9 @@ export function Footer(): ReactElement {
   };
 
   return (
-    <footer className="py-12 md:py-16 border-t border-white/10 bg-[#121212]">
+    <footer className="pt-10 pb-8 md:py-16 border-t border-white/10 bg-[#121212]">
       <div className="container-wide">
-        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-8 md:gap-8">
           {/* Brand block */}
           <div className="text-center md:text-left">
             <a
@@ -118,11 +118,11 @@ export function Footer(): ReactElement {
               onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
               className={`cursor-pointer text-center md:text-left inline-block ${FOCUS_RING} rounded`}
             >
-              <span className="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
+              <span className="font-sans text-4xl md:text-5xl font-black text-white tracking-tight">
                 Injamul.Hoque
               </span>
             </a>
-            <p className="text-white/60 text-sm md:text-base mt-4 max-w-md mx-auto md:mx-0">
+            <p className="text-white/60 text-sm md:text-base mt-3 md:mt-4 max-w-md mx-auto md:mx-0">
               Web Developer, SEO and AI Expert
             </p>
           </div>
@@ -132,7 +132,7 @@ export function Footer(): ReactElement {
             <h2 className="text-sm font-semibold tracking-widest uppercase text-white/75 text-center md:text-left">
               Quick Links
             </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col">
+            <ul className="mt-3 md:mt-4 grid grid-cols-2 gap-x-2 gap-y-0 max-w-xs mx-auto text-center md:max-w-none md:mx-0 md:text-left md:flex md:flex-col">
               <li>
                 <a
                   href="/"
@@ -162,13 +162,13 @@ export function Footer(): ReactElement {
                 </Link>
               </li>
               <li>
-                <a
-                  href="/#contact"
-                  onClick={handleAnchorClick("#contact")}
+                <Link
+                  to="/contact"
+                  onClick={() => window.scrollTo(0, 0)}
                   className={`${QUICK_LINK} ${FOCUS_RING} rounded`}
                 >
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -178,7 +178,7 @@ export function Footer(): ReactElement {
             <h2 className="text-sm font-semibold tracking-widest uppercase text-white/75 text-center md:text-left">
               Connect
             </h2>
-            <div className="mt-4 flex gap-3 justify-center md:justify-start">
+            <div className="mt-3 md:mt-4 flex flex-wrap gap-2.5 md:gap-3 justify-center md:justify-start">
               {SOCIAL_LINKS.map((social) => (
                 <a
                   key={social.label}
@@ -196,7 +196,7 @@ export function Footer(): ReactElement {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="border-t border-white/10 mt-8 md:mt-12 pt-5 md:pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 md:gap-4">
           {/* Two intentional lines on mobile (no orphaned "FUTURE"); one line from sm up. */}
           <p className="text-white/60 text-sm font-medium tracking-wide text-center sm:text-left">
             <span className="block sm:inline">

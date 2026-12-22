@@ -8,6 +8,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 const BlogList = lazy(() => import("./pages/BlogList"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -53,6 +54,7 @@ const App = () => (
           <Route path="/seo-services-saudi-arabia" element={<ServicePage kind="seo" />} />
           <Route path="/web-development-saudi-arabia" element={<ServicePage kind="web" />} />
           <Route path="/ai-expert-saudi-arabia" element={<ServicePage kind="ai" />} />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blog/:id" element={<BlogPost />} />
 
