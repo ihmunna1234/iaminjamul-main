@@ -74,19 +74,17 @@ export function HeroSection() {
             <p className="text-[#C93A1E] text-sm md:text-base font-bold uppercase tracking-wider mb-3 font-sans">
               Hello, I'm
             </p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-4 font-serif">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#121212] leading-tight mb-6 font-serif">
               Injamul Hoque
-              <span className="block text-xl sm:text-2xl md:text-3xl font-sans font-bold text-[#C93A1E] mt-2">Web Developer, SEO and AI Expert</span>
-            </h1>
-
-            {/* Dynamic Profession */}
-            <p className="text-base sm:text-lg md:text-xl font-medium mb-6 min-h-[2em] flex items-center justify-start lg:justify-start">
-              <span className="text-[#666666]">And I'm a </span>
-              <span className={`text-[#C93A1E] ml-1.5 font-bold transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
-                }`}>
-                {professions[index]}
+              {/* Rotating title */}
+              <span className="flex items-center justify-start lg:justify-start text-xl sm:text-2xl md:text-3xl font-sans font-bold mt-2 min-h-[1.5em]">
+                <span className="text-[#666666]">And I'm a </span>
+                <span className={`text-[#C93A1E] ml-1.5 transition-all duration-500 transform ${fade ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2'
+                  }`}>
+                  {professions[index]}
+                </span>
               </span>
-            </p>
+            </h1>
 
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
               Web Developer, SEO and AI Expert in Saudi Arabia. I build fast websites,
