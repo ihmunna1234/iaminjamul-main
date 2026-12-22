@@ -150,7 +150,7 @@ export default function BlogList() {
                   <div className="relative h-48 aspect-[16/9] overflow-hidden bg-muted">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt={`${post.title} — cover image`}
                       width={640} height={360} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute top-4 left-4">

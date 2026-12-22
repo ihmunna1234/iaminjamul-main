@@ -12,9 +12,16 @@ export function metaDescription(text: string, max = 155): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.-]+$/, '')}…`;
 }
 
-/** Canonical blog path: keyword slug when the post has one, else its id. */
+/** Strip a trailing numeric timestamp suffix (e.g. -1783610219964) that the
+ * blog agent appended to Supabase slugs. The clean slug is canonical; the
+ * timestamp URL 301-redirects to it (vercel.json) and still resolves in-app. */
+export function cleanSlug(slug: string): string {
+  return slug.replace(/-\d{10,}$/, '');
+}
+
+/** Canonical blog path: clean keyword slug when the post has one, else its id. */
 export function blogPath(post: { id: string; slug?: string }): string {
-  return `/blog/${post.slug || post.id}`;
+  return `/blog/${cleanSlug(post.slug || post.id)}`;
 }
 
 /** Update title/description/canonical/OG/Twitter for SPA navigation. */

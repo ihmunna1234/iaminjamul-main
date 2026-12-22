@@ -8,13 +8,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { blogPosts as staticBlogPosts, type BlogPost } from '@/data/blogData';
+import { cleanSlug } from '@/lib/seo';
 
 // ─── Supabase row → BlogPost mapper ─────────────────────────────────────────
 function mapRow(row: Record<string, unknown>): BlogPost {
   const date = String(row.published_at).split('T')[0];
   return {
     id: String(row.id),
-    slug: typeof row.slug === 'string' && /^[a-z0-9-]+$/.test(row.slug) ? row.slug : undefined,
+    slug: typeof row.slug === 'string' && /^[a-z0-9-]+$/.test(row.slug) ? cleanSlug(row.slug) : undefined,
     dateModified: String(row.updated_at || row.published_at).split('T')[0],
     title: String(row.title),
     excerpt: String(row.excerpt),
@@ -70,8 +71,22 @@ async function fetchPostById(id: string): Promise<BlogPost | null> {
     .eq(column, id)
     .maybeSingle();
 
-  if (error || !data) return staticMatch;
-  return mapRow(data as Record<string, unknown>);
+  if (!error && data) return mapRow(data as Record<string, unknown>);
+
+  // Clean canonical slug: the stored slug may still carry the blog agent's
+  // numeric timestamp suffix (clean-slug -> stored-slug-<timestamp>).
+  if (column === 'slug' && /^[a-z0-9-]+$/.test(id)) {
+    const { data: rows } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .like('slug', `${id}-%`)
+      .limit(5);
+    const match = (rows ?? []).find(
+      (r) => typeof r.slug === 'string' && cleanSlug(r.slug) === id,
+    );
+    if (match) return mapRow(match as Record<string, unknown>);
+  }
+  return staticMatch;
 }
 
 // ─── React Query hooks ───────────────────────────────────────────────────────

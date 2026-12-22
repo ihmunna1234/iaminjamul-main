@@ -24,7 +24,7 @@ const projects: Project[] = [
     title: 'E-Commerce Platform',
     description: 'A full-featured e-commerce website with payment integration, product management, and user authentication.',
     category: 'E-commerce',
-    image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1557821552-17105176677c?w=600&h=400&fit=crop&fm=webp',
     tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
     liveUrl: undefined,
     githubUrl: undefined,
@@ -41,7 +41,7 @@ const projects: Project[] = [
     title: 'Corporate Portfolio Website',
     description: 'Modern, responsive portfolio website with smooth animations, contact forms, and blog integration.',
     category: 'Website',
-    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&h=400&fit=crop&fm=webp',
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     liveUrl: undefined,
     githubUrl: undefined,
@@ -51,7 +51,7 @@ const projects: Project[] = [
     title: 'SaaS Dashboard',
     description: 'Feature-rich admin dashboard with real-time analytics, user management, and data visualization.',
     category: 'Web App',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop&fm=webp',
     tags: ['React', 'Next.js', 'PostgreSQL', 'Chart.js'],
     liveUrl: undefined,
     githubUrl: undefined,
@@ -68,7 +68,7 @@ const projects: Project[] = [
     title: 'Real Estate Platform',
     description: 'Property listing website with advanced search filters, virtual tours, and agent management system.',
     category: 'Website',
-    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop&fm=webp',
     tags: ['React', 'Firebase', 'Maps API', 'Image Gallery'],
     liveUrl: undefined,
   },
@@ -156,7 +156,7 @@ export function MyWorkSection() {
                     {project.image ? (
                       <img
                         src={project.image}
-                        alt={project.title}
+                        alt={`${project.title} — ${project.category} project preview`}
                         className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
                       />
                     ) : (

@@ -121,7 +121,8 @@ async function fetchPosts() {
           console.log(`prerender: ${rows.length} posts from Supabase`);
           return rows.map((r) => ({
             id: String(r.id),
-            slug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug : '',
+            rawSlug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug : '',
+            slug: typeof r.slug === 'string' && /^[a-z0-9-]+$/.test(r.slug) ? r.slug.replace(/-\d{10,}$/, '') : '',
             title: String(r.title), excerpt: String(r.excerpt || ''),
             date: String(r.published_at || '').split('T')[0],
             modified: String(r.updated_at || r.published_at || '').split('T')[0],
@@ -139,12 +140,12 @@ async function fetchPosts() {
   // Static fallback: parse id/title/excerpt/date/category/image from blogData.ts
   const src = readFileSync('src/data/blogData.ts', 'utf8');
   const posts = [];
-  const re = /id:\s*'([^']+)',\s*\n?\s*title:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*excerpt:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*date:\s*'([^']+)'(?:,\s*category:\s*'([^']+)')?(?:,\s*image:\s*'([^']+)')?/g;
+  const re = /id:\s*'([^']+)',(?:\s*slug:\s*'([^']+)',)?\s*\n?\s*title:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*excerpt:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*date:\s*'([^']+)'(?:,\s*category:\s*'([^']+)')?(?:,\s*image:\s*'([^']+)')?/g;
   let m;
   while ((m = re.exec(src))) {
     posts.push({
-      id: m[1], slug: '', title: m[2].replace(/\\'/g, "'"), excerpt: m[3].replace(/\\'/g, "'"),
-      date: m[4], modified: m[4], category: m[5] || '', image: m[6] || '', tags: [], content: [],
+      id: m[1], slug: m[2] || '', rawSlug: m[2] || '', title: m[3].replace(/\\'/g, "'"), excerpt: m[4].replace(/\\'/g, "'"),
+      date: m[5], modified: m[5], category: m[6] || '', image: m[7] || '', tags: [], content: [],
     });
   }
   // Fill category/image where formatting differed
@@ -213,7 +214,7 @@ const services = [
     who: 'This is for Saudi businesses that have a website but few enquiries from Google, businesses opening in a new city, and owners who want local and AI-answer visibility without guessing. If your site has indexing errors, thin service pages, or no local presence, start with the audit.',
     quote: 'SEO is quoted by scope, not by a fixed package price. After the audit I give a written scope: what will be fixed, what content is included, and what is not included, so you approve the work before it starts.',
     quoteFactors: ['Number of pages and locations', 'Technical condition of the current website', 'Amount of new or rewritten content needed', 'Local SEO and Google Business Profile work', 'Ongoing monitoring versus one-time fixes'],
-    articles: [['/blog/harnessing-ai-for-transformative-seo-strategies-in-2025-1783610219964', 'AI for transformative SEO strategies'], ['/blog/proven-digital-marketing-strategies-for-success-in-2025-1783610241072', 'Digital marketing strategies that support SEO']],
+    articles: [['/blog/harnessing-ai-for-transformative-seo-strategies-in-2025', 'AI for transformative SEO strategies'], ['/blog/proven-digital-marketing-strategies-for-success-in-2025', 'Digital marketing strategies that support SEO']],
   },
   {
     file: 'dist/web-development-saudi-arabia.html', path: '/web-development-saudi-arabia', image: '/images/blog/marketing.png',
@@ -247,7 +248,7 @@ const services = [
     who: 'This is for Saudi businesses that need a first website, a rebuild of a slow or outdated site, or landing pages for a specific service or city. If visitors cannot find your services, prices process, or contact button quickly on a phone, a rebuild is usually worth scoping.',
     quote: 'Websites are quoted by scope, not by a fixed price. You receive a written scope with pages, features and revisions included, so there are no surprise additions later.',
     quoteFactors: ['Number of pages and landing pages', 'React custom build versus WordPress', 'Content writing and image preparation', 'Booking, shop, payment or dashboard features', 'Revisions and post-launch support'],
-    articles: [['/blog/web-development-trends-every-entrepreneur-must-know-1783505574471', 'Web development trends every entrepreneur must know'], ['/blog/mastering-digital-marketing-proven-strategies-for-2025-1783594276153', 'Digital marketing strategies for a new website']],
+    articles: [['/blog/web-development-trends-every-entrepreneur-must-know', 'Web development trends every entrepreneur must know'], ['/blog/mastering-digital-marketing-proven-strategies-for-2025', 'Digital marketing strategies for a new website']],
   },
   {
     file: 'dist/ai-expert-saudi-arabia.html', path: '/ai-expert-saudi-arabia', image: '/images/blog/seo.png',
@@ -281,7 +282,7 @@ const services = [
     who: 'This is for Saudi businesses that want to be understood and cited by AI tools, and teams losing time on repetitive enquiry and office work. If AI answers describe your business wrongly, or not at all, start with the visibility audit.',
     quote: 'AI work is quoted by scope, not by a fixed package price. After the audit you approve a written scope: visibility fixes, automation, or website features, with limits stated clearly.',
     quoteFactors: ['Size and condition of the current website', 'Amount of answer-first content needed', 'Automation tools and integrations involved', 'AI chat, search or form features', 'Ongoing monitoring versus one-time setup'],
-    articles: [['/blog/harnessing-ai-for-a-future-ready-seo-strategy-1783594252279', 'AI for a future-ready SEO strategy'], ['/blog/harnessing-ai-revolutionizing-seo-strategies-by-2025-1783505564943', 'How AI is changing SEO strategies']],
+    articles: [['/blog/harnessing-ai-for-a-future-ready-seo-strategy', 'AI for a future-ready SEO strategy'], ['/blog/harnessing-ai-revolutionizing-seo-strategies-by-2025', 'How AI is changing SEO strategies']],
   },
 ];
 
@@ -391,12 +392,14 @@ for (const p of posts) {
   });
   mkdirSync(`dist/blog/${p.key}`, { recursive: true });
   writeFileSync(`dist/blog/${p.key}/index.html`, html);
-  // Legacy UUID/id URL keeps working (same shell, canonical already points
-  // at the slug; the SPA also replace-navigates to the slug). A true 301
-  // would need per-post redirects in vercel.json — see PR notes.
-  if (p.key !== p.id) {
-    mkdirSync(`dist/blog/${p.id}`, { recursive: true });
-    writeFileSync(`dist/blog/${p.id}/index.html`, html);
+  // Legacy UUID/id and timestamp-slug URLs keep working (same shell,
+  // canonical points at the clean slug). vercel.json 301-redirects the
+  // numeric ids and any -<timestamp> slug to the clean canonical slug.
+  for (const legacy of new Set([p.id, p.rawSlug].filter(Boolean))) {
+    if (legacy !== p.key && /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(legacy)) {
+      mkdirSync(`dist/blog/${legacy}`, { recursive: true });
+      writeFileSync(`dist/blog/${legacy}/index.html`, html);
+    }
   }
 }
 
