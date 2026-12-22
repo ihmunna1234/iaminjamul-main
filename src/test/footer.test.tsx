@@ -165,7 +165,7 @@ describe("Footer", () => {
     it("renders the tagline about him", () => {
       renderFooterAt("/");
       expect(
-        screen.getByText(/Digital Specialist, SEO Expert & Developer/)
+        screen.getByText(/Web Developer, SEO and AI Expert/)
       ).toBeInTheDocument();
     });
   });

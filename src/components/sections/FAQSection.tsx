@@ -11,12 +11,17 @@ const faqs = [
   {
     question: 'May I see your work samples?',
     answer:
-      'Yes, absolutely! You can view my portfolio in the Experience section above, or I can provide direct links to live projects upon request. I have worked on various web development, SEO, and digital marketing projects.',
+      'Yes, absolutely! You can view my portfolio in the Experience section above, or I can provide direct links to live projects upon request. I have worked on various web development, SEO, and AI projects.',
+  },
+  {
+    question: 'What AI services do you offer?',
+    answer:
+      'As an AI Expert, I help businesses appear in AI answers with AI SEO/AEO — answer-first content, schema, and llms.txt — and add practical AI automation and AI-powered features to websites so teams save time and customers get faster answers.',
   },
   {
     question: 'What are your rates?',
     answer:
-      'My rates vary depending on the project scope and complexity. For web development, I offer packages starting from $28 for static sites and $48 for WordPress development. For ongoing SEO or consulting work, I offer hourly and monthly retainer options.',
+      'My rates vary depending on the project scope and complexity. For web development, I offer packages starting from $28 for static sites and $48 for WordPress development. For ongoing SEO, AI, or consulting work, I offer hourly and monthly retainer options.',
   },
   {
     question: 'How do you prefer to communicate?',
@@ -31,7 +36,7 @@ const faqs = [
   {
     question: 'Do you offer ongoing support?',
     answer:
-      'Yes! I offer post-project support packages including website maintenance, SEO monitoring, and content updates. We can discuss a support plan that fits your needs after project completion.',
+      'Yes! I offer post-project support packages including website maintenance, SEO monitoring, AI updates, and content updates. We can discuss a support plan that fits your needs after project completion.',
   },
 ];
 
@@ -47,7 +52,7 @@ export function FAQSection() {
               <div className="aspect-square max-w-sm mx-auto relative">
                 <img
                   src={FaqPhoto}
-                  alt="Injamul Hoque, SEO and web development consultant in Saudi Arabia"
+                  alt="Injamul Hoque, Web Developer, SEO and AI Expert in Saudi Arabia"
                   className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
                 />
                 

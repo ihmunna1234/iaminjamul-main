@@ -123,7 +123,7 @@ export function Footer(): ReactElement {
               </span>
             </a>
             <p className="text-white/60 text-sm md:text-base mt-4 max-w-md mx-auto md:mx-0">
-              Digital Specialist, SEO Expert &amp; Developer
+              Web Developer, SEO and AI Expert
             </p>
           </div>
 

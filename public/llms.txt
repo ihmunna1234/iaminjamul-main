@@ -1,9 +1,9 @@
 # Injamul Hoque
 
-> Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, AI SEO/AEO, local SEO, React and WordPress web development.
+> Injamul Hoque is a Web Developer, SEO and AI Expert in Saudi Arabia offering web development, SEO services, AI SEO/AEO, AI automation, local SEO, and React and WordPress websites.
 
 ## Pages
-- [Home](https://www.iaminjamul.com/): Web Developer & SEO Services Saudi Arabia — portfolio, experience, projects, and FAQ.
+- [Home](https://www.iaminjamul.com/): Web Developer, SEO and AI Expert — portfolio, experience, projects, and FAQ.
 - [SEO Services Saudi Arabia](https://www.iaminjamul.com/seo-services-saudi-arabia): Technical SEO, local SEO, AI SEO and AEO services in Saudi Arabia.
 - [Web Development Saudi Arabia](https://www.iaminjamul.com/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
 - [Blog](https://www.iaminjamul.com/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
@@ -17,7 +17,7 @@
 - [SEO Best Practices for Small Businesses](https://www.iaminjamul.com/blog/3) (2025-01-10): Learn the essential SEO strategies that can help small businesses improve their online visibility.
 
 ## Keywords
-Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
+Injamul Hoque, Web Developer, SEO and AI Expert, AI expert Saudi Arabia, SEO services Saudi Arabia, web developer Saudi Arabia, AI SEO, AEO, local SEO services, WordPress developer, React developer.
 
 ## Profiles
 - [GitHub](https://github.com/ihmunna1234)

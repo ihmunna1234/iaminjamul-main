@@ -28,8 +28,8 @@ const Index = () => {
   // from a service or blog page (which overwrote them via setPageMeta).
   useEffect(() => {
     setPageMeta({
-      title: 'Injamul Hoque | Web Developer & SEO Services Saudi Arabia',
-      desc: 'Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, React and WordPress websites, and digital growth support.',
+      title: 'Injamul Hoque | Web Developer, SEO and AI Expert',
+      desc: 'Injamul Hoque is a Web Developer, SEO and AI Expert in Saudi Arabia offering SEO, AI SEO/AEO, React and WordPress websites, and AI-powered digital growth support.',
       path: '/',
       image: '/gallery/profile-photo-CKHWKAEt.jpg',
     });

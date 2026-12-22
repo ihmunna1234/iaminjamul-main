@@ -173,7 +173,7 @@ const services = [
   {
     file: 'dist/seo-services-saudi-arabia.html', path: '/seo-services-saudi-arabia', image: '/images/blog/seo.png',
     title: 'SEO Services Saudi Arabia | Injamul Hoque',
-    desc: 'SEO services in Saudi Arabia by Injamul Hoque: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
+    desc: 'SEO services in Saudi Arabia by Injamul Hoque, Web Developer, SEO and AI Expert: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
     h1: 'SEO Services Saudi Arabia', serviceType: 'Search Engine Optimization',
     intro: 'I help businesses in Saudi Arabia get found on Google and in AI answers. My SEO services in Saudi Arabia combine technical fixes, keyword-led content, local SEO, and AI SEO/AEO — practical work, measured by visibility and enquiries, not vanity reports.',
     points: [
@@ -198,7 +198,7 @@ const services = [
   {
     file: 'dist/web-development-saudi-arabia.html', path: '/web-development-saudi-arabia', image: '/images/blog/marketing.png',
     title: 'Web Development Saudi Arabia | Injamul Hoque',
-    desc: 'Web development in Saudi Arabia by Injamul Hoque: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
+    desc: 'Web development in Saudi Arabia by Injamul Hoque, Web Developer, SEO and AI Expert: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
     h1: 'Web Development Saudi Arabia', serviceType: 'Web Development',
     intro: 'I am a web developer in Saudi Arabia building fast, responsive websites for businesses that need enquiries, bookings, and sales. Every site is SEO-ready from day one — clean structure, fast loading, and content Google and AI tools can understand.',
     points: [
@@ -246,7 +246,7 @@ const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories ab
   posts.map((p) => `<li><a href="/blog/${esc(p.key)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
   `</ul></main>`;
 writeFileSync('dist/blogs.html', swap(stripFaq(home), {
-  title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
+  title: 'Blog | Injamul Hoque — Web Development, SEO & AI Articles',
   desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
   url: `${SITE}/blogs`, body: listBody, image: '/images/blog/seo.png',
   schema: [
@@ -327,10 +327,10 @@ writeFileSync('dist/sitemap.xml',
 const mdText = (t) => String(t ?? '').replace(/[\[\]\r\n]+/g, ' ').trim();
 writeFileSync('dist/llms.txt', `# Injamul Hoque
 
-> Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, AI SEO/AEO, local SEO, React and WordPress web development.
+> Injamul Hoque is a Web Developer, SEO and AI Expert in Saudi Arabia offering web development, SEO services, AI SEO/AEO, AI automation, local SEO, and React and WordPress websites.
 
 ## Pages
-- [Home](${SITE}/): Web Developer & SEO Services Saudi Arabia — portfolio, experience, projects, and FAQ.
+- [Home](${SITE}/): Web Developer, SEO and AI Expert — portfolio, experience, projects, and FAQ.
 - [SEO Services Saudi Arabia](${SITE}/seo-services-saudi-arabia): Technical SEO, local SEO, AI SEO and AEO services in Saudi Arabia.
 - [Web Development Saudi Arabia](${SITE}/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.

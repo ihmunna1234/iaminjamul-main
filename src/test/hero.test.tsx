@@ -25,7 +25,7 @@ afterEach(() => {
 describe("HeroSection — mobile left alignment", () => {
   it("text column is left-aligned at the base (mobile) breakpoint, not centred", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ });
     const column = heading.closest("div");
     expect(column).not.toBeNull();
     expect(column?.className).toContain("text-left");
@@ -34,7 +34,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("text column keeps its lg:text-left desktop class", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ });
     const column = heading.closest("div");
     expect(column?.className).toContain("lg:text-left");
   });
@@ -50,7 +50,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("intro paragraph is not centred with mx-auto on mobile", () => {
     renderHero();
-    const para = screen.getByText(/Web developer in Saudi Arabia offering SEO services/);
+    const para = screen.getByText(/Web Developer, SEO and AI Expert in Saudi Arabia/);
     expect(para.className).not.toContain("mx-auto");
     expect(para.className).toContain("lg:mx-0");
   });
@@ -81,12 +81,12 @@ describe("HeroSection — content unchanged", () => {
     renderHero();
     expect(screen.getByText("Hello, I'm")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ })
+      screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ })
     ).toBeInTheDocument();
     expect(screen.getByText("And I'm a")).toBeInTheDocument();
     expect(screen.getByText("Web Developer")).toBeInTheDocument();
     expect(
-      screen.getByText(/Web developer in Saudi Arabia offering SEO services/)
+      screen.getByText(/Web Developer, SEO and AI Expert in Saudi Arabia/)
     ).toBeInTheDocument();
   });
 
