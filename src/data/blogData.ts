@@ -1,5 +1,9 @@
 export interface BlogPost {
   id: string;
+  /** Keyword URL slug (Supabase `slug` column); falls back to id. */
+  slug?: string;
+  /** Last-modified date (Supabase `updated_at` when present, else publish date). */
+  dateModified?: string;
   title: string;
   excerpt: string;
   date: string;

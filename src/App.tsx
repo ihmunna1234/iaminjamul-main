@@ -23,7 +23,7 @@ const App = () => (
       <Sonner />
       <ErrorBoundary>
       <BrowserRouter>
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/seo-services-saudi-arabia" element={<ServicePage kind="seo" />} />
