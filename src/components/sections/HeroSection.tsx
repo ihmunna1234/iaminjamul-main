@@ -56,6 +56,7 @@ export function HeroSection() {
               <div className="absolute inset-0 rounded-3xl overflow-hidden border border-black/5 bg-white shadow-lg p-2">
                 <img
                   src={heroPhoto}
+                  width={979} height={1341} fetchPriority="high" decoding="async"
                   alt="Injamul Hoque, web developer and SEO consultant in Saudi Arabia"
                   className="w-full h-full object-cover rounded-2xl filter contrast-[1.02]"
                 />
