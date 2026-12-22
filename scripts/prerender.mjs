@@ -6,8 +6,24 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const SITE = 'https://www.iaminjamul.com';
 const home = readFileSync('dist/index.html', 'utf8');
-const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const abs = (p) => (p && p.startsWith('http') ? p : `${SITE}${p || '/gallery/profile-photo-CKHWKAEt.jpg'}`);
+const esc = (s = '') => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+// JSON inside <script> must not be able to close the element: a title
+// containing "</script>" would otherwise break out into live HTML (XSS
+// from a compromised/typo'd Supabase row). \u003c etc. are valid JSON
+// string escapes, so parsers still read the original values.
+const safeJson = (v) => JSON.stringify(v)
+  .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026')
+  .replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+// Only allow http(s) or site-relative image URLs, with no characters that
+// could break out of an attribute; anything else falls back to the default.
+const abs = (p) => {
+  const v = String(p || '').trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(v)) return v;
+  if (/^\/(?!\/)[^\s"'<>]*$/.test(v)) return `${SITE}${v}`;
+  return `${SITE}/gallery/profile-photo-CKHWKAEt.jpg`;
+};
 // Meta description: ~155 chars on a word boundary (excerpts can be longer).
 const metaDesc = (t = '') => {
   const clean = String(t).replace(/\s+/g, ' ').trim();
@@ -16,7 +32,6 @@ const metaDesc = (t = '') => {
   return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.-]+$/, '')}…`;
 };
 // JSON-LD inside <script>: neutralise </script> breakouts from DB content.
-const jsonLd = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 // Real content-change dates for sitemap lastmod — NOT the build date.
 // Bump these by hand when the homepage / service copy actually changes;
 // blog dates come from the posts themselves.
@@ -30,6 +45,7 @@ const swap = (html, { title, desc, url, body, image, type = 'website', schema = 
   desc = metaDesc(desc);
   const attr = (re, value) => (h) => h.replace(re, (_m, pre, post) => `${pre}${esc(value)}${post}`);
   let out = html
+    .replace(/<!-- initial-preloader:start -->[\s\S]*?<!-- initial-preloader:end -->/g, '')
     .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
     .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, () => `<div id="root">${body}</div>`);
   for (const [re, value] of [
@@ -57,7 +73,7 @@ const swap = (html, { title, desc, url, body, image, type = 'website', schema = 
   if (articleMeta) out = out.replace('</head>', () => `    ${articleMeta}\n  </head>`);
   if (schema.length) {
     const blocks = schema
-      .map((s) => `<script type="application/ld+json">${jsonLd(s)}</script>`)
+      .map((s) => `<script type="application/ld+json">${safeJson(s)}</script>`)
       .join('\n    ');
     out = out.replace('</head>', () => `    ${blocks}\n  </head>`);
   }
@@ -129,7 +145,19 @@ async function fetchPosts() {
   return posts;
 }
 
-const posts = (await fetchPosts()).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
+const SLUG = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+const posts = (await fetchPosts())
+  .filter((p) => p.title.trim() !== 'Your New Blog Title Here')
+  .filter((p) => {
+    if (SLUG.test(p.id)) return true;
+    console.warn(`prerender: skipping post with unsafe id ${JSON.stringify(p.id)}`);
+    return false;
+  })
+  .map((p) => ({
+    ...p,
+    date: /^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date : '',
+    tags: (p.tags || []).map((t) => String(t)),
+  }));
 // Canonical blog key: keyword slug when present (Supabase `slug` column),
 // else the id. Duplicate slugs fall back to the id so no page overwrites another.
 const seenKeys = new Set();
@@ -229,9 +257,10 @@ writeFileSync('dist/blogs.html', swap(stripFaq(home), {
 }));
 
 // ---------- article pages ----------
-const contentHtml = (content) => (content || []).map((c) => {
+const contentHtml = (content) => (Array.isArray(content) ? content : []).map((c) => {
+  if (!c || typeof c !== 'object') return '';
   if (c.type === 'heading') return `<h2>${esc(c.text)}</h2>`;
-  if (c.type === 'list') return `<ul>${(c.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (c.type === 'list') return `<ul>${(Array.isArray(c.items) ? c.items : []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
   if (c.type === 'quote') return `<blockquote>${esc(c.text)}</blockquote>`;
   return `<p>${esc(c.text)}</p>`;
 }).join('');
@@ -295,6 +324,7 @@ writeFileSync('dist/sitemap.xml',
   `\n</urlset>\n`);
 
 // ---------- llms.txt ----------
+const mdText = (t) => String(t ?? '').replace(/[\[\]\r\n]+/g, ' ').trim();
 writeFileSync('dist/llms.txt', `# Injamul Hoque
 
 > Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, AI SEO/AEO, local SEO, React and WordPress web development.
@@ -306,7 +336,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles
-${posts.map((p) => `- [${p.title}](${blogUrl(p)})${p.date ? ` (${p.date})` : ''}: ${p.excerpt}`).join('\n')}
+${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${p.date ? ` (${p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
 
 ## Keywords
 Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
