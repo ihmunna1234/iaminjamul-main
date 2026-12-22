@@ -115,14 +115,14 @@ export function MyWorkSection() {
         {/* Section Header */}
         <div className="text-center mb-16">
           <ScrollReveal delay={0.1}>
-            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
+            <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4">
               Portfolio
             </span>
           </ScrollReveal>
           <AnimatedHeading delay={0.2}>
             <h2 className="text-3xl md:text-5xl font-bold flex flex-col items-center justify-center gap-1">
               <span className="font-serif font-medium text-[#121212] italic">My</span>
-              <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Work</span>
+              <span className="font-sans font-black uppercase tracking-tight text-[#C93A1E]">Work</span>
             </h2>
           </AnimatedHeading>
           <ScrollReveal delay={0.3}>
@@ -143,7 +143,7 @@ export function MyWorkSection() {
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
                   isActive
                     ? 'bg-[#121212] text-white shadow-sm scale-105'
-                    : 'border border-black/10 text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] bg-transparent'
+                    : 'border border-black/10 text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] bg-transparent'
                 }`}
               >
                 {category !== 'All' && getCategoryIcon(category)}
@@ -176,7 +176,7 @@ export function MyWorkSection() {
                     )}
                     {/* Category Badge */}
                     <div className="absolute top-4 left-4">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[#FF5733]/30 text-[#FF5733] bg-white/90 backdrop-blur-sm">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border border-[#FF5733]/30 text-[#C93A1E] bg-white/90 backdrop-blur-sm">
                         {getCategoryIcon(project.category)}
                         {project.category}
                       </span>
@@ -185,7 +185,7 @@ export function MyWorkSection() {
 
                   {/* Project Details */}
                   <div className="p-6">
-                    <h3 className="text-lg font-bold mb-3 text-[#121212] group-hover:text-[#FF5733] transition-colors">
+                    <h3 className="text-lg font-bold mb-3 text-[#121212] group-hover:text-[#C93A1E] transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-[#666666] text-xs md:text-sm mb-4 leading-relaxed line-clamp-3">
@@ -197,7 +197,7 @@ export function MyWorkSection() {
                       <div className="grid grid-cols-3 gap-2 mb-4 p-3 bg-[#FF5733]/5 rounded-xl border border-[#FF5733]/10">
                         {project.metrics.map((metric, idx) => (
                           <div key={idx} className="text-center">
-                            <p className="text-base font-black text-[#FF5733]">{metric.value}</p>
+                            <p className="text-base font-black text-[#C93A1E]">{metric.value}</p>
                             <p className="text-[10px] text-[#666666]/70 uppercase font-medium">{metric.label}</p>
                           </div>
                         ))}
@@ -209,7 +209,7 @@ export function MyWorkSection() {
                       {project.tags.slice(0, 3).map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] px-2.5 py-1 bg-[#FF5733]/5 text-[#FF5733] border border-[#FF5733]/15 rounded-full font-medium"
+                          className="text-[10px] px-2.5 py-1 bg-[#FF5733]/5 text-[#C93A1E] border border-[#FF5733]/15 rounded-full font-medium"
                         >
                           {tag}
                         </span>
@@ -232,7 +232,7 @@ export function MyWorkSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#C93A1E] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         View Live
@@ -243,7 +243,7 @@ export function MyWorkSection() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+                        className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#C93A1E] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
                       >
                         <Github className="w-3.5 h-3.5" />
                         Code
@@ -264,7 +264,7 @@ export function MyWorkSection() {
               No projects found in this category yet.
             </p>
             <button
-              className="px-5 py-2.5 rounded-full border border-black/10 text-[#666666] hover:text-[#FF5733] hover:border-[#FF5733] text-xs font-bold uppercase tracking-wider"
+              className="px-5 py-2.5 rounded-full border border-black/10 text-[#666666] hover:text-[#C93A1E] hover:border-[#C93A1E] text-xs font-bold uppercase tracking-wider"
               onClick={() => setSelectedCategory('All')}
             >
               View All Projects

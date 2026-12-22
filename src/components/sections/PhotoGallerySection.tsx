@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Camera, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -62,6 +62,25 @@ const getSizeClasses = (size: Photo['size']) => {
 export function PhotoGallerySection() {
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount] = useState(photos.length);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const isLightboxOpen = activePhotoIndex !== null;
+
+  // Dialog behaviour: move focus in on open, restore it to the opener on
+  // close, and stop the page behind from scrolling.
+  useEffect(() => {
+    if (!isLightboxOpen) return;
+    lastFocusedRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeButtonRef.current?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      lastFocusedRef.current?.focus();
+    };
+  }, [isLightboxOpen]);
 
   useEffect(() => {
     if (activePhotoIndex === null) return;
@@ -73,6 +92,22 @@ export function PhotoGallerySection() {
       if (e.key === 'ArrowLeft') {
         setActivePhotoIndex((prev) => (prev !== null ? (prev - 1 + photos.length) % photos.length : null));
       }
+      if (e.key === 'Tab') {
+        // Keep focus inside the modal dialog.
+        const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -83,13 +118,13 @@ export function PhotoGallerySection() {
       <div className="container-narrow relative z-10">
         {/* Section Header */}
         <div className="text-center mb-16 animate-fade-in">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#FF5733] bg-[#FF5733]/5 mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-[#FF5733]/25 text-[#C93A1E] bg-[#FF5733]/5 mb-4">
             <Camera className="w-3.5 h-3.5 mr-1.5 inline-block" />
             Photo Gallery
           </span>
           <h2 className="text-3xl md:text-5xl font-bold flex flex-col items-center justify-center gap-1">
             <span className="font-serif font-medium text-[#121212] italic">Moments &</span>
-            <span className="font-sans font-black uppercase tracking-tight text-[#FF5733]">Memories</span>
+            <span className="font-sans font-black uppercase tracking-tight text-[#C93A1E]">Memories</span>
           </h2>
           <p className="text-[#666666] text-sm md:text-base max-w-xl mx-auto mt-4 font-sans leading-relaxed">
             A glimpse into my professional journey, events, and personal adventures
@@ -101,13 +136,23 @@ export function PhotoGallerySection() {
           {photos.slice(0, visibleCount).map((photo, index) => (
             <div
               key={photo.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`View photo: ${photo.alt}`}
+              aria-haspopup="dialog"
               onClick={() => setActivePhotoIndex(index)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActivePhotoIndex(index);
+                }
+              }}
               className={`
                 group relative overflow-hidden rounded-lg cursor-pointer
                 ${index % 3 === 0 ? 'animate-float' : index % 3 === 1 ? 'animate-wave' : 'animate-bounce-subtle'}
                 ${index % 2 === 0 ? 'animate-rotate-3d' : 'animate-tilt'}
                 transition-all duration-700 ease-out
-                hover:scale-105 hover:z-20 hover:shadow-lg hover:-translate-y-1
+                hover:scale-105 hover:z-20 hover:shadow-lg hover:-translate-y-1 focus-visible:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93A1E]
                 ${getSizeClasses(photo.size)}
               `}
               style={{ 
@@ -134,14 +179,14 @@ export function PhotoGallerySection() {
                 {/* Corners */}
                 <div className="
                   absolute top-2 right-2 w-4 h-4 
-                  border-t border-r border-[#FF5733] 
+                  border-t border-r border-[#C93A1E] 
                   opacity-0 group-hover:opacity-100 
                   transition-all duration-500 
                   group-hover:w-6 group-hover:h-6
                 " />
                 <div className="
                   absolute bottom-2 left-2 w-4 h-4 
-                  border-b border-l border-[#FF5733] 
+                  border-b border-l border-[#C93A1E] 
                   opacity-0 group-hover:opacity-100 
                   transition-all duration-500
                   group-hover:w-6 group-hover:h-6
@@ -159,9 +204,16 @@ export function PhotoGallerySection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-between py-8 bg-[#0c0c0e]/98 backdrop-blur-2xl"
+            className="fixed inset-0 z-50 bg-[#0c0c0e]/98 backdrop-blur-2xl"
             onClick={() => setActivePhotoIndex(null)}
           >
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Photo viewer: ${photos[activePhotoIndex].alt}`}
+              className="relative flex h-full flex-col items-center justify-between py-8"
+            >
             {/* Ambient background glow of the active image */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 select-none">
               <img
@@ -177,13 +229,14 @@ export function PhotoGallerySection() {
                 <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#FF5733] font-sans">
                   Gallery Show
                 </span>
-                <span className="text-[11px] font-serif italic text-white/75 tracking-wider mt-0.5">
+                <span aria-live="polite" className="text-[11px] font-serif italic text-white/75 tracking-wider mt-0.5">
                   Frame {activePhotoIndex + 1} of {photos.length}
                 </span>
               </div>
               <button
+                ref={closeButtonRef}
                 onClick={() => setActivePhotoIndex(null)}
-                className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF5733] text-white/70 hover:text-white transition-all duration-300 border border-white/10 backdrop-blur-md hover:scale-105 active:scale-95"
+                className="p-2.5 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white bg-white/5 hover:bg-[#C93A1E] text-white/70 hover:text-white transition-all duration-300 border border-white/10 backdrop-blur-md hover:scale-105 active:scale-95"
                 aria-label="Close gallery"
               >
                 <X className="w-5 h-5" />
@@ -195,7 +248,7 @@ export function PhotoGallerySection() {
               {/* Left Control */}
               <button
                 onClick={() => setActivePhotoIndex((prev) => (prev !== null ? (prev - 1 + photos.length) % photos.length : null))}
-                className="absolute left-2 sm:-left-20 p-3 rounded-full bg-white/5 hover:bg-[#FF5733] text-white/60 hover:text-white transition-all duration-300 z-50 border border-white/5 backdrop-blur-md hover:scale-115 active:scale-90"
+                className="absolute left-2 sm:-left-20 p-3 rounded-full bg-white/5 hover:bg-[#C93A1E] text-white/60 hover:text-white transition-all duration-300 z-50 border border-white/5 backdrop-blur-md hover:scale-115 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label="Previous photo"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -220,7 +273,7 @@ export function PhotoGallerySection() {
               {/* Right Control */}
               <button
                 onClick={() => setActivePhotoIndex((prev) => (prev !== null ? (prev + 1) % photos.length : null))}
-                className="absolute right-2 sm:-right-20 p-3 rounded-full bg-white/5 hover:bg-[#FF5733] text-white/60 hover:text-white transition-all duration-300 z-50 border border-white/5 backdrop-blur-md hover:scale-115 active:scale-90"
+                className="absolute right-2 sm:-right-20 p-3 rounded-full bg-white/5 hover:bg-[#C93A1E] text-white/60 hover:text-white transition-all duration-300 z-50 border border-white/5 backdrop-blur-md hover:scale-115 active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 aria-label="Next photo"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -238,9 +291,10 @@ export function PhotoGallerySection() {
                     key={photo.id}
                     onClick={() => setActivePhotoIndex(i)}
                     aria-label={`View photo ${i + 1}: ${photo.alt}`}
-                    className={`relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all duration-300 hover:scale-105 active:scale-95 ${
+                    aria-current={i === activePhotoIndex ? 'true' : undefined}
+                    className={`relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all duration-300 hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                       i === activePhotoIndex
-                        ? 'border-[#FF5733] scale-110 opacity-100 shadow-md shadow-[#FF5733]/10'
+                        ? 'border-[#C93A1E] scale-110 opacity-100 shadow-md shadow-[#FF5733]/10'
                         : 'border-white/10 opacity-40 hover:opacity-80'
                     }`}
                   >
@@ -248,6 +302,7 @@ export function PhotoGallerySection() {
                   </button>
                 ))}
               </div>
+            </div>
             </div>
           </motion.div>
         )}
