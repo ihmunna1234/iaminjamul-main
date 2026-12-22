@@ -70,9 +70,9 @@ export const blogPosts: BlogPost[] = [
 
   {
     id: '1',
-    title: 'The Future of Digital Marketing in 2025',
-    excerpt: 'Explore the latest trends in digital marketing and how businesses can adapt to stay ahead of the competition.',
-    date: '2025-01-20',
+    title: 'The Future of Digital Marketing in 2026',
+    excerpt: 'Updated for 2026: AI search, short-form video, social commerce and privacy-first marketing — how businesses in Saudi Arabia and beyond can adapt.',
+    date: '2025-01-20', dateModified: '2026-12-22',
     category: 'Marketing',
     image: '/images/blog/marketing.png',
     author: 'Injamul Hoque',
@@ -82,7 +82,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: 'paragraph',
-        text: 'As we navigate through 2025, the digital marketing landscape continues to evolve at an unprecedented pace. Businesses that want to stay competitive must adapt to emerging trends and leverage new technologies to reach their target audiences effectively.',
+        text: 'Updated December 2026. As we move through 2026, the digital marketing landscape continues to evolve at an unprecedented pace, with AI answers now sitting alongside traditional search results. Businesses that want to stay competitive must adapt to emerging trends and leverage new technologies to reach their target audiences effectively.',
       },
       {
         type: 'heading',
@@ -128,15 +128,15 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'paragraph',
-        text: 'Digital marketing in 2025 is about finding the perfect balance between technology and human touch, data and creativity, automation and personalization. Those who master this balance will lead their industries into the future.',
+        text: 'Digital marketing in 2026 is about finding the perfect balance between technology and human touch, data and creativity, automation and personalization. Those who master this balance will lead their industries into the future.',
       },
     ],
   },
   {
     id: '2',
     title: 'How to Choose the Right University Abroad',
-    excerpt: 'A comprehensive guide for students looking to pursue higher education in foreign countries.',
-    date: '2025-01-15',
+    excerpt: 'Updated for 2026: a practical guide for students comparing universities abroad — rankings, cost, scholarships, visa rules and career outcomes.',
+    date: '2025-01-15', dateModified: '2026-12-22',
     category: 'Education',
     image: '/images/blog/education.png',
     author: 'Injamul Hoque',
@@ -213,8 +213,8 @@ export const blogPosts: BlogPost[] = [
   {
     id: '3',
     title: 'SEO Best Practices for Small Businesses',
-    excerpt: 'Learn the essential SEO strategies that can help small businesses improve their online visibility.',
-    date: '2025-01-10',
+    excerpt: 'Updated for 2026: essential SEO for small businesses — local search, helpful content, site speed and AI-answer visibility.',
+    date: '2025-01-10', dateModified: '2026-12-22',
     category: 'SEO',
     image: '/images/blog/seo.png',
     author: 'Injamul Hoque',

@@ -28,7 +28,7 @@ describe("routing", () => {
     });
     // First static post title from src/data/blogData.ts
     expect(
-      await screen.findByText("The Future of Digital Marketing in 2025")
+      await screen.findByText("The Future of Digital Marketing in 2026")
     ).toBeInTheDocument();
   });
 
