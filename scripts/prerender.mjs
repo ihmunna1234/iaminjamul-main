@@ -336,7 +336,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles
-${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${p.date ? ` (${p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
+${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${(p.modified||p.date) ? ` (${p.modified||p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
 
 ## Keywords
 Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
@@ -344,6 +344,14 @@ Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consul
 ## Profiles
 - [GitHub](https://github.com/ihmunna1234)
 - [LinkedIn](https://www.linkedin.com/in/injamul-hoque-164988224)
+- [Facebook](https://www.facebook.com/profile.php?id=100068977550578)
+- [Instagram](https://www.instagram.com/ihmunna212/)
+- [X](https://x.com/ihmunna212)
+
+## Contact
+- Location: Makkah, Saudi Arabia (serving clients across Saudi Arabia)
+- Email: ihmunna1234@gmail.com
+- Phone / WhatsApp: +966 582 822 130
 `);
 
 console.log(`prerendered service pages + blogs + ${posts.length} articles + 404 + sitemap (${urls.length} urls) + llms.txt`);
