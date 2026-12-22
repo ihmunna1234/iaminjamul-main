@@ -35,7 +35,7 @@ const metaDesc = (t = '') => {
 // Real content-change dates for sitemap lastmod — NOT the build date.
 // Bump these by hand when the homepage / service copy actually changes;
 // blog dates come from the posts themselves.
-const CONTENT_LAST_MODIFIED = { home: '2026-12-22', services: '2026-12-22' };
+const CONTENT_LAST_MODIFIED = { home: '2026-12-23', services: '2026-12-23' };
 
 // Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
 const stripFaq = (html) =>
@@ -220,6 +220,31 @@ const services = [
       { q: 'How do we start?', a: 'Send a message through the contact section with your business type and city. I will reply with scope options and next steps.' },
     ],
   },
+  {
+    file: 'dist/ai-expert-saudi-arabia.html', path: '/ai-expert-saudi-arabia', image: '/images/blog/seo.png',
+    title: 'AI Expert Saudi Arabia | Injamul Hoque',
+    desc: 'AI Expert in Saudi Arabia by Injamul Hoque, based in Makkah: AI SEO/AEO, AI automation, and AI-powered website features so businesses get found in AI answers and save time.',
+    h1: 'AI Expert Saudi Arabia', serviceType: 'AI SEO, AEO and AI Automation',
+    intro: 'I am an AI expert based in Makkah, Saudi Arabia. I help businesses get found and cited in AI answers with AI SEO/AEO, and save time with practical AI automation — clear entity information, answer-first content, structured data, and AI tools connected to your website and enquiries.',
+    points: [
+      ['AI SEO / AEO', 'Answer-first content, Person/Service schema, llms.txt, and entity clarity so AI tools understand and cite your business.'],
+      ['AI Automation', 'Practical automation for enquiries, follow-ups, content workflows, and repetitive office tasks.'],
+      ['AI Website Features', 'AI chat, smart search, and AI-assisted forms added to fast React or WordPress websites.'],
+      ['AI Visibility Audit', 'A check of how Google and AI tools currently see your business, with priority fixes in plain language.'],
+    ],
+    sections: [
+      ['What AI services do you offer in Saudi Arabia?', 'AI SEO/AEO so AI tools can find and cite your business, practical AI automation for enquiries and repetitive tasks, AI-powered website features, and AI visibility audits. The goal is simple: more visibility in Google and AI answers, and less manual work for your team.'],
+      ['Which areas do you serve?', `I am based in Makkah and work with businesses in ${CITIES}. Most work is done remotely, with communication on WhatsApp, email, and video calls.`],
+      ['How does an AI project work?', 'First an audit of your website, search visibility, and current AI presence. Then we agree the priority: AI visibility, automation, or website features. Then I build in small, checked steps, and report what changed so you can see the result.'],
+      ['What is AEO and why does it matter?', 'AEO (Answer Engine Optimization) structures your website so AI systems understand who you are, what you offer, and where you offer it, then cite you in answers. Customers in Saudi Arabia increasingly ask AI tools for recommendations, not only Google.'],
+    ],
+    faqs: [
+      { q: 'Can you help my business appear in AI answers?', a: 'Yes. AI SEO/AEO uses answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
+      { q: 'Do I need a new website for AI features?', a: 'Not always. Many AI features and automation tools connect to your existing website. If your site is slow or hard to update, I will tell you honestly and quote a rebuild only if it is needed.' },
+      { q: 'Where are you based?', a: 'Makkah, Saudi Arabia. I serve clients across Saudi Arabia remotely on WhatsApp, email, and video calls.' },
+      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with priority fixes and next steps.' },
+    ],
+  },
 ];
 
 for (const s of services) {
@@ -228,13 +253,13 @@ for (const s of services) {
     s.sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('') +
     `<h2>Frequently Asked Questions</h2>` +
     s.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') +
-    `<p><a href="/#contact">Start a project</a></p></main>`;
+    `<p>Related: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/blogs">Articles</a></p><p>Injamul Hoque — Web Developer, SEO and AI Expert, based in Makkah, Saudi Arabia. Email ihmunna1234@gmail.com · Phone / WhatsApp +966 582 822 130.</p><p><a href="/#contact">Start a project</a></p></main>`;
   writeFileSync(s.file, swap(stripFaq(home), {
     title: s.title, desc: s.desc, url: `${SITE}${s.path}`, body, image: s.image,
     schema: [
       { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.serviceType,
         description: s.desc, url: `${SITE}${s.path}`,
-        provider: { '@id': `${SITE}/#person` }, areaServed: { '@type': 'Country', name: 'Saudi Arabia' } },
+        provider: { '@id': `${SITE}/#person` }, areaServed: [{ '@type': 'City', name: 'Makkah' }, { '@type': 'Country', name: 'Saudi Arabia' }] },
       breadcrumb([{ name: 'Home', path: '/' }, { name: s.h1, path: s.path }]),
       faqSchema(s.faqs),
     ],
@@ -269,7 +294,7 @@ for (const p of posts) {
   const body = `<main><article><h1>${esc(p.title)}</h1>` +
     (p.date ? `<p>Published ${esc(p.date)} by Injamul Hoque${p.category ? ` · ${esc(p.category)}` : ''}</p>` : '') +
     `<p>${esc(p.excerpt)}</p>${contentHtml(p.content)}` +
-    `<p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
+    `<p>About the author: Injamul Hoque is a Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia. <a href="/seo-services-saudi-arabia">SEO Services</a> · <a href="/web-development-saudi-arabia">Web Development</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a></p><p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
   const html = swap(stripFaq(home), {
     title: `${p.title} | Injamul Hoque`, desc: p.excerpt || p.title,
     url: blogUrl(p), body, image: p.image || '/images/blog/seo.png', type: 'article',
@@ -315,6 +340,7 @@ const urls = [
   { loc: `${SITE}/`, lastmod: CONTENT_LAST_MODIFIED.home },
   { loc: `${SITE}/seo-services-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/web-development-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
+  { loc: `${SITE}/ai-expert-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/blogs`, lastmod: latestPostDate || CONTENT_LAST_MODIFIED.home },
   ...posts.map((p) => ({ loc: blogUrl(p), lastmod: p.modified || p.date })),
 ].filter((u) => u.lastmod);
@@ -333,6 +359,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 - [Home](${SITE}/): Web Developer, SEO and AI Expert — portfolio, experience, projects, and FAQ.
 - [SEO Services Saudi Arabia](${SITE}/seo-services-saudi-arabia): Technical SEO, local SEO, AI SEO and AEO services in Saudi Arabia.
 - [Web Development Saudi Arabia](${SITE}/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
+- [AI Expert Saudi Arabia](${SITE}/ai-expert-saudi-arabia): AI SEO/AEO, AI automation, and AI-powered website features, based in Makkah.
 - [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
 
 ## Articles

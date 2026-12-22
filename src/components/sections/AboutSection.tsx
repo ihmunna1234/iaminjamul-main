@@ -54,8 +54,8 @@ export function AboutSection() {
         <div className="flex flex-wrap justify-center gap-6 md:gap-8 mb-16">
           {[
             { value: '7+', label: 'Years of Experience' },
-            { value: '100+', label: 'Projects Completed' },
-            { value: '50+', label: 'Happy Clients' }
+            { value: '10+', label: 'Projects Delivered' },
+            { value: 'Makkah', label: 'Based in Saudi Arabia' }
           ].map((stat, i) => (
             <ScrollReveal key={stat.label} delay={0.3 + i * 0.1}>
               <div className="bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl p-6 text-center min-w-[160px] transition-all duration-300 shadow-sm hover:shadow-md">
@@ -70,7 +70,7 @@ export function AboutSection() {
         <ScrollReveal delay={0.4} className="max-w-3xl mx-auto text-center mb-20">
           <p className="text-[#666666] text-base md:text-lg leading-relaxed font-sans">
             I am a Web Developer, SEO and AI Expert. I combine fast, modern websites with technical
-            SEO, AI SEO/AEO, and practical AI automation so businesses in Saudi Arabia get found on
+            SEO, AI SEO/AEO, and practical AI automation so businesses in Makkah and across Saudi Arabia get found on
             Google and in AI answers — and turn that visibility into enquiries, bookings, and sales.
           </p>
         </ScrollReveal>

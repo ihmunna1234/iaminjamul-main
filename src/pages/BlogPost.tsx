@@ -214,6 +214,7 @@ export default function BlogPost() {
             <div className="flex flex-wrap gap-3">
               <Link to="/seo-services-saudi-arabia" className="px-4 py-2 bg-primary text-primary-foreground rounded-full text-sm font-medium">SEO Services Saudi Arabia</Link>
               <Link to="/web-development-saudi-arabia" className="px-4 py-2 border border-border rounded-full text-sm font-medium">Web Development Saudi Arabia</Link>
+              <Link to="/ai-expert-saudi-arabia" className="px-4 py-2 border border-border rounded-full text-sm font-medium">AI Expert Saudi Arabia</Link>
             </div>
           </div>
 

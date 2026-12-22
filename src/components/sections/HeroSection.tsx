@@ -87,7 +87,7 @@ export function HeroSection() {
             </h1>
 
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed mb-8 max-w-lg mx-0 lg:mx-0 font-sans">
-              Web Developer, SEO and AI Expert in Saudi Arabia. I build fast websites,
+              Web Developer, SEO and AI Expert based in Makkah, Saudi Arabia. I build fast websites,
               grow Google and AI-answer visibility, and turn ideas into highly optimized digital experiences.
             </p>
 
@@ -163,9 +163,9 @@ export function HeroSection() {
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-black/5">
             {[
               { value: '7+', label: 'Years of experience' },
-              { value: '100+', label: 'Projects completed' },
+              { value: '10+', label: 'Projects delivered' },
               { value: '10+', label: 'Technologies mastered' },
-              { value: '50+', label: 'Satisfied Clients' },
+              { value: 'Makkah', label: 'Based in Saudi Arabia' },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}

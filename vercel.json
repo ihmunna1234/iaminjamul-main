@@ -78,6 +78,10 @@
     {
       "source": "/blogs",
       "destination": "/blogs.html"
+    },
+    {
+      "source": "/ai-expert-saudi-arabia",
+      "destination": "/ai-expert-saudi-arabia.html"
     }
   ],
   "redirects": [
@@ -89,6 +93,31 @@
     {
       "source": "/home",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/seo-services-saudi-arabia/",
+      "destination": "/seo-services-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/web-development-saudi-arabia/",
+      "destination": "/web-development-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/ai-expert-saudi-arabia/",
+      "destination": "/ai-expert-saudi-arabia",
+      "permanent": true
+    },
+    {
+      "source": "/blogs/",
+      "destination": "/blogs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/blog/:slug",
       "permanent": true
     }
   ]

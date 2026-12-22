@@ -21,7 +21,7 @@ const faqs = [
   {
     question: 'What are your rates?',
     answer:
-      'My rates vary depending on the project scope and complexity. For web development, I offer packages starting from $28 for static sites and $48 for WordPress development. For ongoing SEO, AI, or consulting work, I offer hourly and monthly retainer options.',
+      'My rates vary depending on the project scope and complexity. I quote each project by scope after a short review of your goals, pages, and timeline. For ongoing SEO, AI, or consulting work, I offer hourly and monthly retainer options.',
   },
   {
     question: 'How do you prefer to communicate?',
