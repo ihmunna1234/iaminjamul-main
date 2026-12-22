@@ -10,36 +10,36 @@ interface Photo {
 }
 
 const photos: Photo[] = [
-  { id: '1', url: '/gallery/1-0ATCqrfv.jpg', size: 'tall', alt: 'Injamul Hoque professional portrait' },
-  { id: '2', url: '/gallery/2-Bpg1KHjT.jpeg', size: 'small', alt: 'Outdoor photography session' },
-  { id: '3', url: '/gallery/3-B_6OFn_M.jpg', size: 'small', alt: 'Creative workspace setup' },
-  { id: '4', url: '/gallery/4-CWrJ3nQz.jpg', size: 'medium', alt: 'Team collaboration moment' },
-  { id: '5', url: '/gallery/5-w2riCHlQ.JPG', size: 'tall', alt: 'Injamul at a professional event' },
-  { id: '6', url: '/gallery/6-B__QxILO.jpg', size: 'large', alt: 'Scenic landscape photography' },
-  { id: '7', url: '/gallery/7-j-CioVMA.JPG', size: 'small', alt: 'Behind the scenes at work' },
-  { id: '8', url: '/gallery/8-wWJj3kHl.JPG', size: 'small', alt: 'Candid moment during project work' },
-  { id: '9', url: '/gallery/9-BoUC57mB.JPG', size: 'medium', alt: 'Professional networking event' },
-  { id: '10', url: '/gallery/10-C5SZoduo.jpeg', size: 'tall', alt: 'Injamul Hoque at conference' },
-  { id: '11', url: '/gallery/11-DwY-WwMD.jpg', size: 'small', alt: 'Urban photography capture' },
-  { id: '12', url: '/gallery/12-DE-B88Me.jpg', size: 'small', alt: 'Lifestyle and travel moment' },
-  { id: '13', url: '/gallery/13-BzDe6psW.JPG', size: 'tall', alt: 'Injamul presenting at event' },
-  { id: '14', url: '/gallery/14-DQ__tjpG.JPG', size: 'small', alt: 'Team building activity' },
-  { id: '15', url: '/gallery/15-BGiMwb7v.jpg', size: 'medium', alt: 'Creative portrait photography' },
-  { id: '16', url: '/gallery/16-CbH_W_Dp.jpg', size: 'large', alt: 'Nature and landscape view' },
-  { id: '17', url: '/gallery/17-B_micVdt.jpg', size: 'small', alt: 'Casual outdoor photo' },
-  { id: '18', url: '/gallery/18-BnGlOaRa.jpg', size: 'tall', alt: 'Injamul Hoque editorial portrait' },
-  { id: '19', url: '/gallery/19-CEMACwLZ.jpg', size: 'small', alt: 'City exploration photography' },
-  { id: '20', url: '/gallery/20-ChRvQ5tf.jpg', size: 'medium', alt: 'Professional headshot' },
-  { id: '21', url: '/gallery/21-DzqM7zLO.jpg', size: 'small', alt: 'Adventure and travel photo' },
-  { id: '22', url: '/gallery/22-DA4QcpuI.jpg', size: 'tall', alt: 'Injamul at cultural event' },
-  { id: '23', url: '/gallery/23-DcSS8Lyx.jpg', size: 'small', alt: 'Street photography moment' },
-  { id: '24', url: '/gallery/24--jmMlipw.jpg', size: 'small', alt: 'Friends and community gathering' },
-  { id: '25', url: '/gallery/25-DcyTlOwa.jpg', size: 'medium', alt: 'Scenic view during travel' },
-  { id: '26', url: '/gallery/26-B3kBGXrm.JPG', size: 'tall', alt: 'Injamul Hoque formal portrait' },
-  { id: '27', url: '/gallery/27-D3biaTj1.jpeg', size: 'small', alt: 'Casual lifestyle photo' },
-  { id: '28', url: '/gallery/28-hMt09TjC.jpeg', size: 'small', alt: 'Memorable group photo' },
-  { id: '29', url: '/gallery/29-CojuHBHR.jpg', size: 'medium', alt: 'Creative content photoshoot' },
-  { id: '30', url: '/gallery/30-aPQr6BIe.jpeg', size: 'medium', alt: 'Personal milestone celebration' },
+  { id: '1', url: '/gallery/1-0ATCqrfv.jpg', size: 'tall', alt: 'Injamul Hoque in a red patterned shirt, seated at a wooden table indoors' },
+  { id: '2', url: '/gallery/2-Bpg1KHjT.jpeg', size: 'small', alt: 'Two young men in blue sports shirts holding award crests in front of a Bengali poster wall' },
+  { id: '3', url: '/gallery/3-B_6OFn_M.jpg', size: 'small', alt: 'Injamul Hoque standing outdoors at night in front of a metal gate' },
+  { id: '4', url: '/gallery/4-CWrJ3nQz.jpg', size: 'medium', alt: 'Injamul Hoque in a dark blue hoodie, head bowed with hands clasped against a black background' },
+  { id: '5', url: '/gallery/5-w2riCHlQ.JPG', size: 'tall', alt: 'Injamul Hoque holding a baby, standing with a woman in a hijab outdoors' },
+  { id: '6', url: '/gallery/6-B__QxILO.jpg', size: 'large', alt: 'Young Injamul Hoque in a maroon t-shirt at night against a dark background' },
+  { id: '7', url: '/gallery/7-j-CioVMA.JPG', size: 'small', alt: 'Silhouette of Injamul Hoque lifting a baby against an orange sunset sky' },
+  { id: '8', url: '/gallery/8-wWJj3kHl.JPG', size: 'small', alt: 'Young Injamul Hoque in a blue Matrix t-shirt on a rooftop with city buildings behind' },
+  { id: '9', url: '/gallery/9-BoUC57mB.JPG', size: 'medium', alt: 'Silhouette of a couple forming a heart around the setting sun over the sea, the man holding a baby' },
+  { id: '10', url: '/gallery/10-C5SZoduo.jpeg', size: 'tall', alt: 'Young Injamul Hoque sitting on tiled steps in a blue t-shirt and sandals' },
+  { id: '11', url: '/gallery/11-DwY-WwMD.jpg', size: 'small', alt: 'Young Injamul Hoque speaking into a microphone beside a Yellow Touch of Shanta sign' },
+  { id: '12', url: '/gallery/12-DE-B88Me.jpg', size: 'small', alt: 'Young Injamul Hoque in a white shirt and loosened tie, sitting on a red and white ornate sofa' },
+  { id: '13', url: '/gallery/13-BzDe6psW.JPG', size: 'tall', alt: 'Five young men standing together outdoors at night' },
+  { id: '14', url: '/gallery/14-DQ__tjpG.JPG', size: 'small', alt: 'Group of young men sitting on the floor sharing a meal indoors' },
+  { id: '15', url: '/gallery/15-BGiMwb7v.jpg', size: 'medium', alt: 'Students in yellow panjabis posing with a man in a white panjabi outside a pink building' },
+  { id: '16', url: '/gallery/16-CbH_W_Dp.jpg', size: 'large', alt: 'Large group of students in yellow panjabis posing on steps outside a building' },
+  { id: '17', url: '/gallery/17-B_micVdt.jpg', size: 'small', alt: 'Group of young men posing outdoors in front of trees and a building' },
+  { id: '18', url: '/gallery/18-BnGlOaRa.jpg', size: 'tall', alt: 'Group of young men with backpacks posing in front of a green bus' },
+  { id: '19', url: '/gallery/19-CEMACwLZ.jpg', size: 'small', alt: 'Group selfie of young men outdoors among trees' },
+  { id: '20', url: '/gallery/20-ChRvQ5tf.jpg', size: 'medium', alt: 'Large student group posing in front of an orange building with a Bengali sign' },
+  { id: '21', url: '/gallery/21-DzqM7zLO.jpg', size: 'small', alt: 'Students in yellow panjabis sitting on steps outside a building' },
+  { id: '22', url: '/gallery/22-DA4QcpuI.jpg', size: 'tall', alt: 'Students in white FCC Batch 2016-17 t-shirts posing outdoors' },
+  { id: '23', url: '/gallery/23-DcSS8Lyx.jpg', size: 'small', alt: 'Scout group in blue uniforms and caps formed up around a flag on a dirt field' },
+  { id: '24', url: '/gallery/24--jmMlipw.jpg', size: 'small', alt: 'Scouts in blue uniforms standing in a schoolyard in front of an arched building' },
+  { id: '25', url: '/gallery/25-DcyTlOwa.jpg', size: 'medium', alt: 'Scouts in blue uniforms lined up in a schoolyard in front of an arched building' },
+  { id: '26', url: '/gallery/26-B3kBGXrm.JPG', size: 'tall', alt: 'Large group of young men posing outdoors on a brick courtyard' },
+  { id: '27', url: '/gallery/27-D3biaTj1.jpeg', size: 'small', alt: 'Injamul Hoque in a red shirt and sunglasses, sitting on grass among palm trees' },
+  { id: '28', url: '/gallery/28-hMt09TjC.jpeg', size: 'small', alt: 'Childhood portrait of Injamul Hoque in a white panjabi and cap against a painted waterfall backdrop' },
+  { id: '29', url: '/gallery/29-CojuHBHR.jpg', size: 'medium', alt: 'Top-down view of black formal shoes and trousers standing on dirt ground' },
+  { id: '30', url: '/gallery/30-aPQr6BIe.jpeg', size: 'medium', alt: 'Silhouette of a man with arms outstretched against an orange sunset' },
 ];
 
 const getSizeClasses = (size: Photo['size']) => {
@@ -237,6 +237,7 @@ export function PhotoGallerySection() {
                   <button
                     key={photo.id}
                     onClick={() => setActivePhotoIndex(i)}
+                    aria-label={`View photo ${i + 1}: ${photo.alt}`}
                     className={`relative w-12 h-12 rounded-lg overflow-hidden flex-shrink-0 border-2 transition-all duration-300 hover:scale-105 active:scale-95 ${
                       i === activePhotoIndex
                         ? 'border-[#FF5733] scale-110 opacity-100 shadow-md shadow-[#FF5733]/10'
