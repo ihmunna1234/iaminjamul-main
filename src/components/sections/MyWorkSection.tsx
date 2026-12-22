@@ -80,7 +80,7 @@ const projects: Project[] = [
     category: 'Website',
     image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop',
     tags: ['React', 'Firebase', 'Maps API', 'Image Gallery'],
-    liveUrl: '#',
+    liveUrl: undefined,
   },
 ];
 
@@ -223,29 +223,35 @@ export function MyWorkSection() {
                   </div>
                 </div>
 
-                {/* Action Links */}
+                {/* Action Links — only real http(s) URLs, never '#' placeholders */}
+                {((project.liveUrl?.startsWith('http') || project.githubUrl?.startsWith('http'))) && (
                 <div className="p-6 pt-0 mt-4">
                   <div className="flex gap-3 pt-4 border-t border-black/5">
-                    {project.liveUrl && (
-                      <button
+                    {project.liveUrl?.startsWith('http') && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
-                        onClick={() => window.open(project.liveUrl, '_blank')}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         View Live
-                      </button>
+                      </a>
                     )}
-                    {project.githubUrl && (
-                      <button
+                    {project.githubUrl?.startsWith('http') && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex-1 py-2 px-4 rounded-xl border border-black/5 hover:border-[#FF5733]/30 hover:bg-[#FF5733]/5 text-[#666666] hover:text-[#FF5733] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
-                        onClick={() => window.open(project.githubUrl, '_blank')}
                       >
                         <Github className="w-3.5 h-3.5" />
                         Code
-                      </button>
+                      </a>
                     )}
                   </div>
                 </div>
+                )}
               </article>
             </ScrollReveal>
           ))}

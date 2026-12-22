@@ -15,9 +15,21 @@ const FreelanceCTASection = lazy(() => import('@/components/sections/FreelanceCT
 const FAQSection = lazy(() => import('@/components/sections/FAQSection').then(m => ({ default: m.FAQSection })));
 const ContactSection = lazy(() => import('@/components/sections/ContactSection').then(m => ({ default: m.ContactSection })));
 import { Footer } from '@/components/Footer';
+import { setPageMeta } from '@/lib/seo';
 
 const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
+
+  // Restore homepage title/description/canonical when navigating back
+  // from a service or blog page (which overwrote them via setPageMeta).
+  useEffect(() => {
+    setPageMeta({
+      title: 'Injamul Hoque | Web Developer & SEO Services Saudi Arabia',
+      desc: 'Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, React and WordPress websites, and digital growth support.',
+      path: '/',
+      image: '/gallery/profile-photo-CKHWKAEt.jpg',
+    });
+  }, []);
 
   useEffect(() => {
     // Short branded splash only — keep LCP fast

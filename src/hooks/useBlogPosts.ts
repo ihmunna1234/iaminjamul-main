@@ -11,11 +11,14 @@ import { blogPosts as staticBlogPosts, type BlogPost } from '@/data/blogData';
 
 // ─── Supabase row → BlogPost mapper ─────────────────────────────────────────
 function mapRow(row: Record<string, unknown>): BlogPost {
+  const date = String(row.published_at).split('T')[0];
   return {
     id: String(row.id),
+    slug: typeof row.slug === 'string' && /^[a-z0-9-]+$/.test(row.slug) ? row.slug : undefined,
+    dateModified: String(row.updated_at || row.published_at).split('T')[0],
     title: String(row.title),
     excerpt: String(row.excerpt),
-    date: String(row.published_at).split('T')[0],
+    date,
     category: String(row.category),
     image: String(row.image),
     author: String(row.author),
@@ -52,22 +55,21 @@ async function fetchAllPosts(): Promise<BlogPost[]> {
 }
 
 // ─── Fetch single post by id ─────────────────────────────────────────────────
-async function fetchPostById(id: string): Promise<BlogPost | null> {
-  if (!isSupabaseConfigured || !supabase) {
-    return staticBlogPosts.find((p) => p.id === id) ?? null;
-  }
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+async function fetchPostById(id: string): Promise<BlogPost | null> {
+  // Accept the keyword slug (canonical) and the legacy UUID/numeric id.
+  const staticMatch = staticBlogPosts.find((p) => p.id === id || p.slug === id) ?? null;
+  if (!isSupabaseConfigured || !supabase) return staticMatch;
+
+  const column = UUID_RE.test(id) ? 'id' : 'slug';
   const { data, error } = await supabase
     .from('blog_posts')
     .select('*')
-    .eq('id', id)
+    .eq(column, id)
     .maybeSingle();
 
-  if (error || !data) {
-    // Try static fallback
-    return staticBlogPosts.find((p) => p.id === id) ?? null;
-  }
-
+  if (error || !data) return staticMatch;
   return mapRow(data as Record<string, unknown>);
 }
 

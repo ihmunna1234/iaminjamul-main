@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import { setPageMeta, injectSchema } from '@/lib/seo';
+import { setPageMeta, injectSchema, blogPath } from '@/lib/seo';
 import { Calendar, ArrowRight, Search, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +41,7 @@ export default function BlogList() {
       itemListElement: blogPosts.map((post, i) => ({
         '@type': 'ListItem',
         position: i + 1,
-        url: `https://www.iaminjamul.com/blog/${post.id}`,
+        url: `https://www.iaminjamul.com${blogPath(post)}`,
         name: post.title,
       })),
     });
@@ -158,7 +158,7 @@ export default function BlogList() {
                       <span>{formatDate(post.date)}</span>
                     </div>
                     <h2 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                      <Link to={`/blog/${post.id}`}>{post.title}</Link>
+                      <Link to={blogPath(post)}>{post.title}</Link>
                     </h2>
                     <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                       {post.excerpt}
@@ -166,7 +166,7 @@ export default function BlogList() {
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">{post.readTime}</span>
                       <Link
-                        to={`/blog/${post.id}`}
+                        to={blogPath(post)}
                         aria-label={`Read more: ${post.title}`}
                         className="px-2 py-2 min-h-[44px] inline-flex items-center text-primary hover:text-primary/80 group/btn"
                       >
