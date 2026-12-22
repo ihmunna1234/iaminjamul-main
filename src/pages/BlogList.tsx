@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
-import { setPageMeta, injectSchema, blogPath } from '@/lib/seo';
+import { setPageMeta, injectSchema, breadcrumbSchema, blogPath } from '@/lib/seo';
 import { Calendar, ArrowRight, Search, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -33,8 +33,13 @@ export default function BlogList() {
   }, []);
 
   useEffect(() => {
-    if (!blogPosts?.length) return;
-    return injectSchema('blog-itemlist-schema', {
+    const cleanups = [
+      injectSchema('breadcrumb-schema', breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blogs' },
+      ])),
+    ];
+    if (blogPosts?.length) cleanups.push(injectSchema('blog-itemlist-schema', {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
       name: 'Articles by Injamul Hoque',
@@ -44,7 +49,8 @@ export default function BlogList() {
         url: `https://www.iaminjamul.com${blogPath(post)}`,
         name: post.title,
       })),
-    });
+    }));
+    return () => cleanups.forEach((fn) => fn());
   }, [blogPosts]);
 
   // Get unique categories from live data
