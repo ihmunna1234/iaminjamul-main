@@ -25,7 +25,7 @@ afterEach(() => {
 describe("HeroSection — mobile left alignment", () => {
   it("text column is left-aligned at the base (mobile) breakpoint, not centred", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque And I'm a Web Developer/ });
     const column = heading.closest("div");
     expect(column).not.toBeNull();
     expect(column?.className).toContain("text-left");
@@ -34,14 +34,14 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("text column keeps its lg:text-left desktop class", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque And I'm a Web Developer/ });
     const column = heading.closest("div");
     expect(column?.className).toContain("lg:text-left");
   });
 
   it("profession line is left-aligned on mobile (justify-start, no justify-center)", () => {
     renderHero();
-    const line = screen.getByText("And I'm a").closest("p");
+    const line = screen.getByText("And I'm a").parentElement;
     expect(line).not.toBeNull();
     expect(line?.className).toContain("justify-start");
     expect(line?.className).not.toContain("justify-center");
@@ -81,7 +81,7 @@ describe("HeroSection — content unchanged", () => {
     renderHero();
     expect(screen.getByText("Hello, I'm")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Injamul Hoque Web Developer, SEO and AI Expert/ })
+      screen.getByRole("heading", { name: /Injamul Hoque And I'm a Web Developer/ })
     ).toBeInTheDocument();
     expect(screen.getByText("And I'm a")).toBeInTheDocument();
     expect(screen.getByText("Web Developer")).toBeInTheDocument();
