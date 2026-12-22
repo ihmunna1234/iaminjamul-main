@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { useBlogPost, useBlogPosts } from '@/hooks/useBlogPosts';
-import { setPageMeta, injectSchema, breadcrumbSchema } from '@/lib/seo';
+import { setPageMeta, injectSchema, breadcrumbSchema, blogPath, metaDescription } from '@/lib/seo';
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
@@ -21,29 +21,33 @@ export default function BlogPost() {
 
   useEffect(() => {
     if (!post || !id) return;
-    setPageMeta({ title: `${post.title} | Injamul Hoque`, desc: post.excerpt, path: `/blog/${id}`, image: post.image, type: 'article' });
+    const path = blogPath(post);
+    // Legacy UUID/id URL: move to the canonical slug URL without a reload.
+    if (path !== `/blog/${id}`) navigate(path, { replace: true });
+    setPageMeta({ title: `${post.title} | Injamul Hoque`, desc: post.excerpt, path, image: post.image, type: 'article', publishedTime: post.date, modifiedTime: post.dateModified || post.date });
     const cleanups = [
       injectSchema('blogposting-schema', {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         headline: post.title,
-        description: post.excerpt,
+        description: metaDescription(post.excerpt),
         image: post.image.startsWith('http') ? post.image : `https://www.iaminjamul.com${post.image}`,
         datePublished: post.date,
+        dateModified: post.dateModified || post.date,
         author: { '@id': 'https://www.iaminjamul.com/#person' },
         publisher: { '@id': 'https://www.iaminjamul.com/#organization' },
-        mainEntityOfPage: `https://www.iaminjamul.com/blog/${id}`,
+        mainEntityOfPage: `https://www.iaminjamul.com${blogPath(post)}`,
         articleSection: post.category,
         keywords: post.tags.join(', '),
       }),
       injectSchema('breadcrumb-schema', breadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Blog', path: '/blogs' },
-        { name: post.title, path: `/blog/${id}` },
+        { name: post.title, path: blogPath(post) },
       ])),
     ];
     return () => cleanups.forEach((fn) => fn());
-  }, [post, id]);
+  }, [post, id, navigate]);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {
@@ -209,7 +213,7 @@ export default function BlogPost() {
               <h2 className="text-2xl font-bold mb-8">Related Articles</h2>
               <div className="grid md:grid-cols-2 gap-6">
                 {relatedPosts.map((relatedPost) => (
-                  <Link key={relatedPost.id} to={`/blog/${relatedPost.id}`} className="group">
+                  <Link key={relatedPost.id} to={blogPath(relatedPost)} className="group">
                     <div className="card-hover bg-card rounded-xl overflow-hidden border border-border/50">
                       <div className="relative h-32 overflow-hidden">
                         <img

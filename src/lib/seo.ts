@@ -4,9 +4,23 @@ function setMeta(selector: string, attr: string, value: string) {
   document.querySelector(selector)?.setAttribute(attr, value);
 }
 
+/** Trim a meta description to ~155 chars on a word boundary. */
+export function metaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.-]+$/, '')}…`;
+}
+
+/** Canonical blog path: keyword slug when the post has one, else its id. */
+export function blogPath(post: { id: string; slug?: string }): string {
+  return `/blog/${post.slug || post.id}`;
+}
+
 /** Update title/description/canonical/OG/Twitter for SPA navigation. */
-export function setPageMeta(opts: { title: string; desc: string; path: string; image?: string; type?: string }) {
+export function setPageMeta(opts: { title: string; desc: string; path: string; image?: string; type?: string; publishedTime?: string; modifiedTime?: string }) {
   const url = `${SITE}${opts.path}`;
+  opts = { ...opts, desc: metaDescription(opts.desc) };
   document.title = opts.title;
   setMeta('meta[name="description"]', 'content', opts.desc);
   setMeta('link[rel="canonical"]', 'href', url);
@@ -15,7 +29,16 @@ export function setPageMeta(opts: { title: string; desc: string; path: string; i
   setMeta('meta[property="og:description"]', 'content', opts.desc);
   setMeta('meta[name="twitter:title"]', 'content', opts.title);
   setMeta('meta[name="twitter:description"]', 'content', opts.desc);
-  if (opts.type) setMeta('meta[property="og:type"]', 'content', opts.type);
+  setMeta('meta[property="og:type"]', 'content', opts.type ?? 'website');
+  setMeta('meta[property="og:image:alt"]', 'content', opts.title);
+  // Article timestamps only on article pages; clear stale ones otherwise.
+  for (const [prop, value] of [['article:published_time', opts.publishedTime], ['article:modified_time', opts.modifiedTime]] as const) {
+    let el = document.querySelector(`meta[property="${prop}"]`);
+    if (value) {
+      if (!el) { el = document.createElement('meta'); el.setAttribute('property', prop); document.head.appendChild(el); }
+      el.setAttribute('content', value);
+    } else el?.remove();
+  }
   if (opts.image) {
     const img = opts.image.startsWith('http') ? opts.image : `${SITE}${opts.image}`;
     setMeta('meta[property="og:image"]', 'content', img);
