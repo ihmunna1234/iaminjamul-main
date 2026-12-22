@@ -20,6 +20,16 @@ const Index = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    // Static preloader in index.html paints first; remove it once React's
+    // own Preloader has painted so there is no homepage flash or gap.
+    const raf = requestAnimationFrame(() => {
+      document.getElementById('initial-preloader')?.remove();
+      document.getElementById('initial-preloader-style')?.remove();
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  useEffect(() => {
     // Short branded splash only — keep LCP fast
     const timer = setTimeout(() => {
       setIsLoading(false);
