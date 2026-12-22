@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { useBlogPost, useBlogPosts } from '@/hooks/useBlogPosts';
+import { setPageMeta, injectSchema, breadcrumbSchema } from '@/lib/seo';
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
@@ -17,6 +18,32 @@ export default function BlogPost() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
+
+  useEffect(() => {
+    if (!post || !id) return;
+    setPageMeta({ title: `${post.title} | Injamul Hoque`, desc: post.excerpt, path: `/blog/${id}`, image: post.image, type: 'article' });
+    const cleanups = [
+      injectSchema('blogposting-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: post.excerpt,
+        image: post.image.startsWith('http') ? post.image : `https://www.iaminjamul.com${post.image}`,
+        datePublished: post.date,
+        author: { '@id': 'https://www.iaminjamul.com/#person' },
+        publisher: { '@id': 'https://www.iaminjamul.com/#organization' },
+        mainEntityOfPage: `https://www.iaminjamul.com/blog/${id}`,
+        articleSection: post.category,
+        keywords: post.tags.join(', '),
+      }),
+      injectSchema('breadcrumb-schema', breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blogs' },
+        { name: post.title, path: `/blog/${id}` },
+      ])),
+    ];
+    return () => cleanups.forEach((fn) => fn());
+  }, [post, id]);
 
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString('en-US', {

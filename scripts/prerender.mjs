@@ -1,38 +1,270 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+// Prerender crawlable shells for service pages, blog list, every blog
+// article, 404 — plus sitemap.xml (with lastmod) and llms.txt.
+// Blog data: Supabase REST at build time when VITE_SUPABASE_URL /
+// VITE_SUPABASE_ANON_KEY are present (Vercel env), else static blogData.ts.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+
+const SITE = 'https://www.iaminjamul.com';
 const home = readFileSync('dist/index.html', 'utf8');
-const swap = (html, {title, desc, url, body}) => html
-  .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-  .replace(/(<meta name="description" content=")[^"]*(")/, `$1${desc}$2`)
-  .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-  .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-  .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
-  .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${desc}$2`)
-  .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
-  .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${desc}$2`)
-  .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${body}</div>`);
-writeFileSync('dist/blogs.html', swap(home, {
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const abs = (p) => (p && p.startsWith('http') ? p : `${SITE}${p || '/gallery/profile-photo-CKHWKAEt.jpg'}`);
+
+// Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
+const stripFaq = (html) =>
+  html.replace(/<!-- FAQ Structured Data[^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+
+const swap = (html, { title, desc, url, body, image, type = 'website', schema = [] }) => {
+  let out = html
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta property="og:type" content=")[^"]*(")/, `$1${type}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(desc)}$2`)
+    .replace(/<div id="root">[\s\S]*?<\/main><\/div>/, `<div id="root">${body}</div>`);
+  if (image) {
+    out = out
+      .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs(image)}$2`)
+      .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${abs(image)}$2`)
+      .replace(/\s*<meta property="og:image:width"[^>]*>/, '')
+      .replace(/\s*<meta property="og:image:height"[^>]*>/, '');
+  }
+  if (schema.length) {
+    const blocks = schema
+      .map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`)
+      .join('\n    ');
+    out = out.replace('</head>', `    ${blocks}\n  </head>`);
+  }
+  return out;
+};
+
+const breadcrumb = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((it, i) => ({
+    '@type': 'ListItem', position: i + 1, name: it.name, item: `${SITE}${it.path}`,
+  })),
+});
+const faqSchema = (faqs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+});
+
+// ---------- blog data ----------
+async function fetchPosts() {
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_ANON_KEY;
+  if (url && key) {
+    try {
+      const res = await fetch(`${url}/rest/v1/blog_posts?select=*&order=published_at.desc`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` },
+      });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          console.log(`prerender: ${rows.length} posts from Supabase`);
+          return rows.map((r) => ({
+            id: String(r.id), title: String(r.title), excerpt: String(r.excerpt || ''),
+            date: String(r.published_at || '').split('T')[0], category: String(r.category || ''),
+            image: String(r.image || ''), tags: Array.isArray(r.tags) ? r.tags : [],
+            content: Array.isArray(r.content) ? r.content : [],
+          }));
+        }
+      }
+      console.warn('prerender: Supabase fetch not usable, using static blogData');
+    } catch (e) {
+      console.warn('prerender: Supabase fetch failed, using static blogData:', e.message);
+    }
+  }
+  // Static fallback: parse id/title/excerpt/date/category/image from blogData.ts
+  const src = readFileSync('src/data/blogData.ts', 'utf8');
+  const posts = [];
+  const re = /id:\s*'([^']+)',\s*\n?\s*title:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*excerpt:\s*'((?:[^'\\]|\\.)*)',\s*\n?\s*date:\s*'([^']+)'(?:,\s*category:\s*'([^']+)')?(?:,\s*image:\s*'([^']+)')?/g;
+  let m;
+  while ((m = re.exec(src))) {
+    posts.push({
+      id: m[1], title: m[2].replace(/\\'/g, "'"), excerpt: m[3].replace(/\\'/g, "'"),
+      date: m[4], category: m[5] || '', image: m[6] || '', tags: [], content: [],
+    });
+  }
+  // Fill category/image where formatting differed
+  for (const p of posts) {
+    if (!p.category) p.category = (src.match(new RegExp(`id: '${p.id}'[\\s\\S]*?category: '([^']+)'`)) || [])[1] || '';
+    if (!p.image) p.image = (src.match(new RegExp(`id: '${p.id}'[\\s\\S]*?image: '([^']+)'`)) || [])[1] || '';
+  }
+  console.log(`prerender: ${posts.length} posts from static blogData`);
+  return posts;
+}
+
+const posts = (await fetchPosts()).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
+const today = new Date().toISOString().split('T')[0];
+
+// ---------- service pages (content mirrors src/pages/ServicePage.tsx) ----------
+const CITIES = 'Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia';
+const services = [
+  {
+    file: 'dist/seo-services-saudi-arabia.html', path: '/seo-services-saudi-arabia', image: '/images/blog/seo.png',
+    title: 'SEO Services Saudi Arabia | Injamul Hoque',
+    desc: 'SEO services in Saudi Arabia by Injamul Hoque: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
+    h1: 'SEO Services Saudi Arabia', serviceType: 'Search Engine Optimization',
+    intro: 'I help businesses in Saudi Arabia get found on Google and in AI answers. My SEO services in Saudi Arabia combine technical fixes, keyword-led content, local SEO, and AI SEO/AEO — practical work, measured by visibility and enquiries, not vanity reports.',
+    points: [
+      ['Technical SEO', 'Site speed, indexing, canonicals, structured data, and crawl fixes so Google can read your site properly.'],
+      ['Local SEO Saudi Arabia', 'Google Business Profile, location pages, and local keywords so nearby customers find you first.'],
+      ['AI SEO / AEO', 'Answer-first content, schema, and llms.txt so AI tools can understand and cite your business.'],
+      ['Content & Keywords', 'Keyword research for Saudi Arabia search demand, then pages and articles built around what buyers actually search.'],
+    ],
+    sections: [
+      ['What SEO services do you offer in Saudi Arabia?', 'Technical SEO, local SEO, keyword-led content, and AI SEO/AEO. That covers crawl and indexing fixes, Google Business Profile and local keywords, service and location pages built around real Saudi search demand, and answer-first content with structured data so AI tools can cite your business.'],
+      ['Which areas do you serve?', `I work with businesses in ${CITIES}. Most work is done remotely, with communication on WhatsApp, email, and video calls.`],
+      ['How does the SEO process work?', 'First an audit of technical health, indexing, and current visibility. Then keyword and competitor research for your Saudi market. Then fixes in priority order: technical issues, page titles and headings, internal links, schema, and content. Finally, monitoring and reporting on visibility and enquiries so you can see what changed.'],
+      ['What is AI SEO / AEO and why does it matter?', 'AEO (Answer Engine Optimization) structures your website so AI systems understand who you are, what you offer, and where you offer it, then cite you in answers. Clear headings, direct answers, Person/Service schema, and an llms.txt file all help. Customers in Saudi Arabia increasingly ask AI tools for recommendations, not only Google.'],
+    ],
+    faqs: [
+      { q: 'How long does SEO take to show results in Saudi Arabia?', a: 'Technical fixes can improve indexing within weeks. Ranking and enquiry growth usually builds over a few months, depending on competition in your city and niche. I report visibility and enquiries so progress is visible, not promised overnight.' },
+      { q: 'Do you offer local SEO for Google Maps?', a: 'Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.' },
+      { q: 'Can you help my business appear in AI answers?', a: 'Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.' },
+      { q: 'How do we start?', a: 'Send a message through the contact section with your website and city. I will review your current visibility and reply with the priority fixes and next steps.' },
+    ],
+  },
+  {
+    file: 'dist/web-development-saudi-arabia.html', path: '/web-development-saudi-arabia', image: '/images/blog/marketing.png',
+    title: 'Web Development Saudi Arabia | Injamul Hoque',
+    desc: 'Web development in Saudi Arabia by Injamul Hoque: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
+    h1: 'Web Development Saudi Arabia', serviceType: 'Web Development',
+    intro: 'I am a web developer in Saudi Arabia building fast, responsive websites for businesses that need enquiries, bookings, and sales. Every site is SEO-ready from day one — clean structure, fast loading, and content Google and AI tools can understand.',
+    points: [
+      ['React Websites', 'Modern React and TypeScript websites and web apps with clean, maintainable code.'],
+      ['WordPress Development', 'WordPress sites that are easy to update, with SEO structure, speed, and security basics covered.'],
+      ['SEO-Ready Build', 'Titles, headings, schema, sitemap, and performance built in — not added as an afterthought.'],
+      ['Support & Growth', 'Ongoing updates, SEO monitoring, and content support after launch.'],
+    ],
+    sections: [
+      ['What web development services do you offer in Saudi Arabia?', 'React and TypeScript websites and web apps, WordPress business sites, landing pages, and SEO-ready rebuilds. Every build includes fast loading, mobile-first responsive design, clear headings, schema, sitemap, and contact paths that turn visitors into enquiries.'],
+      ['WordPress or React — which should my business choose?', 'WordPress fits business sites, blogs, and shops that non-technical staff need to update easily. React fits custom web apps, dashboards, booking systems, and sites where speed and unique design matter most. I will recommend based on your goals, not on habit.'],
+      ['Which areas do you serve?', `I build websites for businesses in ${CITIES}. Projects run remotely with WhatsApp, email, and video calls for kickoff and reviews.`],
+      ['How does a website project work?', 'First we agree scope, pages, and content. Then design and build with SEO structure from day one. Then review, revisions, and launch with titles, schema, sitemap, and analytics basics in place. After launch, support packages cover updates, SEO monitoring, and content changes.'],
+    ],
+    faqs: [
+      { q: 'How long does a business website take?', a: 'A simple landing page typically takes 3-5 days. A full business website usually takes 2-4 weeks, depending on pages, content readiness, and revisions. I give a clear timeline estimate before starting.' },
+      { q: 'Will my website be SEO-ready?', a: 'Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.' },
+      { q: 'Can I update the website myself?', a: 'With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.' },
+      { q: 'How do we start?', a: 'Send a message through the contact section with your business type and city. I will reply with scope options and next steps.' },
+    ],
+  },
+];
+
+for (const s of services) {
+  const body = `<main><h1>${esc(s.h1)}</h1><p>${esc(s.intro)}</p>` +
+    s.points.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('') +
+    s.sections.map(([h, p]) => `<h2>${esc(h)}</h2><p>${esc(p)}</p>`).join('') +
+    `<h2>Frequently Asked Questions</h2>` +
+    s.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('') +
+    `<p><a href="/#contact">Start a project</a></p></main>`;
+  writeFileSync(s.file, swap(stripFaq(home), {
+    title: s.title, desc: s.desc, url: `${SITE}${s.path}`, body, image: s.image,
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.serviceType,
+        description: s.desc, url: `${SITE}${s.path}`,
+        provider: { '@id': `${SITE}/#person` }, areaServed: { '@type': 'Country', name: 'Saudi Arabia' } },
+      breadcrumb([{ name: 'Home', path: '/' }, { name: s.h1, path: s.path }]),
+      faqSchema(s.faqs),
+    ],
+  }));
+}
+
+// ---------- blog list ----------
+const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p><ul>` +
+  posts.map((p) => `<li><a href="/blog/${esc(p.id)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
+  `</ul></main>`;
+writeFileSync('dist/blogs.html', swap(stripFaq(home), {
   title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
   desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
-  url: 'https://www.iaminjamul.com/blogs',
-  body: '<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p></main>',
+  url: `${SITE}/blogs`, body: listBody, image: '/images/blog/seo.png',
+  schema: [
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Articles by Injamul Hoque',
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/blog/${p.id}`, name: p.title })) },
+    breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }]),
+  ],
 }));
-writeFileSync('dist/404.html', swap(home, {
+
+// ---------- article pages ----------
+const contentHtml = (content) => (content || []).map((c) => {
+  if (c.type === 'heading') return `<h2>${esc(c.text)}</h2>`;
+  if (c.type === 'list') return `<ul>${(c.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+  if (c.type === 'quote') return `<blockquote>${esc(c.text)}</blockquote>`;
+  return `<p>${esc(c.text)}</p>`;
+}).join('');
+
+for (const p of posts) {
+  const body = `<main><article><h1>${esc(p.title)}</h1>` +
+    (p.date ? `<p>Published ${esc(p.date)} by Injamul Hoque${p.category ? ` · ${esc(p.category)}` : ''}</p>` : '') +
+    `<p>${esc(p.excerpt)}</p>${contentHtml(p.content)}` +
+    `<p><a href="/blogs">All articles</a> · <a href="/">Home</a></p></article></main>`;
+  const html = swap(stripFaq(home), {
+    title: `${p.title} | Injamul Hoque`, desc: p.excerpt || p.title,
+    url: `${SITE}/blog/${p.id}`, body, image: p.image || '/images/blog/seo.png', type: 'article',
+    schema: [
+      { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title,
+        description: p.excerpt, image: abs(p.image || '/images/blog/seo.png'),
+        datePublished: p.date || undefined,
+        author: { '@id': `${SITE}/#person` }, publisher: { '@id': `${SITE}/#organization` },
+        mainEntityOfPage: `${SITE}/blog/${p.id}`, articleSection: p.category || undefined,
+        keywords: (p.tags || []).join(', ') || undefined },
+      breadcrumb([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blogs' }, { name: p.title, path: `/blog/${p.id}` }]),
+    ],
+  });
+  mkdirSync(`dist/blog/${p.id}`, { recursive: true });
+  writeFileSync(`dist/blog/${p.id}/index.html`, html);
+}
+
+// ---------- 404 ----------
+writeFileSync('dist/404.html', swap(stripFaq(home), {
   title: 'Page Not Found | Injamul Hoque',
   desc: 'The page you requested could not be found on iaminjamul.com. Return to the homepage or read the latest articles on the blog.',
-  url: 'https://www.iaminjamul.com/404',
+  url: `${SITE}/404`,
   body: '<main><h1>Page Not Found</h1><p>The page you requested does not exist.</p><p><a href="/">Go to homepage</a></p></main>',
 }));
 
-writeFileSync('dist/seo-services-saudi-arabia.html', swap(home, {
-  title: 'SEO Services Saudi Arabia | Injamul Hoque',
-  desc: 'SEO services in Saudi Arabia by Injamul Hoque: technical SEO, local SEO, AI SEO and AEO to grow Google visibility and enquiries.',
-  url: 'https://www.iaminjamul.com/seo-services-saudi-arabia',
-  body: '<main><h1>SEO Services Saudi Arabia</h1><p>I help businesses in Saudi Arabia get found on Google and in AI answers with technical SEO, local SEO, keyword-led content, and AI SEO/AEO.</p><h2>Technical SEO</h2><p>Speed, indexing, canonicals, and structured data.</p><h2>Local SEO Saudi Arabia</h2><p>Google Business Profile and local keywords.</p><h2>AI SEO / AEO</h2><p>Answer-first content, schema, and llms.txt.</p></main>',
-}));
-writeFileSync('dist/web-development-saudi-arabia.html', swap(home, {
-  title: 'Web Development Saudi Arabia | Injamul Hoque',
-  desc: 'Web development in Saudi Arabia by Injamul Hoque: fast React and WordPress websites for businesses, built SEO-ready for enquiries and sales.',
-  url: 'https://www.iaminjamul.com/web-development-saudi-arabia',
-  body: '<main><h1>Web Development Saudi Arabia</h1><p>I am a web developer in Saudi Arabia building fast, responsive React and WordPress websites, SEO-ready from day one.</p><h2>React Websites</h2><p>Modern React and TypeScript websites and web apps.</p><h2>WordPress Development</h2><p>Easy-to-update WordPress sites with SEO structure and speed.</p></main>',
-}));
-console.log('prerendered blogs.html + 404.html + service pages');
+// ---------- sitemap.xml ----------
+const urls = [
+  { loc: `${SITE}/`, lastmod: today, freq: 'daily', pri: '1.0' },
+  { loc: `${SITE}/seo-services-saudi-arabia`, lastmod: today, freq: 'monthly', pri: '0.9' },
+  { loc: `${SITE}/web-development-saudi-arabia`, lastmod: today, freq: 'monthly', pri: '0.9' },
+  { loc: `${SITE}/blogs`, lastmod: posts[0]?.date || today, freq: 'weekly', pri: '0.8' },
+  ...posts.map((p) => ({ loc: `${SITE}/blog/${p.id}`, lastmod: p.date || today, freq: 'monthly', pri: '0.7' })),
+];
+writeFileSync('dist/sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map((u) => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.pri}</priority></url>`).join('\n') +
+  `\n</urlset>\n`);
+
+// ---------- llms.txt ----------
+writeFileSync('dist/llms.txt', `# Injamul Hoque
+
+> Injamul Hoque is a web developer in Saudi Arabia offering SEO services in Saudi Arabia, AI SEO/AEO, local SEO, React and WordPress web development.
+
+## Pages
+- [Home](${SITE}/): Web Developer & SEO Services Saudi Arabia — portfolio, experience, projects, and FAQ.
+- [SEO Services Saudi Arabia](${SITE}/seo-services-saudi-arabia): Technical SEO, local SEO, AI SEO and AEO services in Saudi Arabia.
+- [Web Development Saudi Arabia](${SITE}/web-development-saudi-arabia): React and WordPress web development in Saudi Arabia.
+- [Blog](${SITE}/blogs): Articles about AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development.
+
+## Articles
+${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.id})${p.date ? ` (${p.date})` : ''}: ${p.excerpt}`).join('\n')}
+
+## Keywords
+Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
+
+## Profiles
+- [GitHub](https://github.com/ihmunna1234)
+- [LinkedIn](https://www.linkedin.com/in/injamul-hoque-164988224)
+`);
+
+console.log(`prerendered service pages + blogs + ${posts.length} articles + 404 + sitemap (${urls.length} urls) + llms.txt`);

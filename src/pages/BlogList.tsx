@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { setPageMeta, injectSchema } from '@/lib/seo';
 import { Calendar, ArrowRight, Search, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -8,7 +10,6 @@ import { Footer } from '@/components/Footer';
 import { useBlogPosts } from '@/hooks/useBlogPosts';
 
 export default function BlogList() {
-  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -22,9 +23,29 @@ export default function BlogList() {
     });
   };
 
-  const handleBlogClick = (id: string) => {
-    navigate(`/blog/${id}`);
-  };
+  useEffect(() => {
+    setPageMeta({
+      title: 'Blog | Injamul Hoque — SEO, Marketing & Technology Articles',
+      desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
+      path: '/blogs',
+      image: '/images/blog/seo.png',
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!blogPosts?.length) return;
+    return injectSchema('blog-itemlist-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Articles by Injamul Hoque',
+      itemListElement: blogPosts.map((post, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://www.iaminjamul.com/blog/${post.id}`,
+        name: post.title,
+      })),
+    });
+  }, [blogPosts]);
 
   // Get unique categories from live data
   const categories = blogPosts
@@ -115,9 +136,8 @@ export default function BlogList() {
               {filteredBlogs.map((post, index) => (
                 <article
                   key={post.id}
-                  className="card-hover bg-card rounded-2xl overflow-hidden border border-border/50 group animate-fade-in cursor-pointer"
+                  className="card-hover bg-card rounded-2xl overflow-hidden border border-border/50 group animate-fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
-                  onClick={() => handleBlogClick(post.id)}
                 >
                   {/* Image */}
                   <div className="relative h-48 aspect-[16/9] overflow-hidden bg-muted">
@@ -138,24 +158,21 @@ export default function BlogList() {
                       <span>{formatDate(post.date)}</span>
                     </div>
                     <h2 className="text-xl font-semibold mb-3 line-clamp-2 group-hover:text-primary transition-colors">
-                      {post.title}
+                      <Link to={`/blog/${post.id}`}>{post.title}</Link>
                     </h2>
                     <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
                       {post.excerpt}
                     </p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-muted-foreground">{post.readTime}</span>
-                      <Button
-                        variant="ghost"
-                        className="px-2 py-2 min-h-[44px] h-auto text-primary hover:text-primary/80 group/btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleBlogClick(post.id);
-                        }}
+                      <Link
+                        to={`/blog/${post.id}`}
+                        aria-label={`Read more: ${post.title}`}
+                        className="px-2 py-2 min-h-[44px] inline-flex items-center text-primary hover:text-primary/80 group/btn"
                       >
                         Read More{' '}
                         <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover/btn:translate-x-1" />
-                      </Button>
+                      </Link>
                     </div>
                   </div>
                 </article>

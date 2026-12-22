@@ -112,16 +112,16 @@ export function Footer(): ReactElement {
         <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10 md:gap-8">
           {/* Brand block */}
           <div className="text-center md:text-left">
-            <button
-              type="button"
+            <a
+              href="/"
               aria-label="Injamul.Hoque — back to home"
-              onClick={handleHomeClick}
-              className={`cursor-pointer text-center md:text-left ${FOCUS_RING} rounded`}
+              onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
+              className={`cursor-pointer text-center md:text-left inline-block ${FOCUS_RING} rounded`}
             >
               <span className="font-sans text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
                 Injamul.Hoque
               </span>
-            </button>
+            </a>
             <p className="text-white/60 text-sm md:text-base mt-4 max-w-md mx-auto md:mx-0">
               Digital Specialist, SEO Expert &amp; Developer
             </p>
@@ -134,13 +134,13 @@ export function Footer(): ReactElement {
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 md:flex md:flex-col">
               <li>
-                <button
-                  type="button"
-                  onClick={handleHomeClick}
+                <a
+                  href="/"
+                  onClick={(e) => { e.preventDefault(); handleHomeClick(); }}
                   className={`${QUICK_LINK} ${FOCUS_RING} rounded cursor-pointer`}
                 >
                   Home
-                </button>
+                </a>
               </li>
               <li>
                 <a

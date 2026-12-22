@@ -1,9 +1,8 @@
 import { Calendar, ArrowRight, Loader2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useBlogPosts } from '@/hooks/useBlogPosts';
 
 export function BlogSection() {
-  const navigate = useNavigate();
   const { data: blogPosts, isLoading, isError } = useBlogPosts();
 
   const formatDate = (dateString: string) => {
@@ -12,10 +11,6 @@ export function BlogSection() {
       month: 'long',
       day: 'numeric',
     });
-  };
-
-  const handleBlogClick = (id: string) => {
-    navigate(`/blog/${id}`);
   };
 
   const displayedPosts = blogPosts?.slice(0, 3) ?? [];
@@ -58,9 +53,8 @@ export function BlogSection() {
             {displayedPosts.map((post, index) => (
               <article
                 key={post.id}
-                className="group bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-md cursor-pointer animate-fade-in"
+                className="group bg-[#F9F9F7] border border-black/5 hover:border-[#FF5733]/30 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:shadow-md animate-fade-in"
                 style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => handleBlogClick(post.id)}
               >
                 <div>
                   {/* Image */}
@@ -93,16 +87,14 @@ export function BlogSection() {
                 </div>
 
                 <div className="p-6 pt-0">
-                  <button
-                    className="p-0 bg-transparent border-none text-[#FF5733] hover:text-[#e04e2b] font-bold uppercase tracking-wider text-xs flex items-center gap-1.5 group/btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleBlogClick(post.id);
-                    }}
+                  <Link
+                    to={`/blog/${post.id}`}
+                    aria-label={`Read more: ${post.title}`}
+                    className="text-[#FF5733] hover:text-[#e04e2b] font-bold uppercase tracking-wider text-xs inline-flex items-center gap-1.5 group/btn"
                   >
-                    Read More 
+                    Read More
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -111,13 +103,13 @@ export function BlogSection() {
 
         {/* View All Button */}
         <div className="text-center mt-16">
-          <button
-            onClick={() => navigate('/blogs')}
-            className="rounded-xl bg-[#121212] hover:bg-[#FF5733] text-white font-bold uppercase tracking-wider px-6 py-4 border-none flex items-center justify-center gap-1.5 transition-all text-xs shadow-sm mx-auto"
+          <Link
+            to="/blogs"
+            className="rounded-xl bg-[#121212] hover:bg-[#FF5733] text-white font-bold uppercase tracking-wider px-6 py-4 inline-flex items-center justify-center gap-1.5 transition-all text-xs shadow-sm mx-auto"
           >
             See All Blogs
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

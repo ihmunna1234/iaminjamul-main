@@ -25,7 +25,7 @@ afterEach(() => {
 describe("HeroSection — mobile left alignment", () => {
   it("text column is left-aligned at the base (mobile) breakpoint, not centred", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: "Injamul Hoque" });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ });
     const column = heading.closest("div");
     expect(column).not.toBeNull();
     expect(column?.className).toContain("text-left");
@@ -34,7 +34,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("text column keeps its lg:text-left desktop class", () => {
     renderHero();
-    const heading = screen.getByRole("heading", { name: "Injamul Hoque" });
+    const heading = screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ });
     const column = heading.closest("div");
     expect(column?.className).toContain("lg:text-left");
   });
@@ -50,7 +50,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("intro paragraph is not centred with mx-auto on mobile", () => {
     renderHero();
-    const para = screen.getByText(/A versatile professional specializing/);
+    const para = screen.getByText(/Web developer in Saudi Arabia offering SEO services/);
     expect(para.className).not.toContain("mx-auto");
     expect(para.className).toContain("lg:mx-0");
   });
@@ -67,7 +67,7 @@ describe("HeroSection — mobile left alignment", () => {
 
   it("CTA row starts from the left on mobile (justify-start, no justify-center)", () => {
     renderHero();
-    const cta = screen.getByRole("button", { name: "Contact Me" });
+    const cta = screen.getByRole("link", { name: "Contact Me" });
     const row = cta.closest("div");
     expect(row).not.toBeNull();
     expect(row?.className).toContain("justify-start");
@@ -81,12 +81,12 @@ describe("HeroSection — content unchanged", () => {
     renderHero();
     expect(screen.getByText("Hello, I'm")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Injamul Hoque" })
+      screen.getByRole("heading", { name: /Injamul Hoque Web Developer & SEO Services Saudi Arabia/ })
     ).toBeInTheDocument();
     expect(screen.getByText("And I'm a")).toBeInTheDocument();
     expect(screen.getByText("Web Developer")).toBeInTheDocument();
     expect(
-      screen.getByText(/A versatile professional specializing/)
+      screen.getByText(/Web developer in Saudi Arabia offering SEO services/)
     ).toBeInTheDocument();
   });
 
@@ -112,7 +112,7 @@ describe("HeroSection — content unchanged", () => {
   it("keeps the Contact Me button and the four stats", () => {
     renderHero();
     expect(
-      screen.getByRole("button", { name: "Contact Me" })
+      screen.getByRole("link", { name: "Contact Me" })
     ).toBeInTheDocument();
     for (const value of ["7+", "100+", "10+", "50+"]) {
       expect(screen.getByText(value)).toBeInTheDocument();

@@ -212,7 +212,7 @@ export function PhotoGallerySection() {
               >
                 <img
                   src={photos[activePhotoIndex].url}
-                  alt={`Exhibition view ${activePhotoIndex + 1}`}
+                  alt={photos[activePhotoIndex].alt}
                   className="max-w-[80vw] max-h-[52vh] sm:max-h-[58vh] object-contain rounded-2xl"
                 />
               </motion.div>

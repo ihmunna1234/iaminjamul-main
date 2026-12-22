@@ -24,7 +24,7 @@ describe("blog fallback (Supabase not configured in tests)", () => {
     const { result } = renderHook(() => useBlogPost("1"), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(result.current.data?.id).toBe("1");
-    expect(result.current.data?.title).toBe(staticBlogPosts[0].title);
+    expect(result.current.data?.title).toBe(staticBlogPosts.find((p) => p.id === "1")?.title);
   });
 
   it("useBlogPost with an unknown id returns null", async () => {

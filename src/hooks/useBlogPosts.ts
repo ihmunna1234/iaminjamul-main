@@ -47,7 +47,8 @@ async function fetchAllPosts(): Promise<BlogPost[]> {
     return staticBlogPosts;
   }
 
-  return data.map(mapRow);
+  // Hide placeholder rows that were never finished (DB row itself is untouched)
+  return data.map(mapRow).filter((p) => p.title.trim() !== 'Your New Blog Title Here');
 }
 
 // ─── Fetch single post by id ─────────────────────────────────────────────────
