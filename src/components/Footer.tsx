@@ -170,6 +170,16 @@ export function Footer(): ReactElement {
                   Contact
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://mariyam.iaminjamul.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${QUICK_LINK} ${FOCUS_RING} rounded`}
+                >
+                  Mariyam's AI Agency
+                </a>
+              </li>
             </ul>
           </nav>
 
