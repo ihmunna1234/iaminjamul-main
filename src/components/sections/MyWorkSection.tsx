@@ -20,6 +20,14 @@ interface Project {
 
 const projects: Project[] = [
   {
+    id: 'mariyams-ai-agency',
+    title: "Mariyam's AI Agency — AI sales agent for Bangladesh sellers",
+    description: 'AI sales agent that replies to customers and takes orders on Facebook, Instagram, TikTok and WhatsApp for sellers in Bangladesh.',
+    category: 'Web App',
+    tags: ['Next.js', 'AI Agent', 'SEO'],
+    liveUrl: 'https://mariyam.iaminjamul.com/',
+  },
+  {
     id: '1',
     title: 'E-Commerce Platform',
     description: 'A full-featured e-commerce website with payment integration, product management, and user authentication.',
@@ -176,7 +184,13 @@ export function MyWorkSection() {
                   {/* Project Details */}
                   <div className="p-6">
                     <h3 className="text-lg font-bold mb-3 text-[#121212] group-hover:text-[#C93A1E] transition-colors">
-                      {project.title}
+                      {project.liveUrl?.startsWith('http') ? (
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          {project.title}
+                        </a>
+                      ) : (
+                        project.title
+                      )}
                     </h3>
                     <p className="text-[#666666] text-xs md:text-sm mb-4 leading-relaxed line-clamp-3">
                       {project.description}
