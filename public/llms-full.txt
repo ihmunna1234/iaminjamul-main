@@ -1,0 +1,214 @@
+# Injamul Hoque — Web Developer, SEO and AI Expert
+
+> Injamul Hoque is a Web Developer, SEO and AI Expert in Saudi Arabia offering web development, SEO services, AI SEO/AEO, AI automation, local SEO, and React and WordPress websites. This file contains the full service, process, pricing-approach and FAQ text from iaminjamul.com for AI tools. Short index: https://www.iaminjamul.com/llms.txt
+
+## Contact
+- Website: https://www.iaminjamul.com/
+- Contact page: https://www.iaminjamul.com/contact
+- Email: ihmunna1234@gmail.com
+- Phone / WhatsApp: +966 582 822 130
+- Location: Saudi Arabia (serving clients nationwide)
+- Profiles: GitHub https://github.com/ihmunna1234 · LinkedIn https://www.linkedin.com/in/injamul-hoque-164988224 · Facebook https://www.facebook.com/profile.php?id=100068977550578 · Instagram https://www.instagram.com/ihmunna212/ · X https://x.com/ihmunna212
+
+## SEO Services Saudi Arabia
+URL: https://www.iaminjamul.com/seo-services-saudi-arabia
+
+I help businesses in Saudi Arabia get found on Google and in AI answers. My SEO services in Saudi Arabia combine technical fixes, keyword-led content, local SEO, and AI SEO/AEO — practical work, measured by visibility and enquiries, not vanity reports.
+
+### What SEO services do you offer in Saudi Arabia?
+Technical SEO, local SEO, keyword-led content, and AI SEO/AEO. That covers crawl and indexing fixes, Google Business Profile and local keywords, service and location pages built around real Saudi search demand, and answer-first content with structured data so AI tools can cite your business.
+
+### Which areas do you serve?
+I work with businesses in Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia. Most work is done remotely, with communication on WhatsApp, email, and video calls.
+
+### How does the SEO process work?
+First an audit of technical health, indexing, and current visibility. Then keyword and competitor research for your Saudi market. Then fixes in priority order: technical issues, page titles and headings, internal links, schema, and content. Finally, monitoring and reporting on visibility and enquiries so you can see what changed.
+
+### What is AI SEO / AEO and why does it matter?
+AEO (Answer Engine Optimization) structures your website so AI systems understand who you are, what you offer, and where you offer it, then cite you in answers. Clear headings, direct answers, Person/Service schema, and an llms.txt file all help. Customers in Saudi Arabia increasingly ask AI tools for recommendations, not only Google.
+
+### What is included
+- Technical SEO audit: indexing, canonicals, redirects, sitemap, robots, speed and structured data
+- Keyword map for your Saudi market: service, city and buyer-intent searches matched to pages
+- On-page fixes: titles, headings, internal links, image alt text and content structure
+- Local SEO setup: Google Business Profile guidance, local keywords and location-page structure
+- AI SEO/AEO basics: answer-first sections, Person/Service/FAQ schema and llms.txt
+- Plain-language report: what was fixed, what changed, and the next priority steps
+
+### Process
+- 1. Audit: I check indexing, technical health, current visibility and your Google Business Profile, then list issues in priority order.
+- 2. Keyword and competitor research: I map what buyers in Saudi Arabia actually search for in your niche and city, and what competing pages already cover.
+- 3. Fixes in priority order: Technical issues first, then page titles and headings, internal links, schema and content improvements.
+- 4. Local and AI visibility: Local signals and answer-first content are aligned so Google, Maps and AI tools describe your business consistently.
+- 5. Monitor and report: Visibility and enquiries are tracked so you can see what changed. No ranking is guaranteed; the report shows evidence, not promises.
+
+### Who this is for
+This is for Saudi businesses that have a website but few enquiries from Google, businesses opening in a new city, and owners who want local and AI-answer visibility without guessing. If your site has indexing errors, thin service pages, or no local presence, start with the audit.
+
+### Pricing
+SEO is quoted by scope, not by a fixed package price. After the audit I give a written scope: what will be fixed, what content is included, and what is not included, so you approve the work before it starts.
+- Number of pages and locations
+- Technical condition of the current website
+- Amount of new or rewritten content needed
+- Local SEO and Google Business Profile work
+- Ongoing monitoring versus one-time fixes
+
+### FAQ
+Q: How long does SEO take to show results in Saudi Arabia?
+A: Technical fixes can improve indexing within weeks. Ranking and enquiry growth usually builds over a few months, depending on competition in your city and niche. I report visibility and enquiries so progress is visible, not promised overnight.
+
+Q: Do you offer local SEO for Google Maps?
+A: Yes. Local SEO includes Google Business Profile setup and optimisation, local keywords, reviews guidance, and location pages so nearby customers in Saudi Arabia find you first.
+
+Q: Can you help my business appear in AI answers?
+A: Yes, that is AI SEO/AEO: answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.
+
+Q: How do we start?
+A: Send a message through the contact page with your website and city. I will review your current visibility and reply with the priority fixes and next steps.
+
+Q: Do you guarantee first place on Google?
+A: No. Nobody honest can guarantee a ranking, because Google controls the results. I guarantee the agreed work, clear reporting, and fixes based on evidence.
+
+Q: Do you work with Arabic websites?
+A: I can structure SEO for Arabic and English pages, including headings, schema and local keywords. Tell me your target cities and languages in the contact form and I will scope it honestly.
+
+Q: What do you need from me to start?
+A: Your website address, business type, target cities in Saudi Arabia, and access details only if a fix requires them. I explain every access request before you share anything.
+
+## Web Development Saudi Arabia
+URL: https://www.iaminjamul.com/web-development-saudi-arabia
+
+I am a web developer in Saudi Arabia building fast, responsive websites for businesses that need enquiries, bookings, and sales. Every site is SEO-ready from day one — clean structure, fast loading, and content Google and AI tools can understand.
+
+### What web development services do you offer in Saudi Arabia?
+React and TypeScript websites and web apps, WordPress business sites, landing pages, and SEO-ready rebuilds. Every build includes fast loading, mobile-first responsive design, clear headings, schema, sitemap, and contact paths that turn visitors into enquiries.
+
+### WordPress or React — which should my business choose?
+WordPress fits business sites, blogs, and shops that non-technical staff need to update easily. React fits custom web apps, dashboards, booking systems, and sites where speed and unique design matter most. I will recommend based on your goals, not on habit.
+
+### Which areas do you serve?
+I build websites for businesses in Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia. Projects run remotely with WhatsApp, email, and video calls for kickoff and reviews.
+
+### How does a website project work?
+First we agree scope, pages, and content. Then design and build with SEO structure from day one. Then review, revisions, and launch with titles, schema, sitemap, and analytics basics in place. After launch, support packages cover updates, SEO monitoring, and content changes.
+
+### What is included
+- Responsive website design that works on phones, tablets and desktop
+- React/TypeScript or WordPress build, chosen for how your team will update the site
+- SEO-ready structure: titles, headings, schema, sitemap, internal links and fast loading
+- Contact paths: form, WhatsApp and call buttons placed where visitors actually look
+- Service pages written around Saudi search demand, not generic filler
+- Launch checklist: metadata, redirects, analytics basics and a handover explanation
+
+### Process
+- 1. Scope: We agree pages, content, features and what is not included, in writing, before building.
+- 2. Content and structure: Headings and page structure are planned around your services and Saudi searches first, so design supports SEO.
+- 3. Design and build: The site is built mobile-first with fast loading, clear contact paths and schema from day one.
+- 4. Review and revisions: You review the real site, request changes within the agreed scope, and approve before launch.
+- 5. Launch and support: Launch includes titles, sitemap, redirects and analytics basics. Support after launch is scoped separately and honestly.
+
+### Who this is for
+This is for Saudi businesses that need a first website, a rebuild of a slow or outdated site, or landing pages for a specific service or city. If visitors cannot find your services, prices process, or contact button quickly on a phone, a rebuild is usually worth scoping.
+
+### Pricing
+Websites are quoted by scope, not by a fixed price. You receive a written scope with pages, features and revisions included, so there are no surprise additions later.
+- Number of pages and landing pages
+- React custom build versus WordPress
+- Content writing and image preparation
+- Booking, shop, payment or dashboard features
+- Revisions and post-launch support
+
+### FAQ
+Q: How long does a business website take?
+A: A simple landing page typically takes 3-5 days. A full business website usually takes 2-4 weeks, depending on pages, content readiness, and revisions. I give a clear timeline estimate before starting.
+
+Q: Will my website be SEO-ready?
+A: Yes. Titles, headings, schema, sitemap, internal links, and performance are built in from day one, including keyword-led pages for Saudi Arabia searches.
+
+Q: Can I update the website myself?
+A: With WordPress, yes — it is set up for easy updates. With React, I provide support packages for updates and changes after launch.
+
+Q: How do we start?
+A: Send a message through the contact page with your business type and city. I will reply with scope options and next steps.
+
+Q: Can you rebuild my existing website?
+A: Yes. I first check what is worth keeping: content, URLs that already rank, and enquiries paths. Redirects are planned so existing Google visibility is not thrown away.
+
+Q: Do you provide hosting and domain?
+A: I can guide setup and connect your domain and hosting, but accounts stay in your name so you own your website assets.
+
+Q: What do you need from me to start?
+A: Your business type, target cities in Saudi Arabia, services list, logo and photos if available, and examples of websites you like.
+
+## AI Expert Saudi Arabia
+URL: https://www.iaminjamul.com/ai-expert-saudi-arabia
+
+I am an AI expert serving clients across Saudi Arabia. I help businesses get found and cited in AI answers with AI SEO/AEO, and save time with practical AI automation — clear entity information, answer-first content, structured data, and AI tools connected to your website and enquiries.
+
+### What AI services do you offer in Saudi Arabia?
+AI SEO/AEO so AI tools can find and cite your business, practical AI automation for enquiries and repetitive tasks, AI-powered website features, and AI visibility audits. The goal is simple: more visibility in Google and AI answers, and less manual work for your team.
+
+### Which areas do you serve?
+I serve clients across Saudi Arabia, including businesses in Riyadh, Jeddah, Makkah, Madinah, Dammam, Khobar, and businesses across Saudi Arabia. Most work is done remotely, with communication on WhatsApp, email, and video calls.
+
+### How does an AI project work?
+First an audit of your website, search visibility, and current AI presence. Then we agree the priority: AI visibility, automation, or website features. Then I build in small, checked steps, and report what changed so you can see the result.
+
+### What is AEO and why does it matter?
+AEO (Answer Engine Optimization) structures your website so AI systems understand who you are, what you offer, and where you offer it, then cite you in answers. Customers in Saudi Arabia increasingly ask AI tools for recommendations, not only Google.
+
+### What is included
+- AI visibility audit: how Google and AI tools currently describe your business
+- Entity clarity: consistent name, services, Saudi Arabia service area and profile links
+- Answer-first content sections that AI tools can quote accurately
+- Structured data: Person, Service, FAQ and Breadcrumb schema, plus llms.txt
+- Practical automation scope: enquiry handling, follow-ups and repetitive office tasks
+- Plain-language report: what was changed, what to watch, and honest next steps
+
+### Process
+- 1. Audit: I check your website, search visibility, schema and how AI tools answer questions about your business.
+- 2. Priority choice: We agree one priority first: AI visibility, automation, or AI website features. Small checked steps beat big vague projects.
+- 3. Build: Content, schema and tools are implemented in stages, with each change verified before the next.
+- 4. Test answers: We test real buyer questions and check whether answers describe your business correctly. AI answers change, so this is monitoring, not a guarantee.
+- 5. Report: You receive what changed, what evidence shows, and what remains, in plain language.
+
+### Who this is for
+This is for Saudi businesses that want to be understood and cited by AI tools, and teams losing time on repetitive enquiry and office work. If AI answers describe your business wrongly, or not at all, start with the visibility audit.
+
+### Pricing
+AI work is quoted by scope, not by a fixed package price. After the audit you approve a written scope: visibility fixes, automation, or website features, with limits stated clearly.
+- Size and condition of the current website
+- Amount of answer-first content needed
+- Automation tools and integrations involved
+- AI chat, search or form features
+- Ongoing monitoring versus one-time setup
+
+### FAQ
+Q: Can you help my business appear in AI answers?
+A: Yes. AI SEO/AEO uses answer-first content, structured data, llms.txt, and clear entity information so AI tools can understand and cite your business.
+
+Q: Do I need a new website for AI features?
+A: Not always. Many AI features and automation tools connect to your existing website. If your site is slow or hard to update, I will tell you honestly and quote a rebuild only if it is needed.
+
+Q: Where are you based?
+A: Saudi Arabia. I serve clients across the country remotely on WhatsApp, email, and video calls.
+
+Q: How do we start?
+A: Send a message through the contact page with your website and city. I will review your current visibility and reply with priority fixes and next steps.
+
+Q: Can you guarantee AI tools will recommend my business?
+A: No. AI answers are controlled by each platform and change over time. I improve the signals they read: clear entity data, answer-first content and schema, then monitor real questions.
+
+Q: Will AI automation replace my staff?
+A: The goal is removing repetitive work, not people. Automation handles first replies, sorting and follow-up reminders; your team handles real conversations and decisions.
+
+Q: What do you need from me to start?
+A: Your website address, business type, target cities in Saudi Arabia, and the repetitive tasks or visibility problems you want solved first.
+
+## Articles
+- [AI SEO and AEO in Saudi Arabia: How Businesses Get Found in AI Answers](https://www.iaminjamul.com/blog/ai-seo-aeo-saudi-arabia) (2026-12-15): AI SEO and AEO in Saudi Arabia explained: answer-first content, schema, and llms.txt so Google and AI tools can find and cite your business.
+- [Local SEO in Saudi Arabia: A Practical Guide for Small Businesses](https://www.iaminjamul.com/blog/local-seo-saudi-arabia) (2026-12-15): Local SEO in Saudi Arabia: Google Business Profile, local keywords, reviews, and location pages that bring nearby customers to your business.
+- [WordPress vs React for Web Development in Saudi Arabia](https://www.iaminjamul.com/blog/wordpress-react-web-development-saudi-arabia) (2026-12-15): WordPress or React for your business website in Saudi Arabia? A web developer in Saudi Arabia explains cost, speed, SEO, and when to choose each.
+- [The Future of Digital Marketing in 2026](https://www.iaminjamul.com/blog/future-of-digital-marketing) (2025-01-20): Updated for 2026: AI search, short-form video, social commerce and privacy-first marketing — how businesses in Saudi Arabia and beyond can adapt.
+- [How to Choose the Right University Abroad](https://www.iaminjamul.com/blog/choose-right-university-abroad) (2025-01-15): Updated for 2026: a practical guide for students comparing universities abroad — rankings, cost, scholarships, visa rules and career outcomes.
+- [SEO Best Practices for Small Businesses](https://www.iaminjamul.com/blog/seo-best-practices-small-businesses) (2025-01-10): Updated for 2026: essential SEO for small businesses — local search, helpful content, site speed and AI-answer visibility.

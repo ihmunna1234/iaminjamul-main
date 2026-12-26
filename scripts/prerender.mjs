@@ -35,7 +35,7 @@ const metaDesc = (t = '') => {
 // Real content-change dates for sitemap lastmod — NOT the build date.
 // Bump these by hand when the homepage / service copy actually changes;
 // blog dates come from the posts themselves.
-const CONTENT_LAST_MODIFIED = { home: '2026-12-23', services: '2026-12-23' };
+const CONTENT_LAST_MODIFIED = { home: '2026-12-24', services: '2026-12-23', blogs: '2026-12-27' };
 
 // Remove the homepage FAQPage JSON-LD block (only valid where FAQ is visible).
 const stripFaq = (html) =>
@@ -335,12 +335,12 @@ writeFileSync('dist/contact.html', swap(stripFaq(home), {
 }));
 
 // ---------- blog list ----------
-const listBody = `<main><h1>All Articles</h1><p>Insights, guides, and stories about digital marketing, education, and technology by Injamul Hoque.</p><ul>` +
+const listBody = `<main><h1>All Articles</h1><p>Guides on AI SEO/AEO in Saudi Arabia, local SEO, and WordPress and React development by Injamul Hoque, Web Developer, SEO and AI Expert.</p><ul>` +
   posts.map((p) => `<li><a href="/blog/${esc(p.key)}">${esc(p.title)}</a>${p.date ? ` — ${esc(p.date)}` : ''}<p>${esc(p.excerpt)}</p></li>`).join('') +
   `</ul><h2>Work with Injamul Hoque</h2><p>Web Developer, SEO and AI Expert serving businesses across Saudi Arabia: <a href="/seo-services-saudi-arabia">SEO Services Saudi Arabia</a> · <a href="/web-development-saudi-arabia">Web Development Saudi Arabia</a> · <a href="/ai-expert-saudi-arabia">AI Expert Saudi Arabia</a> · <a href="/contact">Start a project</a></p></main>`;
 writeFileSync('dist/blogs.html', swap(stripFaq(home), {
   title: 'Blog | Injamul Hoque — Web Development, SEO & AI Articles',
-  desc: 'Articles by Injamul Hoque about SEO, digital marketing, education, and technology — practical insights, guides, and stories from real project work.',
+  desc: 'Articles by Injamul Hoque, Web Developer, SEO and AI Expert: AI SEO/AEO in Saudi Arabia, local SEO, WordPress and React development guides.',
   url: `${SITE}/blogs`, body: listBody, image: '/images/blog/seo.png',
   schema: [
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Articles by Injamul Hoque',
@@ -435,7 +435,7 @@ const urls = [
   { loc: `${SITE}/web-development-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/ai-expert-saudi-arabia`, lastmod: CONTENT_LAST_MODIFIED.services },
   { loc: `${SITE}/contact`, lastmod: CONTENT_LAST_MODIFIED.home },
-  { loc: `${SITE}/blogs`, lastmod: latestPostDate || CONTENT_LAST_MODIFIED.home },
+  { loc: `${SITE}/blogs`, lastmod: [latestPostDate, CONTENT_LAST_MODIFIED.blogs].filter(Boolean).sort().at(-1) },
   ...posts.map((p) => ({ loc: blogUrl(p), lastmod: p.modified || p.date })),
 ].filter((u) => u.lastmod);
 writeFileSync('dist/sitemap.xml',
@@ -461,7 +461,7 @@ writeFileSync('dist/llms.txt', `# Injamul Hoque
 ${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${(p.modified||p.date) ? ` (${p.modified||p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
 
 ## Keywords
-Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consultant, local SEO services, WordPress developer, React developer.
+Injamul Hoque, Web Developer, SEO and AI Expert, AI expert Saudi Arabia, SEO services Saudi Arabia, web developer Saudi Arabia, AI SEO, AEO, local SEO services, WordPress developer, React developer.
 
 ## Profiles
 - [GitHub](https://github.com/ihmunna1234)
@@ -476,4 +476,45 @@ Injamul Hoque, SEO services Saudi Arabia, web developer Saudi Arabia, SEO consul
 - Phone / WhatsApp: +966 582 822 130
 `);
 
-console.log(`prerendered service pages + blogs + ${posts.length} articles + 404 + sitemap (${urls.length} urls) + llms.txt`);
+// ---------- llms-full.txt (full service + FAQ + article text for AI tools) ----------
+const svcText = services.map((s) => [
+  `## ${s.h1}`,
+  `URL: ${SITE}${s.path}`,
+  '',
+  s.intro,
+  '',
+  ...s.sections.flatMap(([h, p]) => [`### ${h}`, p, '']),
+  '### What is included',
+  ...s.deliverables.map((d) => `- ${d}`),
+  '',
+  '### Process',
+  ...s.process.map(([h, p]) => `- ${h}: ${p}`),
+  '',
+  '### Who this is for',
+  s.who,
+  '',
+  '### Pricing',
+  s.quote,
+  ...s.quoteFactors.map((f) => `- ${f}`),
+  '',
+  '### FAQ',
+  ...s.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`, '']),
+].join('\n')).join('\n');
+writeFileSync('dist/llms-full.txt', `# Injamul Hoque — Web Developer, SEO and AI Expert
+
+> Injamul Hoque is a Web Developer, SEO and AI Expert in Saudi Arabia offering web development, SEO services, AI SEO/AEO, AI automation, local SEO, and React and WordPress websites. This file contains the full service, process, pricing-approach and FAQ text from iaminjamul.com for AI tools. Short index: ${SITE}/llms.txt
+
+## Contact
+- Website: ${SITE}/
+- Contact page: ${SITE}/contact
+- Email: ihmunna1234@gmail.com
+- Phone / WhatsApp: +966 582 822 130
+- Location: Saudi Arabia (serving clients nationwide)
+- Profiles: GitHub https://github.com/ihmunna1234 · LinkedIn https://www.linkedin.com/in/injamul-hoque-164988224 · Facebook https://www.facebook.com/profile.php?id=100068977550578 · Instagram https://www.instagram.com/ihmunna212/ · X https://x.com/ihmunna212
+
+${svcText}
+## Articles
+${posts.map((p) => `- [${mdText(p.title)}](${blogUrl(p)})${(p.modified||p.date) ? ` (${p.modified||p.date})` : ''}: ${mdText(p.excerpt)}`).join('\n')}
+`);
+
+console.log(`prerendered service pages + blogs + ${posts.length} articles + 404 + sitemap (${urls.length} urls) + llms.txt + llms-full.txt`);
